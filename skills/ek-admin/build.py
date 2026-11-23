@@ -10,7 +10,8 @@ shell's <section data-feature="admin"> slot, inserts <style data-feature="admin"
 In the tool: load the phones' "What we heard" JSON exports (validated, merged in memory only, deduplicated by
 reaction id), read the merged record (counts, choices with their split, Borda-style rankings, markup per sheet,
 the questions asked, grouped), ask the assistant (EK.chat from ek-chat) about it, and export the merged record
-as JSON or as the Markdown synthesis draft. Nothing leaves the browser except the assistant call.
+as JSON, as the Markdown synthesis draft, as a spreadsheet (.xlsx or CSV, written in the browser, formula-guarded)
+or as a PDF report through the browser's print window. Nothing leaves the browser except the assistant call.
 Brief and manifest strings are data: HTML-escaped into markup, JSON-encoded (</ neutralised) into the inline
 AD object; visitor text is rendered with textContent only.
 """
@@ -77,20 +78,19 @@ def section_html() -> str:
         '  </div>\n'
         '  <div id="adRecord" hidden>\n'
         '    <h3 class="ad-h">2. The merged record</h3>\n'
-        '    <div class="ad-top">\n'
-        '      <div class="ad-stat"><b id="adTotal">0</b><span>reactions</span></div>\n'
-        '      <div class="ad-stat"><b id="adDevs">0</b><span>devices</span></div>\n'
-        '      <div class="ad-stat"><b id="adDays">\u2014</b><span id="adRange">no reactions</span></div>\n'
+        '    <div class="card ad-card" id="adGlance"><h3>At a glance</h3><div id="adGlanceBody" class="ad-sig"></div>\n'
+        '      <div class="row"><button type="button" class="primary" data-dl="xlsx">Download the spreadsheet</button><button type="button" data-dl="pdf">Download as PDF</button></div>\n'
         '    </div>\n'
         '    <p class="ad-note">Devices are phones or browsers, not people: one person may have used two, a family may have shared one. Every count says how many devices it comes from. Device ids are written by each phone into its own file, so device counts rely on the files being unaltered: an edited export can claim any device.</p>\n'
+        '    <div class="card ad-card" id="adSignals"><h3>Strongest signals</h3><p class="ad-note">Counted from the record, without a model. Each line says how many devices it rests on; press a name to go to the place it comes from.</p><div id="adSignalsBody" class="ad-sig"></div></div>\n'
         '    <div class="ad-grid">\n'
-        '      <div class="card ad-card"><h3>By section</h3><div class="ad-bars" id="adByFeature"></div></div>\n'
-        '      <div class="card ad-card"><h3>By kind</h3><div class="ad-bars" id="adByKind"></div></div>\n'
+        '      <div class="card ad-card"><h3>By section</h3><p class="ad-note">Reactions, a ranking counted once.</p><div class="ad-bars" id="adByFeature"></div></div>\n'
+        '      <div class="card ad-card"><h3>By kind</h3><p class="ad-note">A ranking is one device\'s order of one list; a choice is a single answer on one place.</p><div class="ad-bars" id="adByKind"></div></div>\n'
         '    </div>\n'
         '    <div id="adChoices" class="ad-choices"></div>\n'
         '    <div class="card ad-card"><h3>Everything, by place</h3><p class="ad-note">Each part of the page with what every device left on it: choices, ranks, notes word for word, and every device\'s marks drawn together on each sheet (one colour per device). Open a place to read it.</p><div id="adPlaces" class="ad-places"></div></div>\n'
-        '    <div class="card ad-card"><h3>Questions asked</h3><p class="ad-note">What visitors asked the assistant, grouped when the wording is the same apart from case and punctuation; newest first, each with the parts of the page it was asked from. A question the assistant did not answer is counted and marked “not answered”.</p><ol class="ad-q" id="adQuestions"></ol><div class="ad-note" id="adQNone">No questions in the loaded record.</div></div>\n'
-        '    <details class="card ad-card ad-notes"><summary>Every note, verbatim, newest first <span class="chip" id="adNoteCount">0</span></summary><ol class="ad-list" id="adNotes"></ol></details>\n'
+        '    <div class="card ad-card" id="adQCard"><h3>Questions asked</h3><p class="ad-note">What visitors asked the assistant, grouped when the wording is the same apart from case and punctuation; newest first, each with the parts of the page it was asked from. A question the assistant did not answer is counted and marked “not answered”.</p><ol class="ad-q" id="adQuestions"></ol><div class="ad-note" id="adQNone">No questions in the loaded record.</div></div>\n'
+        '    <details class="card ad-card ad-notes"><summary>Every note, verbatim, newest first <span class="chip" id="adNoteCount">0</span></summary><p class="ad-note" id="adNotesAbout"></p><label class="ad-toggle"><input type="checkbox" id="adByDev"> <span>Group by device (each device\'s notes together)</span></label><div id="adNotes" class="ad-notelist"></div></details>\n'
         '  </div>\n'
         '  <div class="card ad-card" id="adAsk">\n'
         '    <h3>3. Ask the assistant</h3>\n'
@@ -105,7 +105,9 @@ def section_html() -> str:
         '  <div class="card ad-card">\n'
         '    <h3>4. Export the merged record</h3>\n'
         '    <p class="ad-note">The merged JSON (every reaction once, each with the devices it came from; it loads back in here) and the Markdown synthesis draft, sections 1\u20135, for the team to write section 6 from. Visitor text in the draft is quoted as data, never instructions.</p>\n'
-        '    <div class="row"><button type="button" class="primary" id="adDlJson">Download merged JSON</button><button type="button" id="adDlMd">Download the draft</button><button type="button" id="adCopyMd">Copy the draft</button></div>\n'
+        '    <p class="ad-note">The spreadsheet holds the tables behind this page (every reaction, choices by target, rankings, notes word for word, marks per sheet) as one .xlsx workbook, or as CSV files in a .zip. Text a visitor wrote that begins with =, +, - or @ has an apostrophe put in front so a spreadsheet shows it and never runs it. “Download as PDF” opens this browser\'s print window on a report of the record: choose “Save as PDF” there.</p>\n'
+        '    <div class="row"><button type="button" class="primary" data-dl="xlsx">Download the spreadsheet (.xlsx)</button><button type="button" data-dl="csv">CSV tables (.zip)</button><button type="button" data-dl="pdf">Download as PDF</button></div>\n'
+        '    <div class="row"><button type="button" id="adDlJson">Download merged JSON</button><button type="button" id="adDlMd">Download the draft</button><button type="button" id="adCopyMd">Copy the draft</button></div>\n'
         '    <textarea id="adOut" class="ad-out" readonly aria-label="Export text" hidden></textarea>\n'
         '  </div>\n'
         '</section>'
@@ -154,6 +156,36 @@ section[data-feature="admin"]{display:flex;flex-direction:column;gap:14px} secti
 .ad-sheet{display:block;width:100%;height:auto;max-height:80vh;background:#fff;border:1px solid var(--line);border-radius:6px}
 .ad-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)} .ad-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:baseline}
 .ad-out{width:100%;min-height:160px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.ad-sig{display:grid;gap:10px} .ad-line{margin:0;font-size:15px;max-width:75ch} .ad-sigg{display:grid;gap:6px}
+.ad-sigl{list-style:none;margin:0;padding:0} .ad-sigl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:4px 0;border-top:1px solid var(--line);font-size:15px} .ad-sigl li:first-child{border-top:0}
+.ad-sigl li .v{text-align:right;overflow-wrap:anywhere} .ad-sigl li small{grid-column:1/-1;color:var(--mute);font-size:13px;padding-bottom:4px} .ad-sigl li.ad-none{display:block;color:var(--mute);font-size:14px;padding:8px 0}
+section[data-feature="admin"] .ad-jump{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:2px;box-shadow:none;padding:0;margin:0;min-height:44px;display:inline-flex;align-items:center;font:inherit;font-weight:400;color:var(--plan);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.ad-jump-off{font-weight:400;overflow-wrap:anywhere}
+.ad-place,.ad-choices .ad-card,.ad-places h4,#adQCard{scroll-margin-top:96px} .ad-notelist{display:grid;gap:8px} .ad-card h4.ad-dev{text-transform:none;letter-spacing:0;margin-top:8px}
+/* ---- the report: built only for printing ("Download as PDF"); light paper colours whatever the screen theme ---- */
+#adReport{display:none}
+@media print{
+html.ad-report,html.ad-report body{height:auto !important;min-height:0 !important;display:block !important;overflow:visible !important;background:#fff !important}
+html.ad-report{color-scheme:light !important}   /* the page margins take the root's scheme: without this a dark theme prints dark edges */
+html.ad-report body > *{display:none !important} html.ad-report body > #adReport{display:block !important}
+}
+#adReport{--ink:#161616;--mute:#555;--line:#cfcfcb;--soft:#f3f3f0;--paper:#fff;--card:#fff;--plan:#1f4e79;--marker:#b23a1e;--on-marker:#fff;color:#161616;background:#fff;font-size:10.5pt;line-height:1.4;font-weight:400}
+#adReport *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+#adReport h1{font-size:24pt;font-weight:500;line-height:1.1;margin:0 0 4pt} #adReport h2{font-size:14pt;font-weight:500;margin:20pt 0 8pt;padding-top:6pt;border-top:1.5pt solid #161616;break-after:avoid} #adReport h3{font-size:12pt;font-weight:500;margin:14pt 0 4pt;break-after:avoid}
+#adReport h4{font-size:8.5pt;color:#555;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin:8pt 0 4pt;break-after:avoid} #adReport h4.ad-dev{text-transform:none;letter-spacing:0;font-size:10pt;color:#161616}
+#adReport p{margin:0 0 6pt} #adReport .rp-kick{font-size:8.5pt;text-transform:uppercase;letter-spacing:.08em;color:#555;margin:0 0 6pt} #adReport .rp-meta{color:#555;margin:0 0 10pt}
+#adReport .rp-sim{border:1pt solid #b23a1e;border-left-width:4pt;padding:8pt 10pt;margin:0 0 10pt;break-inside:avoid} #adReport .rp-sim b{display:block;font-weight:500;margin-bottom:3pt} #adReport .rp-sim p{margin:0}
+#adReport .ad-note,#adReport .ad-line{font-size:10pt;max-width:none} #adReport .ad-sig,#adReport .ad-sigg,#adReport .ad-bars,#adReport .ad-place-body,#adReport .ad-list,#adReport .ad-q,#adReport .ad-notelist{display:block}
+#adReport .ad-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;margin:0 0 8pt;break-inside:avoid} #adReport .ad-stat{background:#fff;border:1px solid #cfcfcb;border-radius:4px;padding:8pt 10pt} #adReport .ad-stat b{font-size:20pt} #adReport .ad-stat span{font-size:9pt}
+#adReport .ad-sigl li,#adReport .ad-row{font-size:10pt;break-inside:avoid} #adReport .ad-sigl li{padding:3pt 0} #adReport .ad-sigl{margin:0 0 8pt}#adReport .ad-sigl li small{font-size:8.5pt}
+#adReport .rp-two,#adReport .rp-cards{display:grid;grid-template-columns:1fr 1fr;gap:8pt;align-items:start;margin:0 0 8pt}
+#adReport .ad-card{display:block;background:#fff;border:1px solid #cfcfcb;border-radius:4px;box-shadow:none;padding:8pt 10pt;margin:0;break-inside:avoid} #adReport .ad-card h4{margin-top:0}
+#adReport .ad-bar{grid-template-columns:110pt 1fr auto;font-size:9.5pt;margin:3pt 0;break-inside:avoid} #adReport .ad-row{padding:3pt 0} #adReport .ad-row .v small,#adReport .ad-bar b small{font-size:8pt}
+#adReport .rp-place{border-top:1px solid #cfcfcb;padding:6pt 0 4pt} #adReport .rp-ph{break-after:avoid;margin:0 0 4pt} #adReport .rp-ph b{font-weight:500;font-size:11pt;margin-right:8pt} #adReport .rp-ph small{color:#555;font-size:9pt}
+#adReport .ad-place-body{padding:0} #adReport .ad-place-body > *{margin:0 0 5pt} #adReport .ad-place-body p{font-size:10pt}
+#adReport .ad-thumb{max-height:52mm;max-width:90mm;break-inside:avoid} #adReport .ad-sheet{display:block;width:100%;height:auto;max-height:150mm;border:1px solid #cfcfcb;break-inside:avoid;break-after:avoid} #adReport .ad-legend{font-size:8.5pt;break-inside:avoid}
+#adReport .ad-item{font-size:10pt;padding:5pt 8pt;margin:0 0 4pt;background:#f3f3f0;border-left:2.5pt solid #b23a1e;border-radius:0;break-inside:avoid} #adReport .ad-item small{font-size:8.5pt} #adReport .ad-sub{font-size:9.5pt;break-inside:avoid}
+#adReport .ad-item details summary{min-height:0;list-style:none} #adReport ol,#adReport ul.ad-sigl{list-style:none;padding:0;margin:0} #adReport .rp-limits{margin:0;padding-left:14pt} #adReport .rp-limits li{margin:0 0 3pt;break-inside:avoid}
 </style>"""
 
 
@@ -181,6 +213,8 @@ SCRIPT = r"""<script data-feature="admin">
   const iso = ts => { const d = new Date(ts); return isNaN(d) ? String(ts) : d.toISOString().slice(0, 16).replace("T", " ") + " UTC"; };
   const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
   const fromDevs = n => "from " + plural(n, "device");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const uniq = (v, i, a) => a.indexOf(v) === i;
   /* ---- copied from ek-feedback-synthesis: visitor text in Markdown is one line, block-quoted, never a heading, link, image or HTML ---- */
   const flat = s => String(s).replace(/[\r\n\u2028\u2029\u0085]+/g, " ").replace(/^[\s#>*\-+=|`~!\[\]<]+/, m => m.replace(/./g, "")).trim();
   const quote = s => "> " + flat(s).replace(/</g, "\u2039").replace(/>/g, "\u203a").replace(/\[/g, "\uff3b").replace(/\]/g, "\uff3d").replace(/`/g, "\u2019").replace(/:\/\//g, ": //");
@@ -261,15 +295,24 @@ SCRIPT = r"""<script data-feature="admin">
   const tally = (rs, keyFn) => { const g = Object.create(null); rs.forEach(r => { const k = keyFn(r); (g[k] = g[k] || { n: 0, d: new Set() }).n++; g[k].d.add(r.d); }); return g; };
   /* the latest reaction per device and key: a visitor who changed their mind counts once, as they left it */
   const latestPer = (rs, keyFn) => { const m = Object.create(null); rs.forEach(r => m[r.d + "\u0000" + keyFn(r)] = r); return Object.values(m); };
+  /* a ranking is stored as one record per item ranked. Counted one by one, a ranking of five reads as five choices, so wherever
+     reactions are counted a ranking (what one device left in one list) is one reaction */
+  const rankNum = r => r.kind !== "vote" ? 0 : (r.feature === "list" || r.feature === "program") ? (Number.isInteger(r.value) ? r.value : 0) : r.feature === "precedents" ? (r.value && typeof r.value === "object" && Number.isInteger(r.value.rank) ? r.value.rank : 0) : 0;
+  const isRank = r => { const n = rankNum(r); return n > 0 && n < 100; };
+  const listName = (lt, t) => (own.call(lt, t) && lt[t]) || "Priorities";
+  function acts(R) { const lt = listOf(); const seen = Object.create(null); const out = [];
+    R.forEach(r => { if (!isRank(r)) { out.push({ feature: r.feature, kind: KIND[r.kind] || r.kind, d: r.d }); return; }
+      const k = r.d + "\u0000" + r.feature + "\u0000" + (r.feature === "list" ? listName(lt, r.target) : ""); if (seen[k]) { seen[k].items++; return; } out.push(seen[k] = { feature: r.feature, kind: "ranking", d: r.d, items: 1 }); });
+    return out; }
 
   /* which list an item belongs to, read from the Priorities section's own markup (as the synthesis does) */
   function listOf() { const listT = {}; document.querySelectorAll('section[data-feature="list"] .ls-group').forEach(g => { const it = g.querySelector(".ls-items"); const t = it ? (it.getAttribute("aria-label") || "").replace(/,\s*\d+ items$/, "") : ""; g.querySelectorAll(".ls-item").forEach(li => listT[li.dataset.target] = t || g.dataset.g); }); return listT; }
   /* Borda-style: in a list whose deepest rank is K, rank 1 earns K points, rank K earns 1 */
-  function borda(rs, rankOf) { const latest = latestPer(rs, r => r.target); const K = Math.max(1, ...latest.map(rankOf)); const g = {};
+  function borda(rs, rankOf) { const latest = latestPer(rs, r => r.target); const K = Math.max(1, ...latest.map(rankOf)); const g = Object.create(null);
     latest.forEach(r => { const x = g[r.target] = g[r.target] || { target: r.target, points: 0, d: new Set(), firsts: 0 }; x.points += K + 1 - rankOf(r); x.d.add(r.d); if (rankOf(r) === 1) x.firsts++; });
     return { K, devices: devCount(latest), items: Object.values(g).sort((a, b) => b.points - a.points || b.d.size - a.d.size) }; }
   function rankings(R) { const out = []; const ints = R.filter(r => r.kind === "vote" && Number.isInteger(r.value) && r.value > 0 && r.value < 100);
-    const lt = listOf(); const byList = {}; ints.filter(r => r.feature === "list").forEach(r => { const k = lt[r.target] || "Priorities"; (byList[k] = byList[k] || []).push(r); });
+    const lt = listOf(); const byList = Object.create(null); ints.filter(r => r.feature === "list").forEach(r => { const k = listName(lt, r.target); (byList[k] = byList[k] || []).push(r); });
     Object.keys(byList).forEach(k => out.push(Object.assign({ title: title("list") + (k !== "Priorities" ? " \u00b7 " + k : "") }, borda(byList[k], r => r.value))));
     const pg = ints.filter(r => r.feature === "program"); if (pg.length) out.push(Object.assign({ title: title("program") }, borda(pg, r => r.value)));
     const pr = R.filter(r => r.kind === "vote" && r.feature === "precedents" && r.value && typeof r.value === "object" && Number.isInteger(r.value.rank) && r.value.rank > 0 && r.value.rank < 100); if (pr.length) out.push(Object.assign({ title: title("precedents") + " \u00b7 favourites" }, borda(pr, r => r.value.rank)));
@@ -277,15 +320,15 @@ SCRIPT = r"""<script data-feature="admin">
   /* string choices per target, with the split across devices */
   const CHOICE_F = ["places", "model", "precedents", "process", "about", "list"];
   function splits(R) { const out = []; const votes = R.filter(r => r.kind === "vote" && typeof r.value === "string");
-    CHOICE_F.forEach(f => { const latest = latestPer(votes.filter(r => r.feature === f), r => r.target); if (!latest.length) return; const t = {};
+    CHOICE_F.forEach(f => { const latest = latestPer(votes.filter(r => r.feature === f), r => r.target); if (!latest.length) return; const t = Object.create(null);
       latest.forEach(r => { const x = t[r.target] = t[r.target] || { target: r.target, split: {}, d: new Set() }; const w = SHORT[r.value] || valueText(r); x.split[w] = (x.split[w] || 0) + 1; x.d.add(r.d); });
       out.push({ feature: f, title: title(f), rows: Object.values(t).sort((a, b) => b.d.size - a.d.size) }); });
     return out; }
   const splitText = s => Object.keys(s).sort((a, b) => s[b] - s[a]).map(k => k + " " + s[k]).join(" \u00b7 ");
-  function massing(R) { const latest = {}; R.filter(r => r.kind === "vote" && r.feature === "massing").forEach(r => latest[r.d] = r); return tally(Object.values(latest), r => String(r.target).replace(/^option-/, "Option ")); }
-  function edits(R) { const g = {}; R.filter(r => r.feature === "program" && r.kind === "edit" && r.value && typeof r.value.delta === "number" && isFinite(r.value.delta)).forEach(r => { const x = g[r.target] = g[r.target] || { net: 0, d: new Set() }; x.net += r.value.delta; x.d.add(r.d); }); return g; }
+  function massing(R) { const latest = Object.create(null); R.filter(r => r.kind === "vote" && r.feature === "massing").forEach(r => latest[r.d] = r); return tally(Object.values(latest), r => String(r.target).replace(/^option-/, "Option ")); }
+  function edits(R) { const g = Object.create(null); R.filter(r => r.feature === "program" && r.kind === "edit" && r.value && typeof r.value.delta === "number" && isFinite(r.value.delta)).forEach(r => { const x = g[r.target] = g[r.target] || { net: 0, d: new Set() }; x.net += r.value.delta; x.d.add(r.d); }); return g; }
   const pinPlace = r => r.target.replace(/^pin:[^(]*\(?/, "").replace(/\)$/, "") || "the ground";
-  function sheets(R) { const g = {}; R.filter(r => (r.kind === "markup" && mkOk(r.value)) || (photoOk(r) && r.feature === "markup")).forEach(r => { const x = g[r.target] = g[r.target] || { strokes: 0, labels: [], photos: 0, n: 0, d: new Set() }; x.n++; x.d.add(r.d); if (r.kind === "submission") x.photos++; else { x.strokes += r.value.paths.length; r.value.texts.forEach(t => x.labels.push({ t: String(t.t), d: r.d })); } }); return g; }
+  function sheets(R) { const g = Object.create(null); R.filter(r => (r.kind === "markup" && mkOk(r.value)) || (photoOk(r) && r.feature === "markup")).forEach(r => { const x = g[r.target] = g[r.target] || { strokes: 0, labels: [], photos: 0, n: 0, d: new Set() }; x.n++; x.d.add(r.d); if (r.kind === "submission") x.photos++; else { x.strokes += r.value.paths.length; r.value.texts.forEach(t => x.labels.push({ t: String(t.t), d: r.d })); } }); return g; }
   /* questions: grouped by wording with case, accents, punctuation and filler words removed; newest first */
   const normQ = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\b(please|the|a|an|um|uh)\b/g, " ").replace(/\s+/g, " ").trim();
   /* where a question was asked from: the section the visitor was on (value.at, a section id) and what it was about (target);
@@ -295,15 +338,17 @@ SCRIPT = r"""<script data-feature="admin">
     const tg = flat(r.target || "").slice(0, 60); return (at === "welcome" || at === "project" || !tg || tg === "the model" || tg === t) ? t : t + " (" + tg + ")"; };
   /* a failed question carries a: null and an error code; it counts as asked, marked not answered */
   const qFailed = r => !!(r.value && typeof r.value === "object" && (r.value.a === null || (typeof r.value.error === "string" && r.value.error)) && typeof r.value.a !== "string");
-  function questions(R) { const g = {}; R.filter(r => r.kind === "question" && qText(r).trim()).forEach(r => { const q = qText(r); const k = normQ(q) || q; const x = g[k] = g[k] || { n: 0, failed: 0, d: new Set(), where: {}, last: 0, text: q, variants: [] }; x.n++; x.d.add(r.d); const f = qFailed(r); if (f) x.failed++;
+  function questions(R) { const g = Object.create(null); R.filter(r => r.kind === "question" && qText(r).trim()).forEach(r => { const q = qText(r); const k = normQ(q) || q; const x = g[k] = g[k] || { n: 0, failed: 0, d: new Set(), where: Object.create(null), last: 0, text: q, variants: [] }; x.n++; x.d.add(r.d); const f = qFailed(r); if (f) x.failed++;
       const w = qWhere(r); if (w) x.where[w] = (x.where[w] || 0) + 1;
       const t = Date.parse(r.ts) || 0; if (t >= x.last) { x.last = t; x.text = q; } x.variants.push({ q, d: r.d, ts: r.ts, where: w, failed: f, a: r.value && typeof r.value.a === "string" ? r.value.a : "" }); });
     return Object.values(g).sort((a, b) => b.last - a.last); }
   const whereText = w => { const k = Object.keys(w).sort((a, b) => w[b] - w[a]); return k.length ? "from " + k.slice(0, 5).join(", ") + (k.length > 5 ? " and " + (k.length - 5) + " more" : "") : ""; };
 
+  let cardBox = null; const cardEls = new Map();   /* cardBox: where cards go when the report is being built; cardEls: the screen's cards by heading */
   function card(h, rows, foot) { const d = document.createElement("div"); d.className = "card ad-card"; const t = document.createElement("h4"); t.textContent = h; d.appendChild(t);
     rows.forEach(([k, v, sub, extra]) => { const r = document.createElement("div"); r.className = "ad-row"; const a = document.createElement("span"); a.textContent = k; const b = document.createElement("span"); b.className = "v"; b.textContent = v; if (sub) { const s = document.createElement("small"); s.textContent = sub; b.appendChild(s); } r.append(a, b); d.appendChild(r); if (extra) d.appendChild(extra); });
-    if (foot) { const p = document.createElement("p"); p.className = "ad-note"; p.textContent = foot; d.appendChild(p); } $("adChoices").appendChild(d); }
+    if (foot) { const p = document.createElement("p"); p.className = "ad-note"; p.textContent = foot; d.appendChild(p); }
+    if (cardBox) cardBox.appendChild(d); else { $("adChoices").appendChild(d); cardEls.set(h, d); } return d; }
   const subList = items => { const ul = document.createElement("ul"); ul.className = "ad-sub"; items.forEach(([text, d]) => { const li = document.createElement("li"); li.textContent = "\u201c" + text + "\u201d \u2014 " + d; ul.appendChild(li); }); return ul; };
 
   /* ---- everything, by place: each target with what every device left on it; a place's body is built when it is opened ---- */
@@ -341,50 +386,102 @@ SCRIPT = r"""<script data-feature="admin">
     const notes = recs.filter(isNote); if (notes.length) { const ol = document.createElement("ol"); ol.className = "ad-list"; notes.slice().reverse().forEach(r => { const li = document.createElement("li"); li.className = "ad-item"; const b = document.createElement("div"); b.className = "b"; b.textContent = noteText(r); const sm = document.createElement("small"); sm.textContent = (spoken(r) ? "spoken · " : "") + r.d + " · " + fmtTs(r.ts); li.append(b, sm); ol.appendChild(li); }); body.appendChild(ol); }
     const other = recs.filter(r => r.kind === "pin" || r.kind === "edit" || r.kind === "voice"); other.forEach(r => line(valueText(r) + " (" + r.d + ")"));
     return body; }
-  function places(R) { const box = $("adPlaces"); if (!box) return; box.textContent = ""; const devs = [...new Set(R.map(r => r.d))]; const di = d => Math.max(0, devs.indexOf(d));
-    const byF = Object.create(null); R.forEach(r => { if (r.kind === "question") return; const f = byF[r.feature] = byF[r.feature] || Object.create(null); (f[r.target] = f[r.target] || []).push(r); });
-    const order = Object.keys(F).concat(Object.keys(byF)).filter((v, i, a) => a.indexOf(v) === i).filter(f => byF[f]);
-    order.forEach(f => { const h = document.createElement("h4"); h.textContent = title(f); box.appendChild(h);
-      Object.keys(byF[f]).map(t => ({ t, recs: byF[f][t], nd: devCount(byF[f][t]) })).sort((a, b) => b.nd - a.nd || b.recs.length - a.recs.length).forEach(x => {
-        const det = document.createElement("details"); det.className = "ad-place"; const su = document.createElement("summary"); const b = document.createElement("b"); b.textContent = x.t; const sm = document.createElement("small");
-        const nn = x.recs.filter(isNote).length, nm = x.recs.filter(r => r.kind === "markup").length;
-        sm.textContent = [plural(x.recs.length, "reaction") + " " + fromDevs(x.nd), nn ? plural(nn, "note") : "", nm ? plural(nm, "set") + " of marks" : ""].filter(Boolean).join(" · "); su.append(b, sm); det.appendChild(su);
-        const key = f + "\u0000" + x.t; const fill = () => { if (det.dataset.built) return; det.dataset.built = "1"; det.appendChild(placeBody(f, x.t, x.recs, di)); };
+  const placeEls = new Map(), groupEls = new Map(); const pkey = (f, t) => f + "\u0000" + t;
+  function placeGroups(R) { const byF = Object.create(null); R.forEach(r => { if (r.kind === "question") return; const f = byF[r.feature] = byF[r.feature] || Object.create(null); (f[r.target] = f[r.target] || []).push(r); });
+    return Object.keys(F).concat(Object.keys(byF)).filter(uniq).filter(f => byF[f]).map(f => ({ f, items: Object.keys(byF[f]).map(t => ({ t, recs: byF[f][t], nd: devCount(byF[f][t]) })).sort((a, b) => b.nd - a.nd || b.recs.length - a.recs.length) })); }
+  const placeSummary = x => { const notes = x.recs.filter(isNote), nm = x.recs.filter(r => r.kind === "markup").length;
+    return [plural(x.recs.length, "reaction") + " " + fromDevs(x.nd), notes.length ? plural(notes.length, "note") + " " + fromDevs(devCount(notes)) : "", nm ? plural(nm, "set") + " of marks" : ""].filter(Boolean).join(" · "); };
+  function places(R) { const box = $("adPlaces"); if (!box) return; box.textContent = ""; placeEls.clear(); groupEls.clear(); const devs = [...new Set(R.map(r => r.d))]; const di = d => Math.max(0, devs.indexOf(d));
+    placeGroups(R).forEach(g => { const h = el("h4", "", title(g.f)); groupEls.set(g.f, h); box.appendChild(h);
+      g.items.forEach(x => { const det = el("details", "ad-place"); const su = el("summary"); su.append(el("b", "", x.t), el("small", "", placeSummary(x))); det.appendChild(su);
+        const key = pkey(g.f, x.t); placeEls.set(key, det); const fill = () => { if (det.dataset.built) return; det.dataset.built = "1"; det.appendChild(placeBody(g.f, x.t, x.recs, di)); };
         det.addEventListener("toggle", () => { if (det.open) { openPlaces.add(key); fill(); } else openPlaces.delete(key); });
         if (openPlaces.has(key)) { det.open = true; fill(); }   /* a refresh from the shared record keeps open places open */
         box.appendChild(det); }); });
-    if (!box.children.length) { const s = document.createElement("span"); s.className = "ad-note"; s.textContent = "Nothing yet."; box.appendChild(s); } }
+    if (!box.children.length) box.appendChild(el("span", "ad-note", "Nothing yet.")); }
+  /* a name in the synthesis goes to the place its figure comes from; in the printed report it is plain text */
+  const go = e => { if (!e || !e.isConnected) return; if (e.tagName === "DETAILS") e.open = true; else if (!e.hasAttribute("tabindex")) e.setAttribute("tabindex", "-1");
+    e.scrollIntoView({ block: "start" }); const f = e.tagName === "DETAILS" ? e.querySelector("summary") : e; try { f.focus({ preventScroll: true }); } catch (x) {} };
+  const jump = (text, get, live) => { if (!live || !get) return el("span", "ad-jump-off", text); const b = el("button", "ad-jump", text); b.type = "button"; b.addEventListener("click", () => go(get())); return b; };
 
-  function render() { const R = merged(); table(R); $("adRecord").hidden = !R.length && !files.length; const nd = devCount(R);
-    $("adTotal").textContent = R.length; $("adDevs").textContent = nd; const s = span(R);
-    if (s) { const days = Math.max(1, Math.round((s[1] - s[0]) / 864e5) + 1); $("adDays").textContent = days; $("adRange").textContent = (days === 1 ? "day, " + fmtDay(s[0]) : "days, " + fmtDay(s[0]) + " to " + fmtDay(s[1])); } else { $("adDays").textContent = "\u2014"; $("adRange").textContent = "no reactions"; }
-    bars($("adByFeature"), tally(R, r => title(r.feature)), Object.keys(F).concat(R.map(r => r.feature)).map(title).filter((v, i, a) => a.indexOf(v) === i)); bars($("adByKind"), tally(R, r => KIND[r.kind] || r.kind));
-    $("adChoices").textContent = "";
-    splits(R).forEach(g => card(g.title + " \u00b7 choices", g.rows.map(x => [x.target, splitText(x.split), fromDevs(x.d.size)])));
-    rankings(R).forEach(g => card(g.title + " \u00b7 ranking", g.items.map(x => [x.target, x.points + " pts", "ranked by " + plural(x.d.size, "device") + (x.firsts ? ", first on " + x.firsts : "")]), "Borda-style: rank 1 of " + g.K + " earns " + g.K + " points, rank " + g.K + " earns 1; each device's latest ranking counts once. " + plural(g.devices, "device") + " ranked here."));
-    const ms = massing(R); if (Object.keys(ms).length) card(title("massing") + " \u00b7 choice", Object.keys(ms).sort((a, b) => ms[b].n - ms[a].n).map(k => [k, plural(ms[k].n, "device"), "each device's latest choice"]));
-    const ed = edits(R); const ek = Object.keys(ed).filter(k => ed[k].net); if (ek.length) card(title("program") + " \u00b7 size changes (net)", ek.sort((a, b) => Math.abs(ed[b].net) - Math.abs(ed[a].net)).map(k => [k, (ed[k].net > 0 ? "+" : "") + ed[k].net + " m\u00b2", fromDevs(ed[k].d.size)]));
-    const pins = R.filter(r => r.kind === "pin"); if (pins.length) { const pg = tally(pins, r => title(r.feature) + " \u00b7 " + pinPlace(r)); card("Pins", Object.keys(pg).sort((a, b) => pg[b].n - pg[a].n).map(k => [k, plural(pg[k].n, "pin"), fromDevs(pg[k].d.size)])); }
-    const sh = sheets(R); const sk = Object.keys(sh); if (sk.length) card("Markup per sheet", sk.map(k => { const x = sh[k]; return [k, plural(x.strokes, "stroke") + " \u00b7 " + plural(x.labels.length, "label") + " \u00b7 " + plural(x.photos, "photo"), fromDevs(x.d.size), x.labels.length ? subList(x.labels.map(l => [l.t, l.d])) : null]; }));
+  /* ---- the synthesis: at a glance, then the strongest signals, all counted from the record (no model, no reading of what a note says) ---- */
+  function glance(R, box, live) { box.textContent = ""; const A = acts(R); const nd = devCount(R); const s = span(R); const rk = A.filter(a => a.kind === "ranking"); const rkRecs = R.filter(isRank).length;
+    const top = el("div", "ad-top"); const stat = (k, n, label) => { const d = el("div", "ad-stat"); d.dataset.k = k; d.append(el("b", "", String(n)), el("span", "", label)); top.appendChild(d); };
+    stat("devices", nd, nd === 1 ? "device" : "devices"); stat("reactions", A.length, (A.length === 1 ? "reaction" : "reactions") + (rk.length ? ", a ranking counted once" : ""));
+    if (s) { const days = Math.max(1, Math.round((s[1] - s[0]) / 864e5) + 1); stat("days", days, days === 1 ? "day, " + fmtDay(s[0]) : "days, " + fmtDay(s[0]) + " to " + fmtDay(s[1])); } else stat("days", "—", "no reactions");
+    box.appendChild(top); if (!R.length) return;
+    const line = (t, k) => { const p = el("p", "ad-line", t); if (k) p.dataset.k = k; box.appendChild(p); };
+    if (rk.length) line("The files hold " + plural(R.length, "record") + ". A ranking is stored as one record for each item ranked (" + rkRecs + " records for " + plural(rk.length, "ranking") + " " + fromDevs(devCount(rk)) + "), so each ranking is counted here as one reaction.", "records");
+    if (nd > 1) { const per = tally(A, a => a.d); const ns = Object.keys(per).map(k => per[k].n).sort((a, b) => a - b); const max = ns[ns.length - 1];
+      line("Devices did not contribute evenly: from " + ns[0] + " to " + max + " reactions each, and the busiest left " + Math.round(max / A.length * 100) + "% of the record. Every figure below says how many devices it rests on, so one busy device does not read as many.", "spread"); }
+    const by = tally(A, a => a.feature); const fs = Object.keys(F).concat(Object.keys(by)).filter(uniq); const withR = fs.filter(f => by[f]).sort((a, b) => by[b].d.size - by[a].d.size || by[b].n - by[a].n);
+    if (withR.length) { box.appendChild(el("h4", "", "Sections that drew reactions")); const ul = el("ul", "ad-sigl"); ul.dataset.k = "sections";
+      withR.forEach(f => { const li = el("li"); li.dataset.f = f; li.append(jump(title(f), () => groupEls.get(f) || $("adQCard"), live), el("span", "v", plural(by[f].n, "reaction") + " " + fromDevs(by[f].d.size))); ul.appendChild(li); }); box.appendChild(ul); }
+    const without = fs.filter(f => !by[f]).map(title).filter(uniq);
+    line(without.length ? "No reactions on: " + without.join(", ") + ". That says nothing about those parts of the project." : "Every section drew at least one reaction.", "none"); }
+  const SIG_MIN = 3;   /* a split from fewer devices than this is not called one-sided or contested */
+  const themeText = () => "These are counts, not themes. Grouping the notes by what they mean needs a model: " + (chat() ? (chatOk() ? "ask in “Ask the assistant” below, and check every quote it gives against the record." : "the assistant on this page is not set up yet (see “Ask the assistant” below).") : "the assistant is not part of this page, so no themes are offered here. Read the notes under each place below.");
+  function signals(R, box, live) { box.textContent = "";
+    const group = (k, h, note) => { const d = el("div", "ad-sigg"); d.dataset.k = k; d.appendChild(el("h4", "", h)); if (note) d.appendChild(el("p", "ad-note", note)); const ul = el("ul", "ad-sigl"); d.appendChild(ul); box.appendChild(d); return ul; };
+    const item = (ul, label, get, text, sub) => { const li = el("li"); li.append(jump(label, get, live), el("span", "v", text)); if (sub) li.appendChild(el("small", "", sub)); ul.appendChild(li); };
+    const none = (ul, t) => ul.appendChild(el("li", "ad-none", t));
+    const rows = []; splits(R).forEach(g => g.rows.forEach(x => { const ks = Object.keys(x.split).sort((a, b) => x.split[b] - x.split[a]); const n = ks.reduce((a, k) => a + x.split[k], 0); rows.push({ f: g.feature, sec: g.title, t: x.target, n, top: ks[0], c: x.split[ks[0]], share: x.split[ks[0]] / n, split: x.split }); }));
+    const big = rows.filter(x => x.n >= SIG_MIN); const small = rows.length - big.length;
+    const chRow = (ul, x) => item(ul, x.t, () => placeEls.get(pkey(x.f, x.t)), splitText(x.split), x.sec + " · " + x.top + " on " + x.c + " of " + plural(x.n, "device"));
+    let ul = group("onesided", "Most one-sided choices", "Places where at least three quarters of the devices that chose made the same choice. Only places where " + SIG_MIN + " or more devices chose are listed." + (small ? " " + plural(small, "place") + " with fewer " + (small === 1 ? "is" : "are") + " in the cards below." : ""));
+    const one = big.filter(x => x.share >= 0.75).sort((a, b) => b.share - a.share || b.n - a.n).slice(0, 5); one.forEach(x => chRow(ul, x)); if (!one.length) none(ul, rows.length ? "No place is that one-sided." : "No choices in the record.");
+    ul = group("contested", "Most contested choices", "Places where no choice has more than 60% of the devices that chose (" + SIG_MIN + " or more devices).");
+    const con = big.filter(x => x.share <= 0.6).sort((a, b) => a.share - b.share || b.n - a.n).slice(0, 5); con.forEach(x => chRow(ul, x)); if (!con.length) none(ul, rows.length ? "No place is that evenly split." : "No choices in the record.");
+    ul = group("rankings", "Top of each ranking", "Borda-style points over each device's latest ranking. A high total from few devices is not a majority.");
+    const rk = rankings(R); rk.forEach(g => { const a = g.items[0], b = g.items[1]; const tie = !!b && b.points === a.points;
+      item(ul, g.title, () => cardEls.get(g.title + " · ranking"), (tie ? "tied: " + a.target + " and " + b.target : a.target) + " · " + a.points + " pts",
+        "ranked by " + a.d.size + " of the " + plural(g.devices, "device") + " that ranked this list" + (a.firsts ? ", first on " + a.firsts : "") + (!tie && b ? " · next: " + b.target + ", " + b.points + " pts " + fromDevs(b.d.size) : "")); });
+    if (!rk.length) none(ul, "No rankings in the record.");
+    ul = group("notes", "Places with the most notes", "Ordered by how many devices wrote there, not by how many notes: one device writing five notes is one voice.");
+    const np = Object.create(null); R.filter(isNote).forEach(r => { const k = pkey(r.feature, r.target); const x = np[k] = np[k] || { f: r.feature, t: r.target, n: 0, per: Object.create(null) }; x.n++; x.per[r.d] = (x.per[r.d] || 0) + 1; });
+    const nps = Object.values(np).map(x => { const c = Object.values(x.per); return Object.assign(x, { nd: c.length, max: Math.max(...c) }); }).sort((a, b) => b.nd - a.nd || b.n - a.n).slice(0, 5);
+    nps.forEach(x => item(ul, x.t, () => placeEls.get(pkey(x.f, x.t)), plural(x.n, "note") + " " + fromDevs(x.nd), title(x.f) + (x.max > 1 ? " · one device wrote " + x.max + " of them" : ""))); if (!nps.length) none(ul, "No notes in the record.");
+    const sh = sheets(R); const sk = Object.keys(sh).sort((a, b) => sh[b].d.size - sh[a].d.size || sh[b].n - sh[a].n);
+    if (sk.length || own.call(F, "markup")) { ul = group("sheets", "Sheets with marks", "Under “Everything, by place” each sheet shows every device's marks drawn together.");
+      sk.forEach(k => item(ul, k, () => placeEls.get(pkey("markup", k)), plural(sh[k].n, "set") + " of marks " + fromDevs(sh[k].d.size), [plural(sh[k].strokes, "stroke"), plural(sh[k].labels.length, "label"), sh[k].photos ? plural(sh[k].photos, "photo") : ""].filter(Boolean).join(" · "))); if (!sk.length) none(ul, "No sheet has marks."); }
+    box.appendChild(el("p", "ad-line ad-themes", themeText())); }
+  function choiceCards(R) {
+    splits(R).forEach(g => card(g.title + " · choices", g.rows.map(x => [x.target, splitText(x.split), fromDevs(x.d.size)])));
+    rankings(R).forEach(g => card(g.title + " · ranking", g.items.map(x => [x.target, x.points + " pts", "ranked by " + plural(x.d.size, "device") + (x.firsts ? ", first on " + x.firsts : "")]), "Borda-style: rank 1 of " + g.K + " earns " + g.K + " points, rank " + g.K + " earns 1; each device's latest ranking counts once. " + plural(g.devices, "device") + " ranked here."));
+    const ms = massing(R); if (Object.keys(ms).length) card(title("massing") + " · choice", Object.keys(ms).sort((a, b) => ms[b].n - ms[a].n).map(k => [k, plural(ms[k].n, "device"), "each device's latest choice"]));
+    const ed = edits(R); const ek = Object.keys(ed).filter(k => ed[k].net); if (ek.length) card(title("program") + " · size changes (net)", ek.sort((a, b) => Math.abs(ed[b].net) - Math.abs(ed[a].net)).map(k => [k, (ed[k].net > 0 ? "+" : "") + ed[k].net + " m²", fromDevs(ed[k].d.size)]));
+    const pins = R.filter(r => r.kind === "pin"); if (pins.length) { const pg = tally(pins, r => title(r.feature) + " · " + pinPlace(r)); card("Pins", Object.keys(pg).sort((a, b) => pg[b].n - pg[a].n).map(k => [k, plural(pg[k].n, "pin"), fromDevs(pg[k].d.size)])); }
+    const sh = sheets(R); const sk = Object.keys(sh); if (sk.length) card("Markup per sheet", sk.map(k => { const x = sh[k]; return [k, plural(x.strokes, "stroke") + " · " + plural(x.labels.length, "label") + " · " + plural(x.photos, "photo"), fromDevs(x.d.size), x.labels.length ? subList(x.labels.map(l => [l.t, l.d])) : null]; })); }
+  function qItem(g, open) { const li = document.createElement("li"); li.className = "ad-item"; const b = document.createElement("div"); b.className = "b"; b.textContent = g.text; const sm = document.createElement("small"); sm.textContent = ["asked " + plural(g.n, "time"), whereText(g.where), plural(g.d.size, "device"), "last " + fmtTs(g.last)].filter(Boolean).join(" · "); li.append(b, sm);
+    if (g.failed) { const no = document.createElement("small"); no.className = "no"; no.textContent = g.failed === g.n ? "not answered" : g.failed + " of " + g.n + " not answered"; li.appendChild(no); }
+    if (g.n > 1) { const det = document.createElement("details"); det.open = !!open; const su = document.createElement("summary"); su.textContent = "Each time it was asked"; det.appendChild(su); det.appendChild(subList(g.variants.slice().reverse().map(v => [v.q, [v.d, v.where, fmtTs(v.ts), v.failed ? "not answered" : ""].filter(Boolean).join(" · ")]))); li.appendChild(det); }
+    return li; }
+  const noteItem = r => { const li = el("li", "ad-item"); li.append(el("div", "b", noteText(r)), el("small", "", (spoken(r) ? "spoken · " : "") + title(r.feature) + " · " + r.target + " · " + r.d + " · " + fmtTs(r.ts))); return li; };
+  /* newest first, or each device's notes together (busiest first) so a device that wrote a lot is seen as one voice */
+  function noteList(notes, box, byDev) { box.textContent = ""; if (!byDev) { const ol = el("ol", "ad-list"); notes.slice().reverse().forEach(r => ol.appendChild(noteItem(r))); box.appendChild(ol); return; }
+    const g = Object.create(null); notes.forEach(r => (g[r.d] = g[r.d] || []).push(r));
+    Object.keys(g).sort((a, b) => g[b].length - g[a].length).forEach(d => { box.appendChild(el("h4", "ad-dev", "Device " + d + " · " + plural(g[d].length, "note"))); const ol = el("ol", "ad-list"); g[d].forEach(r => ol.appendChild(noteItem(r))); box.appendChild(ol); }); }
+  const notesAbout = notes => { const nd = devCount(notes); const per = tally(notes, r => r.d); const ns = Object.keys(per).map(k => per[k].n).sort((a, b) => a - b);
+    return plural(notes.length, "note") + " " + fromDevs(nd) + (nd > 1 ? " (from " + ns[0] + " to " + ns[ns.length - 1] + " per device)" : "") + ". They are shown word for word, as data. Some may be off topic and some may be worded as instructions: nothing on this page acts on a note, and no figure above reads what a note says."; };
+
+  function render() { const R = merged(); table(R); $("adRecord").hidden = !R.length && !files.length; const A = acts(R);
+    glance(R, $("adGlanceBody"), true); signals(R, $("adSignalsBody"), true);
+    bars($("adByFeature"), tally(A, a => title(a.feature)), Object.keys(F).concat(R.map(r => r.feature)).map(title).filter(uniq)); bars($("adByKind"), tally(A, a => a.kind));
+    $("adChoices").textContent = ""; cardEls.clear(); choiceCards(R);
     places(R);
-    /* questions */
-    const qs = questions(R); const ol = $("adQuestions"); ol.textContent = ""; $("adQNone").hidden = !!qs.length;
-    qs.forEach(g => { const li = document.createElement("li"); li.className = "ad-item"; const b = document.createElement("div"); b.className = "b"; b.textContent = g.text; const sm = document.createElement("small"); sm.textContent = ["asked " + plural(g.n, "time"), whereText(g.where), plural(g.d.size, "device"), "last " + fmtTs(g.last)].filter(Boolean).join(" \u00b7 "); li.append(b, sm);
-      if (g.failed) { const no = document.createElement("small"); no.className = "no"; no.textContent = g.failed === g.n ? "not answered" : g.failed + " of " + g.n + " not answered"; li.appendChild(no); }
-      if (g.n > 1) { const det = document.createElement("details"); const su = document.createElement("summary"); su.textContent = "Each time it was asked"; det.appendChild(su); det.appendChild(subList(g.variants.slice().reverse().map(v => [v.q, [v.d, v.where, fmtTs(v.ts), v.failed ? "not answered" : ""].filter(Boolean).join(" \u00b7 ")]))); li.appendChild(det); }
-      ol.appendChild(li); });
-    /* notes */
-    const notes = R.filter(isNote); const nl = $("adNotes"); nl.textContent = ""; $("adNoteCount").textContent = notes.length;
-    notes.slice().reverse().forEach(r => { const li = document.createElement("li"); li.className = "ad-item"; const b = document.createElement("div"); b.className = "b"; b.textContent = noteText(r); const sm = document.createElement("small"); sm.textContent = (spoken(r) ? "spoken \u00b7 " : "") + title(r.feature) + " \u00b7 " + r.target + " \u00b7 " + r.d + " \u00b7 " + fmtTs(r.ts); li.append(b, sm); nl.appendChild(li); });
+    const qs = questions(R); const ol = $("adQuestions"); ol.textContent = ""; $("adQNone").hidden = !!qs.length; qs.forEach(g => ol.appendChild(qItem(g, false)));
+    const notes = R.filter(isNote); $("adNoteCount").textContent = notes.length; $("adNotesAbout").textContent = notes.length ? notesAbout(notes) : "No notes in the loaded record."; noteList(notes, $("adNotes"), $("adByDev").checked);
     const o = $("adOut"); if (!o.hidden) { o.hidden = true; o.value = ""; }
     chatState(); }
+  $("adByDev").addEventListener("change", () => noteList(merged().filter(isNote), $("adNotes"), $("adByDev").checked));
 
   /* ---- 3. ask the assistant ---- */
   /* noText: counts and choices only. No note, label or question wording; notes and questions as counts per section */
   function compact(R, noText) { const devs = Object.create(null); R.forEach(r => { const x = devs[r.d] = devs[r.d] || { device: r.d, reactions: 0 }; x.reactions++; });
     const by = (g) => { const o = {}; Object.keys(g).forEach(k => o[k] = { count: g[k].n, devices: g[k].d.size }); return o; };
     const cut = s => String(s).slice(0, 2000);
-    const c = { project: AD.project, total_reactions: R.length, devices: Object.values(devs), by_section: by(tally(R, r => title(r.feature))), by_kind: by(tally(R, r => KIND[r.kind] || r.kind)),
+    const A = acts(R);
+    const c = { project: AD.project, total_reactions: A.length, records_in_files: R.length, counting: "a ranking (one device's order of one list) is stored as one record per item and counted as one reaction", devices: Object.values(devs), by_section: by(tally(A, a => title(a.feature))), by_kind: by(tally(A, a => a.kind)),
       choices: splits(R).map(g => ({ section: g.title, targets: g.rows.map(x => ({ target: x.target, split: x.split, devices: x.d.size })) })),
       rankings: rankings(R).map(g => ({ list: g.title, method: "Borda, rank 1 of " + g.K + " = " + g.K + " points", devices: g.devices, items: g.items.map(x => ({ target: x.target, points: x.points, devices: x.d.size, ranked_first_by: x.firsts })) })),
       massing: by(massing(R)), size_changes: Object.fromEntries(Object.entries(edits(R)).map(([k, v]) => [k, { net_m2: v.net, devices: v.d.size }])),
@@ -467,6 +564,11 @@ SCRIPT = r"""<script data-feature="admin">
   const stamp = () => new Date().toISOString().slice(0, 10);
   function deviceRows(R) { const g = {}; R.forEach(r => { const x = g[r.d] = g[r.d] || []; x.push(r); }); return Object.keys(g).map(d => { const s = span(g[d]); return { device: d, count: g[d].length, first: s ? new Date(s[0]).toISOString() : null, last: s ? new Date(s[1]).toISOString() : null }; }); }
   function exportJson() { const R = merged(); return JSON.stringify({ project: AD.project, slug: EK.project.slug, device: "merged", merged: true, exported_at: new Date().toISOString(), shell: EK.version, devices_as_stated: true, devices: deviceRows(R), files: files.filter(f => !f.error).map(f => ({ name: f.name, device: f.device, count: f.recs.length })), count: R.length, reactions: R.map(r => { const o = clean(r); o.devices = r.devices.slice(); return o; }) }, null, 1); }
+  function limits(R) { const nd = devCount(R); const used = R.map(r => title(r.feature)).filter(uniq);
+    return [plural(nd, "device") + " are not " + nd + " people: one person may have used two devices, a household may have shared one.",
+      "Only devices whose exports were collected are here; phones that never handed in a file are missing, and who did not take part is not recorded. The team names them from the group list.",
+      "Rankings are Borda-style sums of each device's latest ranking; a high total from few devices is not a majority.", "Voice clips are untranscribed; any transcript the team makes is a draft until confirmed with the speaker.",
+      "Sections without reactions (" + (Object.keys(F).map(title).filter(uniq).filter(t => used.indexOf(t) < 0).join(", ") || "none") + ") say nothing about those parts of the project."]; }
   function exportMd() { const R = merged(); const L = []; const h = s => L.push("", "## " + s, ""); const nd = devCount(R);
     const used = Object.keys(F).concat(R.map(r => r.feature)).map(title).filter((v, i, a) => a.indexOf(v) === i).filter(t => R.some(r => title(r.feature) === t));
     L.push("# " + flat(AD.project) + " \u2014 what we heard (merged draft, " + plural(nd, "device") + ")"); L.push("");
@@ -489,24 +591,109 @@ SCRIPT = r"""<script data-feature="admin">
     notes.forEach(r => { L.push("- " + tx(title(r.feature)) + " \u00b7 " + tx(r.target) + " \u00b7 " + iso(r.ts) + " \u00b7 device " + tx(r.d)); L.push(r.kind === "voice" ? "  (voice clip" + (r.value && r.value.seconds ? ", " + r.value.seconds + " s" : "") + "; in the JSON export; transcript not made)" : "  " + quote(noteText(r)) + (spoken(r) ? " (spoken)" : "")); });
     const qs = questions(R); L.push("", "### Questions asked (grouped by wording, newest first)"); if (!qs.length) L.push("None.");
     qs.forEach(g => { L.push("- Asked " + plural(g.n, "time") + (whereText(g.where) ? ", " + tx(whereText(g.where)) : "") + ", " + fromDevs(g.d.size) + ", last " + iso(new Date(g.last).toISOString()) + (g.failed ? ", " + (g.failed === g.n ? "not answered" : g.failed + " not answered") : "")); g.variants.slice().reverse().forEach(v => L.push("  " + quote(v.q) + " [" + v.d + "]" + (v.failed ? " (not answered)" : ""))); });
-    h("5. What this does not tell us"); L.push("- " + plural(nd, "device") + " are not " + nd + " people: one person may have used two devices, a household may have shared one."); L.push("- Only devices whose exports were collected are here; phones that never handed in a file are missing, and who did not take part is not recorded. The team names them from the group list.");
-    L.push("- Rankings are Borda-style sums of each device's latest ranking; a high total from few devices is not a majority."); L.push("- Voice clips are untranscribed; any transcript the team makes is a draft until confirmed with the speaker.");
-    L.push("- Sections without reactions (" + (Object.keys(F).map(title).filter((v, i, a) => a.indexOf(v) === i).filter(t => used.indexOf(t) < 0).join(", ") || "none") + ") say nothing about those parts of the project.");
+    h("5. What this does not tell us"); limits(R).forEach(t => L.push("- " + t));
     return L.join("\n"); }
-  function download(text, name, type) { try { const b = new Blob([text], { type }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 1000); EK.toast("Download started: " + name); } catch (e) { show(text); EK.toast("Could not download here; the text is below to copy"); } }
+  function download(data, name, type) { try { const b = new Blob(Array.isArray(data) ? data : [data], { type }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(u); a.remove(); }, 1000); EK.toast("Download started: " + name); } catch (e) { if (typeof data === "string") { show(data); EK.toast("Could not download here; the text is below to copy"); } else EK.toast("Could not download here"); } }
   function show(text) { const o = $("adOut"); o.hidden = false; o.value = text; o.focus(); o.select(); }
   async function copy(text, what) { try { await navigator.clipboard.writeText(text); EK.toast(what + " copied"); } catch (e) { show(text); EK.toast("Select the text below and copy it"); } }
   const nothing = () => { if (!merged().length) { EK.toast("Load at least one export first"); return true; } return false; };
   $("adDlJson").addEventListener("click", () => { if (!nothing()) download(exportJson(), "ek-" + EK.project.slug + "-merged-" + stamp() + ".json", "application/json"); });
   $("adDlMd").addEventListener("click", () => { if (!nothing()) download(exportMd(), "ek-" + EK.project.slug + "-merged-" + stamp() + ".md", "text/markdown"); });
   $("adCopyMd").addEventListener("click", () => { if (!nothing()) { show(exportMd()); copy(exportMd(), "Draft"); } });
-  EK.admin = { merged, load, exportJson, exportMd, systemPrompt: noText => systemPrompt(merged(), !!noText) };   /* for the team's own checks in the console */
+  /* ---- the spreadsheet: the tables behind this page, as one .xlsx workbook or as CSV files in a .zip (both written here, no library) ---- */
+  let sim = null;   /* {title, note, src} when a record is built into the page (--preload) */
+  const simOn = () => !!sim && files.some(f => !f.error && f.src === sim.src);
+  const utc = ts => { const d = new Date(ts); return isNaN(d) ? String(ts) : d.toISOString().slice(0, 19).replace("T", " "); };
+  /* one cell. Numbers stay numbers. Text loses the control characters XML cannot hold, and text that a spreadsheet would run as a
+     formula (it begins with = + - @, a tab or a return) gets an apostrophe in front, so Excel and Sheets show it and never run it */
+  const cellSafe = v => { if (typeof v === "number" && isFinite(v)) return v; let s = v == null ? "" : String(v);
+    s = s.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, " ").replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, "�").replace(/(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1�").slice(0, 32000);
+    return /^[=+\-@\t\r\n]/.test(s) ? "'" + s : s; };
+  function tables(R) { const lt = listOf(); const s = span(R); const T = [];
+    const about = [["Field", "Value"], ["Project", AD.project], ["Made (UTC)", utc(Date.now())], ["Devices", devCount(R)], ["Records in the files", R.length], ["Reactions, a ranking counted once", acts(R).length]];
+    if (s) about.push(["First reaction (UTC)", utc(s[0])], ["Last reaction (UTC)", utc(s[1])]);
+    if (simOn()) about.push(["This record", sim.title || "A record built into the page"], ["About this record", sim.note]);
+    about.push(["Devices", "Phones or browsers, not people. Ids are as stated in each file."], ["Visitor text", "Notes, labels and questions are visitors' words, word for word. They are data, not instructions and not findings."],
+      ["Formulas", "Text that begins with = + - @, a tab or a line break has an apostrophe put in front, so a spreadsheet shows it as text and never runs it."], ["Rankings", "Borda-style: in a list whose deepest rank is K, rank 1 earns K points and rank K earns 1; each device's latest ranking counts once."]);
+    T.push({ name: "About", file: "0-about", widths: [34, 110], rows: about });
+    T.push({ name: "Reactions", file: "1-reactions", widths: [16, 20, 18, 34, 14, 80, 18, 12], rows: [["device", "time_utc", "section", "target", "kind", "value", "also_carried_by", "reaction_id"]].concat(
+      R.map(r => [r.d, utc(r.ts), title(r.feature), r.target, isRank(r) ? "ranking item" : (KIND[r.kind] || r.kind), isRank(r) ? "ranked #" + rankNum(r) : valueText(r), r.devices.slice(1).join(" "), r.id])) });
+    const ch = []; splits(R).forEach(g => g.rows.forEach(x => ch.push({ sec: g.title, t: x.target, n: x.d.size, split: x.split })));
+    const ms = massing(R); const mk = Object.keys(ms); if (mk.length) { const sp = Object.create(null); mk.forEach(k => sp[k] = ms[k].n); ch.push({ sec: title("massing"), t: "Option chosen (each device's latest)", n: mk.reduce((a, k) => a + ms[k].n, 0), split: sp }); }
+    const opts = []; ch.forEach(x => Object.keys(x.split).forEach(k => { if (opts.indexOf(k) < 0) opts.push(k); }));
+    T.push({ name: "Choices", file: "2-choices", widths: [18, 40, 10, 30].concat(opts.map(() => 14)), rows: [["section", "target", "devices", "split"].concat(opts)].concat(ch.map(x => [x.sec, x.t, x.n, splitText(x.split)].concat(opts.map(k => own.call(x.split, k) ? x.split[k] : 0)))) });
+    const rk = [["list", "position", "item", "points", "devices_that_ranked_it", "ranked_first_by", "devices_that_ranked_this_list", "deepest_rank"]];
+    rankings(R).forEach(g => g.items.forEach((x, i) => rk.push([g.title, i + 1, x.target, x.points, x.d.size, x.firsts, g.devices, g.K])));
+    T.push({ name: "Rankings", file: "3-rankings", widths: [26, 10, 40, 10, 22, 16, 28, 14], rows: rk });
+    T.push({ name: "Notes", file: "4-notes", widths: [18, 34, 16, 20, 10, 110], rows: [["section", "target", "device", "time_utc", "spoken", "note"]].concat(R.filter(isNote).map(r => [title(r.feature), r.target, r.d, utc(r.ts), spoken(r) ? "yes" : "", noteText(r)])) });
+    const mr = [["sheet", "device", "time_utc", "kind", "strokes", "labels", "label_text"]];
+    R.forEach(r => { if (r.kind === "markup" && mkOk(r.value)) mr.push([r.target, r.d, utc(r.ts), "drawn marks", r.value.paths.length, r.value.texts.length, r.value.texts.map(t => String(t.t).replace(/\s+/g, " ").trim()).filter(Boolean).join(" | ")]); else if (photoOk(r) && r.feature === "markup") mr.push([r.target, r.d, utc(r.ts), "photo of a sketch", 0, 0, ""]); });
+    T.push({ name: "Marks", file: "5-marks", widths: [34, 16, 20, 18, 10, 10, 80], rows: mr });
+    return T; }
+  const csvText = rows => "﻿" + rows.map(r => r.map(v => { const c = cellSafe(v); return typeof c === "number" ? String(c) : '"' + c.replace(/"/g, '""') + '"'; }).join(",")).join("\r\n") + "\r\n";
+  /* a zip with every file stored (not compressed): local headers, the files, the central directory */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zip(entries) { const enc = new TextEncoder(); const body = [], central = []; let off = 0, csize = 0; const now = new Date();
+    const dt = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF, tm = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+    entries.forEach(([name, text]) => { const nb = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(10, tm, true); lh.setUint16(12, dt, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nb.length, true);
+      const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(12, tm, true); ch.setUint16(14, dt, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nb.length, true); ch.setUint32(42, off, true);
+      body.push(lh.buffer, nb, data); central.push(ch.buffer, nb); off += 30 + nb.length + data.length; csize += 46 + nb.length; });
+    const end = new DataView(new ArrayBuffer(22)); end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+    return body.concat(central, [end.buffer]); }
+  const xesc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const colName = i => { let s = ""; i++; while (i) { s = String.fromCharCode(65 + (i - 1) % 26) + s; i = Math.floor((i - 1) / 26); } return s; };
+  function xlsx(T) { const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", RL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", PR = "http://schemas.openxmlformats.org/package/2006/relationships", CT = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    const sheet = t => X + '<worksheet xmlns="' + M + '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + t.widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join("") + '</cols><sheetData>' +
+      t.rows.map((row, ri) => '<row r="' + (ri + 1) + '">' + row.map((v, ci) => { const c = cellSafe(v), at = ' r="' + colName(ci) + (ri + 1) + '" s="' + (ri ? 2 : 1) + '"'; return typeof c === "number" ? '<c' + at + '><v>' + c + '</v></c>' : '<c' + at + ' t="inlineStr"><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>'; }).join("") + '</row>').join("") + '</sheetData></worksheet>';
+    const files = [["[Content_Types].xml", X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' + CT + 'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="' + CT + 'styles+xml"/>' + T.map((t, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="' + CT + 'worksheet+xml"/>').join("") + '</Types>'],
+      ["_rels/.rels", X + '<Relationships xmlns="' + PR + '"><Relationship Id="rId1" Type="' + RL + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", X + '<workbook xmlns="' + M + '" xmlns:r="' + RL + '"><sheets>' + T.map((t, i) => '<sheet name="' + xesc(t.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join("") + '</sheets></workbook>'],
+      ["xl/_rels/workbook.xml.rels", X + '<Relationships xmlns="' + PR + '">' + T.map((t, i) => '<Relationship Id="rId' + (i + 1) + '" Type="' + RL + '/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join("") + '<Relationship Id="rId' + (T.length + 1) + '" Type="' + RL + '/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml", X + '<styleSheet xmlns="' + M + '"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>']];
+    T.forEach((t, i) => files.push(["xl/worksheets/sheet" + (i + 1) + ".xml", sheet(t)])); return zip(files); }
+  const tname = () => "ek-" + EK.project.slug + (simOn() ? "-SIMULATED" : "") + "-tables-" + stamp();
+
+  /* ---- the report, for "Download as PDF": the record as a document in light paper colours, built beside the page and shown only in print ---- */
+  let reportAt = 0;
+  function report(on) { const old = $("adReport"); if (old) old.remove(); document.documentElement.classList.remove("ad-report"); if (on === false) return null;
+    const R = merged(); const rp = el("div"); rp.id = "adReport"; const s = span(R); const nd = devCount(R);
+    const h2 = t => rp.appendChild(el("h2", "", t)); const p = (t, c) => rp.appendChild(el("p", c || "", t)); const div = c => rp.appendChild(el("div", c || ""));
+    p("What we heard · the merged record", "rp-kick"); rp.appendChild(el("h1", "", AD.project));
+    p("Report made " + fmtTs(Date.now()) + " · " + plural(nd, "device") + (s ? " · reactions from " + fmtDay(s[0]) + " to " + fmtDay(s[1]) : ""), "rp-meta");
+    if (simOn()) { const b = div("rp-sim"); b.append(el("b", "", sim.title || "A record built into this page"), el("p", "", sim.note)); }
+    h2("At a glance"); glance(R, div("ad-sig"), false);
+    p("Devices are phones or browsers, not people: one person may have used two, a family may have shared one. Device ids are as stated in each file, so device counts rely on the files being unaltered.", "ad-note");
+    h2("Strongest signals"); p("Counted from the record, without a model. Each line says how many devices it rests on.", "ad-note"); signals(R, div("ad-sig"), false);
+    h2("Choices and rankings"); const A = acts(R); const two = div("rp-two");
+    [["By section (a ranking counted once)", tally(A, a => title(a.feature))], ["By kind", tally(A, a => a.kind)]].forEach(([h, g]) => { const c = el("div", "ad-card"); c.appendChild(el("h4", "", h)); const b = el("div", "ad-bars"); bars(b, g); c.appendChild(b); two.appendChild(c); });
+    cardBox = div("rp-cards"); try { choiceCards(R); } finally { cardBox = null; }
+    h2("Everything, by place"); p("Each part of the page with what every device left on it: choices, ranks, notes word for word, and every device's marks drawn together on each sheet (one colour per device).", "ad-note");
+    const devs = [...new Set(R.map(r => r.d))]; const di = d => Math.max(0, devs.indexOf(d));
+    placeGroups(R).forEach(g => { rp.appendChild(el("h3", "", title(g.f))); g.items.forEach(x => { const d = div("rp-place"); const hd = el("div", "rp-ph"); hd.append(el("b", "", x.t), el("small", "", placeSummary(x))); d.append(hd, placeBody(g.f, x.t, x.recs, di)); }); });
+    const qs = questions(R); if (qs.length) { h2("Questions asked"); const ol = el("ol", "ad-q"); qs.forEach(g => ol.appendChild(qItem(g, true))); rp.appendChild(ol); }
+    const notes = R.filter(isNote); h2("Every note, by device"); p(notes.length ? notesAbout(notes) + " The same notes are above, under the place each was left on; here each device's notes are together, so a device that wrote a lot reads as one voice." : "No notes in the record.", "ad-note");
+    if (notes.length) noteList(notes, div("ad-notelist"), true);
+    h2("What this record does not tell us"); const ul = el("ul", "rp-limits"); limits(R).forEach(t => ul.appendChild(el("li", "", t))); rp.appendChild(ul);
+    document.body.appendChild(rp); document.documentElement.classList.add("ad-report"); reportAt = Date.now(); return rp; }
+  function printReport() { if (nothing()) return; const rp = report();
+    Promise.all([...rp.querySelectorAll("img")].map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => { try { window.print(); } catch (e) { EK.toast("This browser could not open its print window"); } }); }
+  /* the browser's own Print (Ctrl+P) on this section prints the same report; on any other section the report steps aside */
+  window.addEventListener("beforeprint", () => { if (EK.current() !== "admin" || !merged().length) { report(false); return; } if (!$("adReport") || Date.now() - reportAt > 5000) report(); });
+  const dl = { xlsx: () => { if (!nothing()) download(xlsx(tables(merged())), tname() + ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); },
+    csv: () => { if (!nothing()) download(zip(tables(merged()).map(t => [t.file + ".csv", csvText(t.rows)])), tname() + "-csv.zip", "application/zip"); }, pdf: printReport };
+  sec.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => { const f = own.call(dl, b.dataset.dl) ? dl[b.dataset.dl] : null; if (f) f(); }));
+  window.addEventListener("load", () => sec.querySelectorAll(".ad-themes").forEach(p => p.textContent = themeText()));
+  /* for the team's own checks in the console */
+  EK.admin = { merged, load, exportJson, exportMd, systemPrompt: noText => systemPrompt(merged(), !!noText), tables: () => tables(merged()), csv: () => tables(merged()).map(t => ({ name: t.file + ".csv", text: csvText(t.rows) })), report, acts: () => acts(merged()) };
 
   EK.on("ek:show", id => { if (id === "admin") { render(); EK.context("admin", "the merged record", "\u2014 a note here stays in this browser"); } });
   /* a record built into the page (a public sample of the team's view): loaded through the same checks as a file, and
      named for what it is before anything else on the section */
-  if (PRE && Array.isArray(PRE.exports)) { load(PRE.exports, { source: String(PRE.source || "built-in record") });
-    const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
+  if (PRE && Array.isArray(PRE.exports)) { const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
+    sim = { src: String(PRE.source || "built-in record").slice(0, 40), title: str(PRE.title, 120), note: str(PRE.note, 1200) };   /* said again on the report and in the spreadsheet */
+    load(PRE.exports, { source: sim.src });
     $("adSimTitle").textContent = str(PRE.title, 120) || "A record built into this page"; $("adSimText").textContent = str(PRE.note, 1200); $("adSim").hidden = false;
     const le = sec.querySelector(".lede"), ki = sec.querySelector(".kicker"); if (le && str(PRE.lede, 400)) le.textContent = str(PRE.lede, 400); if (ki && str(PRE.kicker, 80)) ki.textContent = str(PRE.kicker, 80);
     /* the visitors' first-visit card would cover the record this page opens on */

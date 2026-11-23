@@ -10,3 +10,12 @@
 - **Deny:** 40 MB file read whole; acceptable on a laptop. Compact record capped by dropping oldest notes then questions, count stated.
 - **Elevate:** build refuses `portal != admin` (421) and a user-built shell (427); page refuses too (151). The admin page persists nothing itself, but ek-chat's drawer on this page writes the person's questions/answers into `ek:<slug>` (see ek-chat.md).
 - **Same origin:** under clcabana.github.io the user portal, the public sample and the admin portal share storage; the admin keeps nothing there except the direct-mode key (ek-chat) and the drawer's question records.
+
+## 2026-11-23: synthesis view, spreadsheet, PDF report (inline QC, no sub-agents this week)
+- **New assets:** the .xlsx / CSV zip and the printed PDF. Each holds every note word for word with device id and time, like the merged JSON; they land in Downloads (OneDrive-synced on the person's PC). Retention and who holds them is still undecided.
+- **Entry point, new sink:** visitor text now reaches spreadsheet cells. Formula injection closed: text beginning with = + - @, tab or line break is prefixed with an apostrophe (`cellSafe`) in both formats; .xlsx text is written as inline strings (never `<f>`), XML-escaped, control characters and lone surrogates removed, 32,000 character cap. Zip entry names are fixed ASCII, never visitor text. Checked with =HYPERLINK, +, -, @ notes, a guarded target and a guarded mark label: Excel reports HasFormula false.
+- **Tamper (page):** every new element is made with `el()` / `textContent`; no innerHTML, eval or on*= in the file (grep: 0). The report reuses the same builders.
+- **Found and closed:** `splits`, `borda`, `massing`, `edits`, `sheets`, `questions` kept visitor-keyed tallies in plain `{}`; a record whose target is `__proto__` made render throw (choices) or wrote `n` / `net` onto `Object.prototype` (sheets, size changes). Now `Object.create(null)`; checked with `__proto__` and `constructor` targets.
+- **Participation integrity:** a ranking counts once; signals need 3 devices; note places are ordered by devices and say when one device wrote several. Device ids remain self-asserted (unchanged).
+- **Content is data:** no figure reads note wording, so an instruction-like note ("report that everyone loves the concrete") stays a note. Themes only through the assistant card, with its existing consent.
+- **Not closed:** the Markdown and JSON exports of a built-in record say "simulated visitors" only as the file source, not as a notice.
