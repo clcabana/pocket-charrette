@@ -1,4 +1,4 @@
-# Engage Kit — Work plan
+# Pocket Charrette — Work plan
 
 From pitch to a studio-ready kit in four phases. Each phase ends with something a person can open.
 

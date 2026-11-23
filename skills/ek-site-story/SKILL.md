@@ -1,6 +1,6 @@
 ---
 name: ek-site-story
-description: Add a "the site as it is" section to an Engage Kit tool — the places on the site from the presentation's own photographs as a scroll-driven story (full-bleed image per place, floating caption), with one question per place, "must this stay as it is?", answered by a tap and a note. Use whenever the brief has site photographs, named places, constraints or opportunities tied to a spot on the site, or the user asks for a site walk, "what people value on the site", or a photo story that is not a dated history.
+description: Add a "the site as it is" section to a Pocket Charrette tool — the places on the site from the presentation's own photographs as a scroll-driven story (full-bleed image per place, floating caption), with one question per place, "must this stay as it is?", answered by a tap and a note. Use whenever the brief has site photographs, named places, constraints or opportunities tied to a spot on the site, or the user asks for a site walk, "what people value on the site", or a photo story that is not a dated history.
 ---
 
 # Site story

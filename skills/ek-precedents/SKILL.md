@@ -1,6 +1,6 @@
 ---
 name: ek-precedents
-description: Add an "Inspiration" section to an Engage Kit tool — the precedent buildings the design team looked at (other architects' work, shown as references), as a swipeable gallery on phones and a grid on desktop, where visitors say which feel right for this place and which do not, say why, and rank their top three. Use whenever the brief has precedents, reference projects, "inspiration" or mood images of other buildings, or the user asks what people think of the team's references.
+description: Add an "Inspiration" section to a Pocket Charrette tool — the precedent buildings the design team looked at (other architects' work, shown as references), as a swipeable gallery on phones and a grid on desktop, where visitors say which feel right for this place and which do not, say why, and rank their top three. Use whenever the brief has precedents, reference projects, "inspiration" or mood images of other buildings, or the user asks what people think of the team's references.
 ---
 
 # Precedents

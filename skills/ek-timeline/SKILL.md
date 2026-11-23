@@ -1,6 +1,6 @@
 ---
 name: ek-timeline
-description: Add an interactive site and community history timeline to an Engage Kit tool — dated events from the presentation as a scroll-driven story (full-bleed image per moment, floating caption, year rail), with a reaction surface so visitors can add their own memory or correction to any year. Use whenever the project brief has dated events, a site history, "how we got here", or the user asks for a timeline, chronology, or history feature.
+description: Add an interactive site and community history timeline to a Pocket Charrette tool — dated events from the presentation as a scroll-driven story (full-bleed image per moment, floating caption, year rail), with a reaction surface so visitors can add their own memory or correction to any year. Use whenever the project brief has dated events, a site history, "how we got here", or the user asks for a timeline, chronology, or history feature.
 ---
 
 # Timeline

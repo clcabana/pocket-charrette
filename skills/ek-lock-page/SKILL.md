@@ -1,6 +1,6 @@
 ---
 name: ek-lock-page
-description: Publish a built Engage Kit tool on a static host (GitHub Pages) as an encrypted page that opens with a passphrase in the browser — AES-256-GCM over the whole page, key from PBKDF2, decrypted by WebCrypto and written in place so storage, deep links and the microphone keep working. Use whenever a tool must go on a public static host but its content is for a closed group, or the user asks for a password on the site; never present it as access control.
+description: Publish a built Pocket Charrette tool on a static host (GitHub Pages) as an encrypted page that opens with a passphrase in the browser — AES-256-GCM over the whole page, key from PBKDF2, decrypted by WebCrypto and written in place so storage, deep links and the microphone keep working. Use whenever a tool must go on a public static host but its content is for a closed group, or the user asks for a password on the site; never present it as access control.
 ---
 
 # Lock a page

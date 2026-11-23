@@ -1,6 +1,6 @@
 ---
 name: ek-process-timeline
-description: Add a "Where we are" section to an Engage Kit tool, plus a one-line strip on Start — the project's approval and design gates in order, the gate we are at and the next one marked, each gate in the deck's own words with its slide, the deck's dated milestones, and an optional parts-by-steps matrix; the visitor asks about any gate, and the next gate points back to the first question on Start. Use whenever the brief has schedule.gates, or the user asks to show the process, the next steps, the approvals path, "where are we", or when the community can still have a say.
+description: Add a "Where we are" section to a Pocket Charrette tool, plus a one-line strip on Start — the project's approval and design gates in order, the gate we are at and the next one marked, each gate in the deck's own words with its slide, the deck's dated milestones, and an optional parts-by-steps matrix; the visitor asks about any gate, and the next gate points back to the first question on Start. Use whenever the brief has schedule.gates, or the user asks to show the process, the next steps, the approvals path, "where are we", or when the community can still have a say.
 ---
 
 # Process timeline

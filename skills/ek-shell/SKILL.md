@@ -1,6 +1,6 @@
 ---
 name: ek-shell
-description: Build the single-file HTML container that every Engage Kit feature plugs into — project header, feature navigation, persistent reaction bar, the window.EK reaction bus, local storage, theming from the project palette, and the accessibility floor. Use this before any feature skill, and whenever the user needs the page shell, navigation, reaction bus, or theme for an engagement tool changed.
+description: Build the single-file HTML container that every Pocket Charrette feature plugs into — project header, feature navigation, persistent reaction bar, the window.EK reaction bus, local storage, theming from the project palette, and the accessibility floor. Use this before any feature skill, and whenever the user needs the page shell, navigation, reaction bus, or theme for an engagement tool changed.
 ---
 
 # Shell

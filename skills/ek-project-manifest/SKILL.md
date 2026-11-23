@@ -1,11 +1,11 @@
 ---
 name: ek-project-manifest
-description: Decide which Engage Kit features a specific project should install, and write project.config.json with a one-sentence reason for each include and skip. Use this after ek-ingest-presentation, whenever the user asks what features their engagement tool should have, wants to add or remove a feature, or asks why a feature was or wasn't included.
+description: Decide which Pocket Charrette features a specific project should install, and write project.config.json with a one-sentence reason for each include and skip. Use this after ek-ingest-presentation, whenever the user asks what features their engagement tool should have, wants to add or remove a feature, or asks why a feature was or wasn't included.
 ---
 
 # Project manifest
 
-The manifest is the whole point of Engage Kit: a project installs only what its decisions need. Write
+The manifest is the whole point of Pocket Charrette: a project installs only what its decisions need. Write
 `project.config.json` (schema in the repo root example) from `work/brief.json`.
 
 ## Decision table

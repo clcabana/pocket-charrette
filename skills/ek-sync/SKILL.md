@@ -1,6 +1,6 @@
 ---
 name: ek-sync
-description: Give an Engage Kit tool one shared record, so every device's reactions reach the design team as they are made instead of staying on each phone until someone exports a file. Adds the sending script and an honest privacy card to the user portal, a "Shared record" loader to the admin portal, and ships a small local store for testing and for sessions run from the team's own computer. Use when a project needs many people's reactions in one place, when the admin portal should read everyone's reactions live, or when the manifest's data.sync_target is being set up or changed.
+description: Give a Pocket Charrette tool one shared record, so every device's reactions reach the design team as they are made instead of staying on each phone until someone exports a file. Adds the sending script and an honest privacy card to the user portal, a "Shared record" loader to the admin portal, and ships a small local store for testing and for sessions run from the team's own computer. Use when a project needs many people's reactions in one place, when the admin portal should read everyone's reactions live, or when the manifest's data.sync_target is being set up or changed.
 ---
 
 # Shared record (sync)

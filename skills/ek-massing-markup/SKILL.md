@@ -1,6 +1,6 @@
 ---
 name: ek-massing-markup
-description: Add location-specific commenting and light editing to the Engage Kit 3D massing viewer — drop a pin on a block face to comment, and nudge a block's height or position to show what the visitor would change. Use whenever ek-site-massing-3d is installed and comments need to be tied to a place on the model, or the user asks for markups, annotations, pins, or "let people edit the massing".
+description: Add location-specific commenting and light editing to the Pocket Charrette 3D massing viewer — drop a pin on a block face to comment, and nudge a block's height or position to show what the visitor would change. Use whenever ek-site-massing-3d is installed and comments need to be tied to a place on the model, or the user asks for markups, annotations, pins, or "let people edit the massing".
 ---
 
 # Massing markup

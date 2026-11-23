@@ -1,6 +1,6 @@
 ---
 name: ek-drawing-markup
-description: Add 2D sketching and markup to an Engage Kit tool — plans, sections, axons and site drawings from the deck as sheets, drawn over in the browser with a pen and short labels, or printed, sketched by hand, photographed and added back onto the matching sheet. Use whenever the user asks for sketching, redlines, markups, "draw on the plan", or wants hand-drawn feedback to be part of the record.
+description: Add 2D sketching and markup to a Pocket Charrette tool — plans, sections, axons and site drawings from the deck as sheets, drawn over in the browser with a pen and short labels, or printed, sketched by hand, photographed and added back onto the matching sheet. Use whenever the user asks for sketching, redlines, markups, "draw on the plan", or wants hand-drawn feedback to be part of the record.
 ---
 
 # Drawing markup

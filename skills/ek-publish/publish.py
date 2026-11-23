@@ -147,7 +147,7 @@ def private_readme(m: dict, pub: dict, links: dict, locks: dict, pass_dir: Path 
     host = pub["host"]
     chat = m.get("chat") or {}
     L = [PRIVATE_LINE, "",
-         f"# {name}", "", "An engagement tool built with Engage Kit. It has two portals, each its own page.", "",
+         f"# {name}", "", "An engagement tool built with Pocket Charrette. It has two portals, each its own page.", "",
          "## Links", "",
          f"- **User portal** ({'passphrase' if locks['user'] else 'public, no passphrase'}): {links['user']}",
          f"- **Admin portal** ({'passphrase' if locks['admin'] else 'public, no passphrase'}): {links['admin']}", ""]
@@ -430,7 +430,7 @@ def publish(args, mpath: Path) -> int:
     if pub.get("public_readme") is True:
         pub_readme.write_text(public_readme(titles["user"], links["user"], locks["user"]), encoding="utf-8", newline="\n")
         print(f"[publish] public README (title and user link only) → {pub_readme}")
-    elif pub_readme.is_file() and "built with Engage Kit" in pub_readme.read_text(encoding="utf-8", errors="replace"):
+    elif pub_readme.is_file() and any(s in pub_readme.read_text(encoding="utf-8", errors="replace") for s in ("built with Pocket Charrette", "built with Engage Kit")):
         pub_readme.unlink()
         print(f"[publish] removed an older public README from {publish_root} (it named the project); upload the folder again")
 

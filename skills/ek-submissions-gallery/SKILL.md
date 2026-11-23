@@ -1,6 +1,6 @@
 ---
 name: ek-submissions-gallery
-description: Add an "Explore submissions" section to an Engage Kit tool where everyone — visitors, designers, client — can browse, compare and react to the models, markups and sketches other people have uploaded. Use whenever ek-model-roundtrip or ek-drawing-markup is installed, or the user asks to show what people have come up with, a gallery of responses, or to make participation visible to all portals.
+description: Add an "Explore submissions" section to a Pocket Charrette tool where everyone — visitors, designers, client — can browse, compare and react to the models, markups and sketches other people have uploaded. Use whenever ek-model-roundtrip or ek-drawing-markup is installed, or the user asks to show what people have come up with, a gallery of responses, or to make participation visible to all portals.
 ---
 
 # Submissions gallery

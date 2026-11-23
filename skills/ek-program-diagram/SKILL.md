@@ -1,6 +1,6 @@
 ---
 name: ek-program-diagram
-description: Add an interactive proposed-program diagram to an Engage Kit tool — program areas drawn as proportional blocks (treemap), a floating card per space with a grow/shrink control, and a "what matters to you" top-five ranking. Use whenever the brief lists program areas, functional program, room sizes, or the user asks for a program diagram, bubble diagram, or space-priority exercise.
+description: Add an interactive proposed-program diagram to a Pocket Charrette tool — program areas drawn as proportional blocks (treemap), a floating card per space with a grow/shrink control, and a "what matters to you" top-five ranking. Use whenever the brief lists program areas, functional program, room sizes, or the user asks for a program diagram, bubble diagram, or space-priority exercise.
 ---
 
 # Program diagram

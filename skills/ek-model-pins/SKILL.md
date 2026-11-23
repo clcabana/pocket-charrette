@@ -1,6 +1,6 @@
 ---
 name: ek-model-pins
-description: Let visitors drop pins anywhere on the Engage Kit 3D site model (terrain, water or a building) and say what the spot means — "where should it go?" (a program element the model does not have yet) and "what about this spot?" (change, question). Use whenever ek-site-model is installed and the user wants location-specific comments, pins, markers or "put it here" reactions on the team's own model; not for the deck-drawn option boxes (that is ek-massing-markup on ek-site-massing-3d).
+description: Let visitors drop pins anywhere on the Pocket Charrette 3D site model (terrain, water or a building) and say what the spot means — "where should it go?" (a program element the model does not have yet) and "what about this spot?" (change, question). Use whenever ek-site-model is installed and the user wants location-specific comments, pins, markers or "put it here" reactions on the team's own model; not for the deck-drawn option boxes (that is ek-massing-markup on ek-site-massing-3d).
 ---
 
 # Model pins

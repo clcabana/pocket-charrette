@@ -1,6 +1,6 @@
 ---
 name: ek-chat
-description: Add an "Ask" chat drawer to the Engage Kit reaction bar that answers visitors' questions about the project from the brief's facts, on the creator's own Anthropic account (through a Cloudflare Worker proxy, or a key typed into the admin portal), and records every question as a `question` reaction so the team learns what keeps being asked. Use when a project wants visitors to be able to ask about the plan, when the admin portal needs an LLM to analyse reactions, or when the chat proxy has to be deployed or changed.
+description: Add an "Ask" chat drawer to the Pocket Charrette reaction bar that answers visitors' questions about the project from the brief's facts, on the creator's own Anthropic account (through a Cloudflare Worker proxy, or a key typed into the admin portal), and records every question as a `question` reaction so the team learns what keeps being asked. Use when a project wants visitors to be able to ask about the plan, when the admin portal needs an LLM to analyse reactions, or when the chat proxy has to be deployed or changed.
 ---
 
 # Ask (chat)

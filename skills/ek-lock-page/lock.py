@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ek-lock-page — publish a built Engage Kit tool as an encrypted page that a passphrase opens in the browser.
+ek-lock-page — publish a built Pocket Charrette tool as an encrypted page that a passphrase opens in the browser.
 
   python skills/ek-lock-page/lock.py --in output/index.html --out docs/<path>/index.html \
          --passphrase-file <file> [--manifest project.config.json] [--iterations 600000]
@@ -162,7 +162,7 @@ def main(argv=None) -> int:
         generated = True
     if len(pw) < args.min_length or len(set(pw)) < 8:
         sys.exit(f"passphrase is too weak ({len(pw)} characters, {len(set(pw))} distinct); use at least {args.min_length} characters with real variety, or delete the file to have one generated")
-    name, palette, lock_key, manifest = "Engage Kit tool", {}, "", None
+    name, palette, lock_key, manifest = "Pocket Charrette tool", {}, "", None
     if args.manifest and args.manifest.is_file():
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         name = str((manifest.get("project") or {}).get("name") or name)[:80]

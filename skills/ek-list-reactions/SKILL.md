@@ -1,6 +1,6 @@
 ---
 name: ek-list-reactions
-description: Add a "what matters most" section to an Engage Kit tool — the design team's guiding principles and the parts of the plan as a list in their own words, each item expandable with a reaction surface, and a per-list top-five ranking. Use whenever the brief has principles, objectives, values, or program elements without areas, or the user asks for a priorities exercise, "rank the principles", or wants people to react to a list of statements rather than a drawing.
+description: Add a "what matters most" section to a Pocket Charrette tool — the design team's guiding principles and the parts of the plan as a list in their own words, each item expandable with a reaction surface, and a per-list top-five ranking. Use whenever the brief has principles, objectives, values, or program elements without areas, or the user asks for a priorities exercise, "rank the principles", or wants people to react to a list of statements rather than a drawing.
 ---
 
 # List reactions

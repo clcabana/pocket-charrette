@@ -1,6 +1,6 @@
 ---
 name: ek-site-model
-description: Add the design team's own 3D site model to an Engage Kit tool — terrain, water, trees, existing and proposed buildings exported from a Rhino .3dm file — as a viewer with Massing Studio's interaction (orbit, pan, pinch, sun with shadows, floating labels, eye level at each building), where every proposed building is a reaction target. Use whenever the team has a Rhino site model, the user asks to "put the model in the tool", wants people to walk the site in 3D, stand at a building, or react to where things are placed; not for options drawn as boxes from a deck (that is ek-site-massing-3d).
+description: Add the design team's own 3D site model to a Pocket Charrette tool — terrain, water, trees, existing and proposed buildings exported from a Rhino .3dm file — as a viewer with Massing Studio's interaction (orbit, pan, pinch, sun with shadows, floating labels, eye level at each building), where every proposed building is a reaction target. Use whenever the team has a Rhino site model, the user asks to "put the model in the tool", wants people to walk the site in 3D, stand at a building, or react to where things are placed; not for options drawn as boxes from a deck (that is ek-site-massing-3d).
 ---
 
 # Site model

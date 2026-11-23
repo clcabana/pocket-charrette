@@ -1,6 +1,6 @@
 ---
 name: ek-admin
-description: Add the design team's Admin section to the admin portal of an Engage Kit tool — load the phones' "What we heard" JSON exports, merge them in memory, read them as one record (counts with device counts, choice splits, Borda-style rankings, markup per sheet, the questions visitors asked, grouped), ask the assistant to analyse the merged record, and export it as JSON or as the Markdown synthesis draft. Use when the team needs to collect and read the exports from several phones, or asks for an admin view, a merged record, or "what did everyone say".
+description: Add the design team's Admin section to the admin portal of a Pocket Charrette tool — load the phones' "What we heard" JSON exports, merge them in memory, read them as one record (counts with device counts, choice splits, Borda-style rankings, markup per sheet, the questions visitors asked, grouped), ask the assistant to analyse the merged record, and export it as JSON or as the Markdown synthesis draft. Use when the team needs to collect and read the exports from several phones, or asks for an admin view, a merged record, or "what did everyone say".
 ---
 
 # Admin

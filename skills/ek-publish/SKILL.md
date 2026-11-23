@@ -1,6 +1,6 @@
 ---
 name: ek-publish
-description: Publish a finished Engage Kit tool as two portals — a user portal (public or passphrase) for the community and an admin portal (passphrase) for the design team — on the creator's own GitHub Pages or their own domain, and write the private project README with both links, where the passphrases are, how to re-lock, the chat setup and what the host sees. Use after the final review, or whenever the person asks to publish, host, re-lock, change a passphrase or get the links.
+description: Publish a finished Pocket Charrette tool as two portals — a user portal (public or passphrase) for the community and an admin portal (passphrase) for the design team — on the creator's own GitHub Pages or their own domain, and write the private project README with both links, where the passphrases are, how to re-lock, the chat setup and what the host sees. Use after the final review, or whenever the person asks to publish, host, re-lock, change a passphrase or get the links.
 ---
 
 # Publish

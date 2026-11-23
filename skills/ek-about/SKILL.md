@@ -1,6 +1,6 @@
 ---
 name: ek-about
-description: Put the design team's own account of the plan on the Start page of an Engage Kit tool — the deck's narrative, verbatim, as a short intro (the first block) with the rest behind "In the design team's words", every paragraph a reaction target (note or voice through the bar). Use when the brief has about.blocks and ek-about is installed, or when the user wants the team's written account of the plan shown so residents can respond to it paragraph by paragraph.
+description: Put the design team's own account of the plan on the Start page of a Pocket Charrette tool — the deck's narrative, verbatim, as a short intro (the first block) with the rest behind "In the design team's words", every paragraph a reaction target (note or voice through the bar). Use when the brief has about.blocks and ek-about is installed, or when the user wants the team's written account of the plan shown so residents can respond to it paragraph by paragraph.
 ---
 
 # About the plan (on Start)

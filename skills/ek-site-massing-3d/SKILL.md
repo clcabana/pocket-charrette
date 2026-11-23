@@ -1,6 +1,6 @@
 ---
 name: ek-site-massing-3d
-description: Add an interactive 3D site and massing viewer to an Engage Kit tool using three.js — context blocks, each design option as massing, orbit and sun controls, an option switcher, and a per-device vote. Use whenever the brief has massing options, heights, footprints, site plans, or the user asks for a 3D model, massing study, or "let people walk around the options".
+description: Add an interactive 3D site and massing viewer to a Pocket Charrette tool using three.js — context blocks, each design option as massing, orbit and sun controls, an option switcher, and a per-device vote. Use whenever the brief has massing options, heights, footprints, site plans, or the user asks for a 3D model, massing study, or "let people walk around the options".
 ---
 
 # Site massing 3D

@@ -1,6 +1,6 @@
 ---
 name: ek-voice-reactions
-description: Add a spoken dictation box to an Engage Kit tool — a "Speak" button on the shared reaction bar that opens a drawer where the visitor talks, sees their words typed live, gets a short typed draft (tidied by the project assistant when one is configured), edits it or speaks a correction, and adds it as a typed note tied to whatever they are looking at. No audio is ever stored. Use whenever the audience meets in person, uses phones, is less likely to type, or the user asks for voice notes, spoken comments, dictation, or "speak reactions".
+description: Add a spoken dictation box to a Pocket Charrette tool — a "Speak" button on the shared reaction bar that opens a drawer where the visitor talks, sees their words typed live, gets a short typed draft (tidied by the project assistant when one is configured), edits it or speaks a correction, and adds it as a typed note tied to whatever they are looking at. No audio is ever stored. Use whenever the audience meets in person, uses phones, is less likely to type, or the user asks for voice notes, spoken comments, dictation, or "speak reactions".
 ---
 
 # Voice reactions (spoken dictation box)

@@ -1,4 +1,4 @@
-# Engage Kit
+# Pocket Charrette
 
 **A kit for participatory design: turn a project's own presentation into a tool where people react to the actual drawings, and the design team reads exactly what was said and where.**
 
@@ -12,7 +12,7 @@ A lot of community consultation is a performance. It is held because it is requi
 are already made: people are shown finished work, handed a comment card, and thanked, and a report says the community
 was consulted. People are heard, with no assurance that what they say will change anything.
 
-Participatory design asks for something else, and Engage Kit is built around it:
+Participatory design asks for something else, and Pocket Charrette is built around it:
 
 - **React to the work itself.** People mark up the team's own plans, turn the model, say whether a view works and
   rank what matters, early enough that the answer can matter.
@@ -27,11 +27,11 @@ people who open it.
 
 ## Live links
 
-- **[Engage Kit info page →](https://clcabana.github.io/engage-kit/)** the demo video, why it exists, how it works, and how to build one from your own deck.
+- **[Pocket Charrette info page →](https://clcabana.github.io/engage-kit/)** the demo video, why it exists, how it works, and how to build one from your own deck.
 - **[Open sample →](https://clcabana.github.io/engage-kit/sample/)** a student studio project for a hypothetical design institute, built by the skills from its own deck.
   It opens on the design team's view with a **simulated** record built in (188 reactions from 20 visitors played by AI personas; not real feedback).
 
-Engage Kit is not an app. It is a small library of *skills* (plain-language instruction files) plus four
+Pocket Charrette is not an app. It is a small library of *skills* (plain-language instruction files) plus four
 *agents* (an orchestrator and three quality-control reviewers: design, technical, security) that any current AI model can read. You hand it
 your pre-design deck; it produces a self-contained, interactive engagement site that installs only the
 features your project needs. When models improve, the same skills produce a better tool. Nothing to subscribe to.
@@ -117,7 +117,7 @@ both portals locked, the assistant for the team only.
 
 ## Why skills, not software
 
-| Platform tools (OpenPoint, EngagementHQ, GoVocal) | Engage Kit |
+| Platform tools (OpenPoint, EngagementHQ, GoVocal) | Pocket Charrette |
 |---|---|
 | Built and priced for municipalities | Free; the cost is the model time you already pay for |
 | Fixed feature set, mostly text-based | Only the features this project needs, in the project's own graphics |

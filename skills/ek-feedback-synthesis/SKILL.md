@@ -1,6 +1,6 @@
 ---
 name: ek-feedback-synthesis
-description: Turn every reaction an Engage Kit tool collected — votes, notes, pins, voice clips, edits — into a traceable synthesis view inside the tool and an exportable synthesis document for the step-7 feedback meeting. Use whenever the user asks what people said, for a "what we heard" report, results, synthesis, export, or when the tool is complete and needs its results section.
+description: Turn every reaction a Pocket Charrette tool collected — votes, notes, pins, voice clips, edits — into a traceable synthesis view inside the tool and an exportable synthesis document for the step-7 feedback meeting. Use whenever the user asks what people said, for a "what we heard" report, results, synthesis, export, or when the tool is complete and needs its results section.
 ---
 
 # Feedback synthesis
