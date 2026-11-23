@@ -2,9 +2,9 @@
 
 **A kit for participatory design: turn a project's own presentation into a tool where people react to the actual drawings, and the design team reads exactly what was said and where.**
 
-[![Watch the one-minute demo](docs/demo-poster.jpg)](https://clcabana.github.io/engage-kit/)
+[![Watch the one-minute demo](docs/demo-poster.jpg)](https://clcabana.github.io/pocket-charrette/)
 
-*One-minute demo (no sound), on the [info page](https://clcabana.github.io/engage-kit/). The reactions in it are test data from simulated visitors, and the shared record it shows is a prototype.*
+*One-minute demo (no sound), on the [info page](https://clcabana.github.io/pocket-charrette/). The reactions in it are test data from simulated visitors, and the shared record it shows is a prototype.*
 
 ## Why
 
@@ -27,8 +27,8 @@ people who open it.
 
 ## Live links
 
-- **[Pocket Charrette info page →](https://clcabana.github.io/engage-kit/)** the demo video, why it exists, how it works, and how to build one from your own deck.
-- **[Open sample →](https://clcabana.github.io/engage-kit/sample/)** a student studio project for a hypothetical design institute, built by the skills from its own deck.
+- **[Pocket Charrette info page →](https://clcabana.github.io/pocket-charrette/)** the demo video, why it exists, how it works, and how to build one from your own deck.
+- **[Open sample →](https://clcabana.github.io/pocket-charrette/sample/)** a student studio project for a hypothetical design institute, built by the skills from its own deck.
   It opens on the design team's view with a **simulated** record built in (188 reactions from 20 visitors played by AI personas; not real feedback).
 
 Pocket Charrette is not an app. It is a small library of *skills* (plain-language instruction files) plus four
@@ -43,7 +43,7 @@ features your project needs. When models improve, the same skills produce a bett
 ## What you get
 
 ```
-engage-kit/
+pocket-charrette/
 ├── docs/index.html          ← the GitHub Pages site: the demo video, the argument, "build your own tool" walkthrough
 ├── demo/index.html          ← working prototype: a sample engagement tool with 5 features installed
 ├── project.config.json      ← example manifest: which skills a project installs and why
