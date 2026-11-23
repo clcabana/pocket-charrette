@@ -1,6 +1,8 @@
 # Pocket Charrette
 
-**A kit for participatory design: turn a project's own presentation into a tool where people react to the actual drawings, and the design team reads exactly what was said and where.**
+Pocket Charrette turns a project presentation into a tool for participatory design. Team members, clients, or users can react to presentation content through the tool: they can submit sketches, mark up drawings, explore and play with the site model and express their priorities. Every reaction is recorded and analyzed by the tool, producing a synthesis in which any insight is accountable to a database of feedback.
+
+The kit is not an app, however. It is a library of plain-language skills that any AI model follows to rebuild the tool, so that each presentation is made by the most up-to-date models and suits that presentation's audience, purpose, and graphic style.
 
 [![Watch the one-minute demo](docs/demo-poster.jpg)](https://clcabana.github.io/pocket-charrette/)
 
