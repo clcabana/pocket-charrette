@@ -9,3 +9,6 @@
 - **Deny:** <=10 gates, <=16 entries, 8x8 matrix bound the markup; render O(gates x reactions).
 - **Elevate:** reads --brief/--out, writes --out; stdlib; no subprocess, network or credentials.
 - **Open:** duplicate gate names merge reactions (warned). Gate names are not whitespace-collapsed (a newline reaches `data-target`; harmless, `tx` flattens it in the Markdown).
+
+## 2026-12-04, inline review: optional `source` text
+Brief text, cut to 140 characters, whitespace collapsed, HTML-escaped into the card. No new sink, no fetch. It changes an attribution line only.

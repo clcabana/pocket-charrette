@@ -81,8 +81,10 @@ def schedule_from_brief(brief: dict, warnings: list[str]) -> dict:
         if not text:
             warnings.append(f"schedule.gates[{i}] ({name}) has no text; only the name is shown")
         note = cut(str(g.get("note") or "").strip(), MAX_TEXT, warnings, f"schedule.gates[{i}] ({name}) note")
-        gates.append({"name": name, "status": status, "text": text, "note": note,
-                      "slide": slide_of(g.get("source_slide"), warnings, f"schedule.gates[{i}] ({name})")})
+        # A gate that is not in the deck (the team's own statement of its process) names its source instead of a slide.
+        source = " ".join(str(g.get("source") or "").split())[:140]
+        gates.append({"name": name, "status": status, "text": text, "note": note, "source": source,
+                      "slide": None if (source and g.get("source_slide") in (None, "")) else slide_of(g.get("source_slide"), warnings, f"schedule.gates[{i}] ({name})")})
     if len(gates) > MAX_GATES:
         warnings.append(f"{len(gates)} gates; only the first {MAX_GATES} are shown")
         gates = gates[:MAX_GATES]
@@ -145,7 +147,8 @@ def section_html(s: dict, question: str = "") -> str:
             f'        <span class="kicker pr-st">{STATUS[st]}</span>\n'
             f'        <button type="button" class="pr-sel" aria-pressed="false"><span class="sr">{i + 1} of {n},{STATUS[st].lower()}: </span>{e_name}</button>\n'
             f'        {text}\n'
-            f'        <small class="pr-src">From the presentation, {html.escape(slide_txt(g["slide"]))}</small>\n'
+            + (f'        <small class="pr-src">Source: {html.escape(g["source"])}</small>\n' if g.get("source") and g["slide"] is None
+               else f'        <small class="pr-src">From the presentation, {html.escape(slide_txt(g["slide"]))}</small>\n') +
             f'        {note}\n'
             f'        {ask}\n'
             f'        <div class="row pr-acts"><button type="button" class="pr-ask">Ask about this</button></div>\n'

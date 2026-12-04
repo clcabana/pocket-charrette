@@ -66,3 +66,6 @@ replaced on every run:
   Visitor text is rendered with `textContent`.
 - Notes are per device and say so.
 - Shell tokens only (`.kicker`, `var(--radius,6px)`, `var(--float)`); weights 300/500; 44 px targets.
+
+## Gates that are not in the deck
+`schedule.gates[].source` (optional text, 140 characters): for a step the team states itself. With no `source_slide` the card reads "Source: ..." in place of "From the presentation, slide N". The text is HTML-escaped.

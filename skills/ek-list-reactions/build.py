@@ -99,6 +99,17 @@ def clean_tags(v, warnings: list[str], where: str) -> list[str]:
     return tags
 
 
+def clean_thumb(v) -> str:
+    """An optional picture for a space, already embedded by whoever built the brief: a JPEG or PNG data URI of at
+    most 120 KB with a plain base64 payload. Anything else is dropped (no paths are read here, nothing is fetched)."""
+    if not isinstance(v, str) or len(v) > 120_000:
+        return ""
+    head, _, payload = v.partition(",")
+    if head not in ("data:image/jpeg;base64", "data:image/png;base64") or not payload.isascii():
+        return ""
+    return v if payload.replace("+", "").replace("/", "").replace("=", "").isalnum() else ""
+
+
 def groups_from_brief(brief: dict, wanted: list[str], warnings: list[str], lists: dict | None = None) -> list[dict]:
     lists = lists or {}
     # the sheet names ek-drawing-markup builds (it falls back to site.plan_image as "Site plan")
@@ -152,7 +163,7 @@ def groups_from_brief(brief: dict, wanted: list[str], warnings: list[str], lists
             source = " ".join(source.split())[:120] if isinstance(source, str) else ""
             items.append({"name": name, "text": text if not tbc else tbc_text, "tbc": tbc, "source": source,
                           "slide": None if source else slide_of(it.get("source_slide"), warnings, f"{where}[{i}] ({name})"),
-                          "contested": bool(it.get("contested")), "note": note, "tags": tags})
+                          "contested": bool(it.get("contested")), "note": note, "tags": tags, "thumb": clean_thumb(it.get("thumb"))})
         if not items:
             if gid not in GROUPS:
                 warnings.append(f"lists.{gid} has no usable items; not shown")
@@ -211,7 +222,7 @@ def section_html(groups: list[dict]) -> str:
                 matter += '<button type="button" class="ls-plan">Show on plan</button>'
             lis.append(
                 f'      <li class="ls-item{tbc_cls}" data-target="{html.escape(it["name"])}" data-slide="{html.escape(slide_txt)}"{tags_attr}>\n'
-                f'        <button type="button" class="ls-head" aria-expanded="false" aria-controls="lsBody-{g["id"]}-{i}"><span class="ls-name">{html.escape(it["name"])}</span>{tags_html}{badge}</button>\n'
+                f'        <button type="button" class="ls-head" aria-expanded="false" aria-controls="lsBody-{g["id"]}-{i}">{('<img class="ls-thumb" src="' + it["thumb"] + '" alt="" loading="lazy" decoding="async">') if it.get("thumb") else ""}<span class="ls-name">{html.escape(it["name"])}</span>{tags_html}{badge}</button>\n'
                 f'        <div class="ls-body" id="lsBody-{g["id"]}-{i}" hidden>\n'
                 f'          <p>{html.escape(it["text"])}</p>\n'
                 f'          <small class="ls-src">{html.escape(src)}</small>{note}{ct}\n'
@@ -288,6 +299,7 @@ STYLE = """<style data-feature="list">
 .ls-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius,6px);overflow:hidden;box-shadow:var(--float,none)}
 .ls-item.tbc{border-style:dashed}
 .ls-head{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:12px 14px;border:none;border-radius:0;background:transparent;color:var(--ink);text-align:left;font-size:18px;font-weight:500;line-height:1.2}
+.ls-thumb{flex:0 0 auto;width:72px;height:54px;object-fit:cover;border-radius:6px;background:var(--soft)} .ls-pthumb{width:40px;height:30px;object-fit:cover;border-radius:4px}
 .ls-head:hover{background:var(--soft)} .ls-head:focus-visible{outline:3px solid var(--marker);outline-offset:-3px}
 .ls-head[aria-expanded=true]{background:var(--soft)}
 .ls-name{flex:1 1 auto;overflow-wrap:anywhere}
@@ -413,7 +425,7 @@ SCRIPT = """<script data-feature="list">
   /* ranking, per list (lists with rank:false have no ranking panel) */
   groups.filter(g => g.querySelector(".ls-rankbtn")).forEach(g => { const btn = g.querySelector(".ls-rankbtn"), box = g.querySelector(".ls-rankbox"), picksEl = g.querySelector(".ls-picks"), save = g.querySelector(".ls-save"), cancel = g.querySelector(".ls-cancel"), row = g.querySelector(".ls-rankrow");
     const names = [...g.querySelectorAll(".ls-item")].map(li => li.dataset.target); const top = gTop(g); let picks = [];
-    function drawPicks() { picksEl.textContent = ""; names.forEach(n => { const b = document.createElement("button"); b.type = "button"; const i = picks.indexOf(n); b.setAttribute("aria-pressed", String(i >= 0)); const tag = document.createElement("b"); tag.textContent = i >= 0 ? String(i + 1) : "+"; b.appendChild(tag); b.appendChild(document.createTextNode(n)); b.setAttribute("aria-label", n + (i >= 0 ? ", ranked " + (i + 1) : ", not ranked")); b.addEventListener("click", () => { const k = picks.indexOf(n); if (k >= 0) picks.splice(k, 1); else if (picks.length < top) picks.push(n); else { EK.toast(top + " chosen \\u2014 remove one first"); return; } drawPicks(); }); picksEl.appendChild(b); }); save.disabled = !picks.length; save.textContent = picks.length ? "Save my top " + picks.length : "Save my top " + top; }
+    function drawPicks() { picksEl.textContent = ""; names.forEach(n => { const b = document.createElement("button"); b.type = "button"; const i = picks.indexOf(n); b.setAttribute("aria-pressed", String(i >= 0)); const tag = document.createElement("b"); tag.textContent = i >= 0 ? String(i + 1) : "+"; b.appendChild(tag); { const li0 = [...g.querySelectorAll(".ls-item")].find(x => x.dataset.target === n), th = li0 && li0.querySelector(".ls-thumb"); if (th) { const im = th.cloneNode(); im.className = "ls-pthumb"; b.appendChild(im); } } b.appendChild(document.createTextNode(n)); b.setAttribute("aria-label", n + (i >= 0 ? ", ranked " + (i + 1) : ", not ranked")); b.addEventListener("click", () => { const k = picks.indexOf(n); if (k >= 0) picks.splice(k, 1); else if (picks.length < top) picks.push(n); else { EK.toast(top + " chosen \\u2014 remove one first"); return; } drawPicks(); }); picksEl.appendChild(b); }); save.disabled = !picks.length; save.textContent = picks.length ? "Save my top " + picks.length : "Save my top " + top; }
     btn.addEventListener("click", () => { picks = names.map(n => ({ n, r: rankOf(n) })).filter(x => x.r).sort((a, b) => a.r - b.r).map(x => x.n).slice(0, top); drawPicks(); closeAll(); row.hidden = true; box.hidden = false; picksEl.querySelector("button").focus(); EK.context("list", "ranking: " + gTitle(g).toLowerCase(), "\\u2014 tap items in order of importance", "your ranking"); });
     cancel.addEventListener("click", () => { box.hidden = true; row.hidden = false; btn.focus(); groupContext(); });
     save.addEventListener("click", () => { const old = mine().filter(r => r.kind === "vote" && Number.isInteger(r.value) && names.includes(r.target)); const made = [];

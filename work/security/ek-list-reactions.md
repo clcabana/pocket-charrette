@@ -14,3 +14,6 @@
 - **Tamper:** tags filter via `JSON.parse(dataset.tags)` + `includes`, chips via escaped markup; matters toggles are kind 'vote' value 'matters' and export through `tx` as "matters to me".
 - **Real data (projects/qop-masterplan):** `trees_from_extract.py` builds 33 items from a third party's arborist report; `STOP` drops page header/footer lines. Scanned all `lists[0].items[*].name/text`: no firm name, phone, email, URL, street address or postcode; built page has no firm token or phone pattern. `lists_note` (brief-only) and the list's own `note` name no firm. The script itself holds the firm's name in `STOP` (gitignored, fine; never copy it into skills/).
 - **Disclose:** the dispositions (Remove/Modify/Monitor) are the arborist's professional recommendations republished verbatim and made filterable; the list title presents them as "in the way". The report's author and the client must consent before a public URL (already a data note for third-party drawings).
+
+## 2026-12-04, inline review: optional `thumb` image
+Accepted only as `data:image/jpeg;base64,` or `data:image/png;base64,` with an ASCII base64 payload, at most 120 KB; anything else is dropped. No path is read and nothing is fetched. It is set through an attribute (`href` on an SVG image, `src` on an img): an image in either cannot run script. SVG data URIs are refused by the prefix check.

@@ -125,3 +125,6 @@ poster"). A placeholder item ("[wording to confirm]") keeps the standard line.
   tabs, filter and tag chips (only the round count / rank / "matters" badges stay pills), weights 300 / 500.
 - Copy says "say" only when `EK.hasKind('voice')` is true at load (the lede uses the shell's
   `data-with-voice` / `data-without-voice` attributes; the toast checks at click time).
+
+## A picture per item
+`thumb` on an item (optional): a JPEG or PNG `data:` URI of at most 120 KB, validated as in `ek-program-diagram`. It is shown as a small thumbnail beside the item's name and on its ranking button, with empty alt text (the name carries the meaning).

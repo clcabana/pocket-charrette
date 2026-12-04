@@ -32,6 +32,17 @@ def json_inline(obj) -> str:
             .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 
 
+def clean_thumb(v) -> str:
+    """An optional picture for a space, already embedded by whoever built the brief: a JPEG or PNG data URI of at
+    most 120 KB with a plain base64 payload. Anything else is dropped (no paths are read here, nothing is fetched)."""
+    if not isinstance(v, str) or len(v) > 120_000:
+        return ""
+    head, _, payload = v.partition(",")
+    if head not in ("data:image/jpeg;base64", "data:image/png;base64") or not payload.isascii():
+        return ""
+    return v if payload.replace("+", "").replace("/", "").replace("=", "").isalnum() else ""
+
+
 def spaces_from_brief(brief: dict, warnings: list[str]) -> tuple[list[dict], list[dict]]:
     out = []
     for i, p in enumerate(brief.get("program") or []):
@@ -60,7 +71,7 @@ def spaces_from_brief(brief: dict, warnings: list[str]) -> tuple[list[dict], lis
         if slide is None:
             warnings.append(f"program[{i}] ({name}) has no source_slide; the claim is not traceable")
         out.append({"name": name[:60], "area": area, "use": str(p.get("use") or "").strip()[:160],
-                    "contested": bool(p.get("contested")), "slide": slide})
+                    "contested": bool(p.get("contested")), "slide": slide, "thumb": clean_thumb(p.get("thumb"))})
     names = [s["name"].lower() for s in out]
     if len(set(names)) != len(names):
         warnings.append("duplicate space names in program; reactions target by name, so make them unique")
@@ -116,7 +127,9 @@ STYLE = """<style data-feature="program">
 .pg g[role=button]{cursor:pointer;outline:none} .pg rect.blk{fill:var(--plan);stroke:var(--paper);stroke-width:3;transition:fill .15s}
 .pg g[aria-pressed=true] rect.blk{fill:var(--marker)} .pg g.tbc rect.blk{fill:var(--mute);stroke-dasharray:8 6}
 .pg g:focus-visible rect.blk{stroke:var(--marker);stroke-width:5} .pg g.tbc:focus-visible rect.blk,.pg g[aria-pressed=true]:focus-visible rect.blk{stroke:var(--ink)}
-.pg text{fill:var(--paper);font-family:var(--font);pointer-events:none} .pg text.nm{font-weight:500;font-size:15px} .pg text.ar{font-size:13px;opacity:.9}
+.pg text{fill:var(--paper);font-family:var(--font);pointer-events:none}
+.pg image.pic{pointer-events:none} .pg rect.veil{fill:var(--paper);opacity:.66;pointer-events:none;transition:opacity .15s} .pg g.img text{fill:var(--ink)}
+.pg g.img[aria-pressed=true] rect.veil{opacity:.3} .pg g.img[aria-pressed=true] rect.blk{stroke:var(--marker);stroke-width:5} .pg text.nm{font-weight:500;font-size:15px} .pg text.ar{font-size:13px;opacity:.9}
 .pg g[aria-pressed=true] text{fill:var(--on-marker)} .pg g[aria-pressed=true] circle.ct{stroke:var(--on-marker)} .pg g[aria-pressed=true] circle.ct2{fill:var(--on-marker)}
 .pg circle.ct{fill:none;stroke:var(--paper);stroke-width:2} .pg circle.ct2{fill:var(--paper)}
 /* the visitor's suggested size: an outline scaled from the block's centre, over everything, never moving the map */
@@ -178,6 +191,11 @@ SCRIPT = """<script data-feature="program">
       if (s.area == null) g.classList.add("tbc");
       g.setAttribute("aria-label", s.name + ", " + (s.area == null ? "area to confirm" : Math.round(s.area) + " square metres proposed") + (d ? ", you suggest " + (s.area == null ? (d > 0 ? "+" : "") + d : Math.round(area(s))) + (s.area == null ? " on an area not given" : "") : "") + (s.contested ? ", still being discussed" : "") + (rk ? ", you ranked it " + rk : ""));
       g.appendChild(el("rect", { class: "blk", x: r.x, y: r.y, width: r.w, height: r.h, rx: 2 }));
+      if (s.thumb) {   /* the team's own picture of the space fills its block, under a veil so the diagram stays quiet */
+        g.classList.add("img");
+        g.appendChild(el("image", { class: "pic", href: s.thumb, x: r.x + 1.5, y: r.y + 1.5, width: Math.max(0, r.w - 3), height: Math.max(0, r.h - 3), preserveAspectRatio: "xMidYMid slice" }));
+        g.appendChild(el("rect", { class: "veil", x: r.x + 1.5, y: r.y + 1.5, width: Math.max(0, r.w - 3), height: Math.max(0, r.h - 3) }));
+      }
       const nameFs = r.w < 120 ? 13 : 15, pxPerChar = nameFs * 0.58, maxChars = Math.floor((r.w - 16) / pxPerChar);
       const longest = Math.max(...s.name.split(" ").map(w => w.length));
       const lines = (maxChars >= 4 && longest <= maxChars) ? wrap(s.name, maxChars) : [];   // a word that cannot fit is not drawn clipped

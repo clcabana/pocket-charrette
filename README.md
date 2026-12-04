@@ -4,9 +4,9 @@ Pocket Charrette turns a project presentation into a tool for participatory desi
 
 The kit is not an app, however. It is a library of plain-language skills that any AI model follows to rebuild the tool, so that each presentation is made by the most up-to-date models and suits that presentation's audience, purpose, and graphic style.
 
-[![Watch the one-minute demo](docs/demo-poster.jpg)](https://clcabana.github.io/pocket-charrette/)
+[![Watch the two-minute demo](docs/pocket-charrette-poster.jpg)](https://clcabana.github.io/pocket-charrette/)
 
-*One-minute demo (no sound), on the [info page](https://clcabana.github.io/pocket-charrette/). The reactions in it are test data from simulated visitors, and the shared record it shows is a prototype.*
+*Two-minute demo (no sound), on the [info page](https://clcabana.github.io/pocket-charrette/): a designer's conversation with an AI model sets up the tool, skill by skill. The conversation is an illustration; the sample project in it carries some draft content its authors have not confirmed, and the reactions in the team's view are from simulated visitors.*
 
 ## Why
 
@@ -54,34 +54,49 @@ pocket-charrette/
 │   ├── qc-critic.md         ← design & engagement-quality reviewer
 │   ├── qc-debugger.md       ← technical reviewer: breaks things, then fixes them
 │   └── qc-security.md       ← trust & safety reviewer, runs concurrently with the debugger
-├── skills/
-│   ├── ek-ingest-presentation/   read a deck; extract facts, images, decision points
-│   │   ├── ingest.py             the extraction script (PDF/PPTX → work/extract.json + renders)
-│   │   └── requirements.txt      pinned Python deps
+├── skills/                  ← 24 skills: 20 work today, 1 prototype, 3 planned (see the table below)
 ├── work/                    ← per-project working files: brief.json, brief-summary.md, log.md, security/
 │                              (extract.json, slides/ and input/ are gitignored: client material)
-│   ├── ek-project-manifest/      decide which features this project needs; write the manifest
-│   ├── ek-shell/                 the page container every feature plugs into
-│   ├── ek-timeline/              interactive site & community history
-│   ├── ek-site-story/            the site's places as a photo story: "must this stay as it is?"
-│   ├── ek-site-model/            the team's Rhino site model in 3D (export_3dm.py + viewer), each building a reaction target
-│   ├── ek-lock-page/             publish a tool on a static host as an encrypted page that a passphrase opens
-│   ├── ek-publish/               build the user and admin portals, lock them, place them for the host, write the project README
-│   ├── ek-about/                 the deck's own narrative as paragraphs to underline and react to
-│   ├── ek-process-timeline/      the gates ahead, "we are here", questions and "involve me" per gate
-│   ├── ek-precedents/            the team's references as a gallery: feels right / not for us, favourites
-│   ├── ek-model-pins/            pins on the 3D site model: "where should it go?", keep / change / question
-│   ├── ek-site-massing-3d/       interactive 3D site and massing options
-│   ├── ek-program-diagram/       interactive proposed-program diagram
-│   ├── ek-list-reactions/        principles and plan elements as a ranked list in the team's words
-│   ├── ek-voice-reactions/       record spoken reactions while exploring
-│   ├── ek-massing-markup/        pin comments on, and adjust, the 3D massing
-│   ├── ek-model-roundtrip/       download the massing, change it in your software, upload it back
-│   ├── ek-drawing-markup/        sketch over plans in the browser or on paper
-│   ├── ek-submissions-gallery/   explore and react to everyone's submissions
-│   └── ek-feedback-synthesis/    turn every reaction into a synthesis document
 └── WORKPLAN.md              ← phased plan to take this from prototype to studio use
 ```
+
+### The skills
+
+Each skill is a folder in `skills/` with a `SKILL.md` the model reads. The [info page](https://clcabana.github.io/pocket-charrette/#skills)
+shows each one with a picture.
+
+| Skill | What it adds | Status |
+|---|---|---|
+| **Reading the deck and planning** | | |
+| `ek-ingest-presentation` | reads a PDF or PowerPoint into one brief: facts, drawings, images, palette, gaps to confirm | working (a script) |
+| `ek-project-manifest` | decides which skills this project installs, with a reason for each include and skip | working (instructions for the model) |
+| `ek-shell` | the page container: navigation, the project's colours, the shared reaction bar | working |
+| **Ways to show the project** | | |
+| `ek-about` | the deck's own narrative, each paragraph open to reply | working |
+| `ek-process-timeline` | the steps ahead, "we are here", a question about any step | working |
+| `ek-timeline` | site and community history as a scrolling story; visitors add memories | working |
+| `ek-site-story` | places or views, one full-bleed picture and one question each | working |
+| `ek-site-model` | the team's Rhino site model in 3D, with a guided walk the designer sets up | working |
+| `ek-site-massing-3d` | massing options as boxes to turn, compare and choose | working |
+| `ek-program-diagram` | rooms drawn to size; grow, shrink, rank | working |
+| `ek-precedents` | the team's references, credited: feels right / not for us | working |
+| **Ways to react** | | |
+| `ek-list-reactions` | principles or parts of the plan as a list to comment on and rank | working |
+| `ek-model-pins` | pins on the 3D site model, with what the spot means | working |
+| `ek-drawing-markup` | sketch over plans in the browser, or on paper and photograph it back | working |
+| `ek-voice-reactions` | dictation on the reaction bar; only the text is kept | working |
+| **Reading what came back** | | |
+| `ek-feedback-synthesis` | every reaction counted and listed with what it was about; export | working |
+| `ek-admin` | the team's view: every device as one record, signals, spreadsheet and PDF report | working |
+| `ek-chat` | an assistant on the team's own key (off without a key or a proxy) | working |
+| **Publishing** | | |
+| `ek-publish` | builds the user and admin portals and writes the private project README | working (a script) |
+| `ek-lock-page` | encrypts a page so a passphrase opens it in the browser | working (a script) |
+| **Not ready yet** | | |
+| `ek-sync` | one shared record for every device, as reactions are made | prototype (run only on the author's computer) |
+| `ek-massing-markup` | comment on and adjust the 3D massing | planned (instructions only) |
+| `ek-model-roundtrip` | download the massing, change it in your software, upload it back | planned (instructions only) |
+| `ek-submissions-gallery` | explore and react to everyone's submissions | planned (instructions only) |
 
 ## Quick start (any AI model with file access)
 
@@ -89,7 +104,7 @@ pocket-charrette/
 2. Put your pre-design deck (PDF or PPTX) in `input/`.
 3. Say: **"Act as the orchestrator in agents/orchestrator.md. Build an engagement tool from input/deck.pdf."**
 4. The orchestrator runs `ek-ingest-presentation`, drafts `project.config.json`, asks you to confirm the
-   feature list, then runs only the installed skills, with the two QC agents reviewing each piece.
+   feature list, then runs only the installed skills, with the three QC agents reviewing each piece.
 5. Open `output/index.html`. Host it anywhere (GitHub Pages is free).
 
 ## Publishing

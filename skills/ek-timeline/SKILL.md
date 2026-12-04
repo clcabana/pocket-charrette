@@ -72,3 +72,6 @@ downscaled to JPEG when Pillow is available; the script warns when embedded imag
 - Everything rendered from the brief or from reactions goes through `textContent` or `esc()`; no `innerHTML`
   with raw strings, no visitor text in attributes.
 - Uses shell tokens only; no literal colours outside the embedded images.
+
+## Moments that are not in the deck
+`history[].source` (optional text, 140 characters): for a moment taken from a public record instead of a slide. The card then reads "Source: ..." in place of "From the presentation, slide N", and no `source_slide` is needed. Put the photographer and licence of a borrowed photograph here too. The text is HTML-escaped.

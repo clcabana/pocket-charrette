@@ -8,3 +8,6 @@
 - **Disclose:** nothing personal collected; records carry shell `id`+`ts` only. `ek:context` emits `{feature, target}` where `target` is a program name; only trusted feature code listens. `fitStage` sets `--ek-top`/`--ek-bar` from measured numbers only; no data string reaches `style`.
 - **Deny:** the unbounded delta above is the only denial-of-layout; recoverable by selecting the giant block and Reset, or Remove all. `draw()` re-filters all reactions per space per draw — fine at any plausible store size.
 - **Elevate:** `build.py` reads `--brief` and `--out`, writes `--out`; stdlib only, no subprocess, network, env or credentials; it never executes anything it reads. No external script; `CSS.escape`/`ResizeObserver` are platform.
+
+## 2026-12-04, inline review: optional `thumb` image
+Accepted only as `data:image/jpeg;base64,` or `data:image/png;base64,` with an ASCII base64 payload, at most 120 KB; anything else is dropped. No path is read and nothing is fetched. It is set through an attribute (`href` on an SVG image, `src` on an img): an image in either cannot run script. SVG data URIs are refused by the prefix check.

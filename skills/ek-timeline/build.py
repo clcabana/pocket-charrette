@@ -131,13 +131,15 @@ def events_from_brief(brief: dict, root: Path, warnings: list[str]) -> list[dict
             else:
                 src = embed_image(img, root, warnings)
         slide = h.get("source_slide") or h.get("slide") or None
-        if not slide:
+        # A moment that does not come from the deck (a public record the team cites) names its source instead of a slide.
+        source = " ".join(str(h.get("source") or "").split())[:140]
+        if not slide and not source:
             warnings.append(f"history[{i}] ({year or 'undated'}) has no source_slide; the claim is not traceable")
         # A stable, short target for reactions. Undated moments use the first three words of the event text;
         # the bar shows a readable label instead.
         target = year if (year and not tbc) else "undated: " + " ".join(event.split()[:3]).rstrip(".,;:")
         out.append({"year": year if not tbc else "", "label": year if (year and not tbc) else "[year to confirm]",
-                    "event": event, "slide": slide, "img": src, "tbc": tbc, "target": target})
+                    "event": event, "slide": slide, "source": source, "img": src, "tbc": tbc, "target": target})
     rest = []
     if len(out) > MAX_EVENTS:
         rest = out[MAX_EVENTS:]
@@ -153,7 +155,11 @@ def section_html(events: list[dict], rest: list[dict], installed_voice: bool) ->
         img = (f'<img class="tl-img" src="{e["img"]}" alt="" loading="lazy" decoding="async">' if e["img"]
                else '<div class="tl-img tl-noimg" aria-hidden="true"></div>')
         slide_txt = ("slide " + html.escape(str(e["slide"]))) if e["slide"] else "slide not recorded"
-        slide = f'<small class="tl-src">From the presentation, {slide_txt}' + (" · date not given" if e["tbc"] else "") + "</small>"
+        if e.get("source") and not e["slide"]:
+            slide_txt = "source: " + html.escape(e["source"])
+            slide = f'<small class="tl-src">Source: {html.escape(e["source"])}' + (" · date not given" if e["tbc"] else "") + "</small>"
+        else:
+            slide = f'<small class="tl-src">From the presentation, {slide_txt}' + (" · date not given" if e["tbc"] else "") + "</small>"
         btn = ("Do you know when? Tell us" if e["tbc"] else f"Add a memory of {html.escape(e['label'])}")
         pos = f'<span class="tl-pos" aria-hidden="true">{i + 1} of {n}{"" if i == n - 1 else " · scroll ↓"}</span>'
         scenes.append(

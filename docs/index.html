@@ -15,7 +15,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);f
 a{color:var(--plan)} h1,h2,h3{line-height:1.1;margin:0;font-weight:600} h1{font-size:clamp(34px,6vw,64px);font-stretch:87.5%;font-weight:700;max-width:18ch} h2{font-size:30px;font-stretch:87.5%} h3{font-size:19px}
 p{margin:0;max-width:62ch} .mute{color:var(--mute)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-/* Landing: the one-minute demo video, full width on a dark band, with the name and the menu above it */
+/* Landing: the two-minute demo video, full width on a dark band, with the name and the menu above it */
 .lead{position:relative;background:#15150F;color:#fff;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 .lead-bar{display:flex;align-items:center;min-height:76px;padding:calc(8px + env(safe-area-inset-top,0px)) 20px 8px}
 .brand{color:#fff;text-decoration:none;font-size:22px;font-weight:700;font-stretch:87.5%;letter-spacing:-.01em;min-height:44px;display:inline-flex;align-items:center}
@@ -40,7 +40,13 @@ section{padding:56px 0;border-top:1px solid var(--line);display:grid;gap:24px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .card h3 span{color:var(--marker);margin-right:8px}
-table{border-collapse:collapse;width:100%;font-size:16px} th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} th{font-weight:600}
+.gal-h{margin-top:12px} .gal{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.gal-card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.gal-card img,.gal-none{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--soft);border-bottom:1px solid var(--line)} .gal-none{background:repeating-linear-gradient(135deg,var(--soft),var(--soft) 10px,var(--card) 10px,var(--card) 20px)}
+.gal-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px} .gal-b code{font-size:13px;color:var(--mute);overflow-wrap:anywhere} .gal-b h4{margin:0;font-size:19px;font-weight:600;line-height:1.15} .gal-b p{font-size:15px;line-height:1.4}
+.gal-when{color:var(--mute)} .gal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px} .pill{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:normal}
+.st-working .pill:first-child,.st-script .pill:first-child,.st-instructions .pill:first-child{border-color:var(--plan);color:var(--plan)} .pill.note{border-style:dashed;color:var(--mute)}
+.st-prototype,.st-planned{border-style:dashed} .st-prototype .pill:first-child,.st-planned .pill:first-child{border-color:var(--marker);color:var(--marker);font-weight:600}
 pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0} code{font-family:ui-monospace,Menlo,Consolas,monospace}
 .flow{display:grid;gap:0;grid-template-columns:1fr} @media(min-width:860px){.flow{grid-template-columns:repeat(5,1fr)}}
 .flow div{padding:18px;border:1px solid var(--line);background:var(--card);position:relative} .flow div+div{border-top:none} @media(min-width:860px){.flow div+div{border-top:1px solid var(--line);border-left:none}}
@@ -62,8 +68,8 @@ pre.mermaid{background:none;border:none;padding:0}
     </button>
     <nav id="siteNav" aria-label="Page"><a href="#intro">Overview</a><a href="#why">Why participation</a><a href="#platforms">Why not a platform</a><a href="#how">How it works</a><a href="#skills">Skills</a><a href="#agents">Agents</a><a href="#build">Build yours</a><a href="#demo">Sample</a></nav>
   </div>
-  <video class="lead-video" id="demoVideo" src="engage-kit-demo.mp4" poster="demo-poster.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="One-minute demonstration of Pocket Charrette, without sound: a deck is handed to an AI model, the model builds a project's engagement site, and the design team reads every visitor's reactions in one record."></video>
-  <p class="lead-note">One minute, no sound. A deck goes to an AI model; the model builds that project's own site; the design team reads what every visitor left, and where. The reactions in the video are test data from simulated visitors, and the shared record it shows is a prototype. <a href="#intro">Read on</a></p>
+  <video class="lead-video" id="demoVideo" src="pocket-charrette-demo.mp4" poster="pocket-charrette-poster.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="Two-minute demonstration of Pocket Charrette, without sound: a designer's conversation with an AI model sets up the tool, each skill is shown on a sample project, and the design team reads every visitor's reactions in one record."></video>
+  <p class="lead-note">Two minutes, no sound. A designer talks to an AI model; the model builds the tool skill by skill; the design team reads what came back. The conversation is an illustration. The project is the sample, with some draft content its authors have not confirmed (room areas, neighbourhood history, process steps, precedents), and the reactions in the team's view are from simulated visitors. Photographs in the history scene: Colin Knowles (CC BY-SA 2.0) and Northwest (CC BY 4.0), via Wikimedia Commons. <a href="#intro">Read on</a></p>
 </header>
 
 <div class="wrap">
@@ -126,11 +132,11 @@ flowchart LR
   B --> M[ek-project-manifest]
   M --> C[project.config.json]
   C --> S[ek-shell]
-  S --> F1[ek-timeline]
-  S --> F2[ek-site-massing-3d]
-  S --> F3[ek-program-diagram]
-  S --> F4[ek-voice-reactions]
-  F2 --> F5[ek-massing-markup]
+  S --> F1[ek-site-story]
+  S --> F2[ek-site-model]
+  S --> F3[ek-list-reactions]
+  S --> F4[ek-drawing-markup]
+  F2 --> F5[ek-model-pins]
   F1 & F2 & F3 & F4 & F5 --> Q{QC debugger + critic}
   Q --> X[ek-feedback-synthesis]
   X --> O[output/index.html + HANDOFF.md]
@@ -140,18 +146,49 @@ flowchart LR
 <section id="skills">
   <h2>The skill library</h2>
   <p>A skill is a folder with a <code>SKILL.md</code>: a plain-language description of when it applies, what it produces, and the rules it must keep. The model reads only the skills the manifest installs, which keeps the work cheap and the result focused.</p>
-  <table>
-    <tr><th>Skill</th><th>What it adds</th><th>Installed when the brief shows</th></tr>
-    <tr><td><code>ek-ingest-presentation</code></td><td>The brief every other skill reads</td><td>always, first</td></tr>
-    <tr><td><code>ek-project-manifest</code></td><td>The feature list, with reasons</td><td>always, second</td></tr>
-    <tr><td><code>ek-shell</code></td><td>Page, navigation, theme, reaction bus, storage</td><td>always</td></tr>
-    <tr><td><code>ek-timeline</code></td><td>Interactive site and community history; visitors add memories</td><td>three or more dated events</td></tr>
-    <tr><td><code>ek-site-massing-3d</code></td><td>Orbit the options, move the sun, vote</td><td>two or more massing options</td></tr>
-    <tr><td><code>ek-program-diagram</code></td><td>Proportional spaces; grow, shrink, rank</td><td>four or more program areas, or any contested</td></tr>
-    <tr><td><code>ek-voice-reactions</code></td><td>Hold-to-talk clips tied to what's on screen</td><td>in-person sessions, phone audiences</td></tr>
-    <tr><td><code>ek-massing-markup</code></td><td>Pins on blocks; nudge height and position</td><td>3D installed and a location-specific question</td></tr>
-    <tr><td><code>ek-feedback-synthesis</code></td><td>Counts, deltas, traceable export</td><td>always, last</td></tr>
-  </table>
+  <p class="mute">24 skills: 20 work today, one is a prototype, three are planned. The pictures are frames from the video at the top of this page: the sample project built on the author's computer with more skills than the open sample installs. The chat panel in each frame is an illustration of the conversation, and frames marked "draft content" show text the project's authors have not confirmed yet.</p>
+  <h3 class="gal-h">Reading the deck and planning</h3>
+  <ul class="gal" role="list">
+    <li class="gal-card st-script"><img src="gallery/ek-ingest-presentation.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Reads the deck: a frame showing ek-ingest-presentation"><div class="gal-b"><code>ek-ingest-presentation</code><h4>Reads the deck</h4><p>Reads the PDF or PowerPoint into one brief: facts, drawings, images, the palette, and a list of gaps for you to confirm.</p><p class="gal-when">Installed when: always, first</p><p class="gal-tags"><span class="pill">working · a script, no section</span></p></div></li>
+    <li class="gal-card st-instructions"><img src="gallery/ek-project-manifest.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Chooses the features: a frame showing ek-project-manifest"><div class="gal-b"><code>ek-project-manifest</code><h4>Chooses the features</h4><p>Decides which skills this project installs, with a one-sentence reason for every include and every skip.</p><p class="gal-when">Installed when: always, second</p><p class="gal-tags"><span class="pill">working · instructions for the model</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-shell.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The page itself: a frame showing ek-shell"><div class="gal-b"><code>ek-shell</code><h4>The page itself</h4><p>One self-contained page in the deck&#x27;s own colours, with the navigation and the reaction bar every feature shares.</p><p class="gal-when">Installed when: always</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+  </ul>
+  <h3 class="gal-h">Ways to show the project</h3>
+  <ul class="gal" role="list">
+    <li class="gal-card st-working"><img src="gallery/ek-about.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The team&#x27;s account: a frame showing ek-about"><div class="gal-b"><code>ek-about</code><h4>The team&#x27;s account</h4><p>The deck&#x27;s own narrative, word for word. Every paragraph can be answered.</p><p class="gal-when">Installed when: the deck has project text</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-process-timeline.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Where we are: a frame showing ek-process-timeline"><div class="gal-b"><code>ek-process-timeline</code><h4>Where we are</h4><p>The steps in order, with the one we are at and the next one marked. Anyone can ask about a step.</p><p class="gal-when">Installed when: the deck has a schedule or approval steps</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">draft content in the still</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-timeline.jpg" width="640" height="360" loading="lazy" decoding="async" alt="History: a frame showing ek-timeline"><div class="gal-b"><code>ek-timeline</code><h4>History</h4><p>Dated moments as a scrolling story, one full-screen picture each. Visitors add a memory to any year.</p><p class="gal-when">Installed when: three or more dated events</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">draft content in the still</span><span class="pill note">photo in the still: Colin Knowles, CC BY-SA 2.0, Wikimedia Commons</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-site-story.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Views and places: a frame showing ek-site-story"><div class="gal-b"><code>ek-site-story</code><h4>Views and places</h4><p>One full-bleed picture at a time, each with one question: does this work for you, and why?</p><p class="gal-when">Installed when: site photographs or renders</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-site-model.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The team&#x27;s 3D model: a frame showing ek-site-model"><div class="gal-b"><code>ek-site-model</code><h4>The team&#x27;s 3D model</h4><p>Your Rhino model in the page: a guided walk through the stops you choose, then free to turn, with sun and eye level.</p><p class="gal-when">Installed when: the team has a Rhino site model</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-site-massing-3d.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Massing options: a frame showing ek-site-massing-3d"><div class="gal-b"><code>ek-site-massing-3d</code><h4>Massing options</h4><p>Each option as simple boxes on the site, to turn, compare under the sun, and choose.</p><p class="gal-when">Installed when: two or more massing options</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">still from the invented Riverside sample</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-program-diagram.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Program diagram: a frame showing ek-program-diagram"><div class="gal-b"><code>ek-program-diagram</code><h4>Program diagram</h4><p>Every room drawn to its size, with the team&#x27;s picture of it if there is one. Grow or shrink a room, rank your top five.</p><p class="gal-when">Installed when: four or more program areas with sizes</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">draft content in the still</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-precedents.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Inspiration: a frame showing ek-precedents"><div class="gal-b"><code>ek-precedents</code><h4>Inspiration</h4><p>The buildings the team looked at, each credited to its architect: feels right for us, or not for us, and why.</p><p class="gal-when">Installed when: the deck has precedents</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">draft content in the still</span></p></div></li>
+  </ul>
+  <h3 class="gal-h">Ways to react</h3>
+  <ul class="gal" role="list">
+    <li class="gal-card st-working"><img src="gallery/ek-list-reactions.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Priorities: a frame showing ek-list-reactions"><div class="gal-b"><code>ek-list-reactions</code><h4>Priorities</h4><p>Principles or parts of the plan as a list in the team&#x27;s words: open one, comment, rank what matters.</p><p class="gal-when">Installed when: principles, or spaces without sizes</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-model-pins.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Pins on the model: a frame showing ek-model-pins"><div class="gal-b"><code>ek-model-pins</code><h4>Pins on the model</h4><p>A pin anywhere on the 3D model, with what that spot means to the visitor.</p><p class="gal-when">Installed when: the site model is installed and the question is about a place</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-drawing-markup.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Mark up drawings: a frame showing ek-drawing-markup"><div class="gal-b"><code>ek-drawing-markup</code><h4>Mark up drawings</h4><p>Plans and sections as sheets to draw on, or to print, sketch by hand and photograph back.</p><p class="gal-when">Installed when: scaled drawings in the deck</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-voice-reactions.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Speak: a frame showing ek-voice-reactions"><div class="gal-b"><code>ek-voice-reactions</code><h4>Speak</h4><p>A Speak button on the bar: words appear as the visitor talks, and only the text is kept. It uses the browser&#x27;s speech service.</p><p class="gal-when">Installed when: in-person sessions, phone audiences</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+  </ul>
+  <h3 class="gal-h">Reading what came back</h3>
+  <ul class="gal" role="list">
+    <li class="gal-card st-working"><img src="gallery/ek-feedback-synthesis.jpg" width="640" height="360" loading="lazy" decoding="async" alt="What we heard: a frame showing ek-feedback-synthesis"><div class="gal-b"><code>ek-feedback-synthesis</code><h4>What we heard</h4><p>Every reaction counted and listed with what it was about, and an export for the synthesis document.</p><p class="gal-when">Installed when: always, last</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-admin.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The team&#x27;s view: a frame showing ek-admin"><div class="gal-b"><code>ek-admin</code><h4>The team&#x27;s view</h4><p>Every device read as one record: at a glance, the strongest signals, notes and marks by place, a spreadsheet and a PDF report.</p><p class="gal-when">Installed when: the admin portal</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">simulated visitors in the still</span></p></div></li>
+    <li class="gal-card st-working"><img src="gallery/ek-chat.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Ask the assistant: a frame showing ek-chat"><div class="gal-b"><code>ek-chat</code><h4>Ask the assistant</h4><p>Answers questions about the project or the record on the team&#x27;s own key. Without a key or a proxy it stays off.</p><p class="gal-when">Installed when: the team brings its own key</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">no key set in the still</span></p></div></li>
+  </ul>
+  <h3 class="gal-h">Publishing</h3>
+  <ul class="gal" role="list">
+    <li class="gal-card st-script"><img src="gallery/ek-publish.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Two portals: a frame showing ek-publish"><div class="gal-b"><code>ek-publish</code><h4>Two portals</h4><p>Builds the visitors&#x27; portal and the team&#x27;s portal and writes a private note with both links. You upload them; the kit never holds your credentials.</p><p class="gal-when">Installed when: after the final review</p><p class="gal-tags"><span class="pill">working · a script, no section</span></p></div></li>
+    <li class="gal-card st-script"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-lock-page</code><h4>A passphrase</h4><p>Encrypts a page so that a passphrase opens it in the browser. It keeps a closed group&#x27;s page off the open web; it is not an account system.</p><p class="gal-when">Installed when: a closed group on a public host</p><p class="gal-tags"><span class="pill">working · a script, no section</span></p></div></li>
+  </ul>
+  <h3 class="gal-h">Not ready yet</h3>
+  <ul class="gal" role="list">
+    <li class="gal-card st-prototype"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-sync</code><h4>Shared record</h4><p>Every device&#x27;s reactions reach the team as they are made. It has run only on the author&#x27;s computer.</p><p class="gal-tags"><span class="pill">prototype</span></p></div></li>
+    <li class="gal-card st-planned"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-massing-markup</code><h4>Edit the massing</h4><p>Comment on, and nudge, the blocks of a massing option. Instructions only; nothing is built.</p><p class="gal-tags"><span class="pill">planned</span></p></div></li>
+    <li class="gal-card st-planned"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-model-roundtrip</code><h4>Model round trip</h4><p>Download the massing, change it in your own software, upload it back. Instructions only; nothing is built.</p><p class="gal-tags"><span class="pill">planned</span></p></div></li>
+    <li class="gal-card st-planned"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-submissions-gallery</code><h4>Submissions gallery</h4><p>Browse what other people sketched or uploaded. Instructions only; nothing is built.</p><p class="gal-tags"><span class="pill">planned</span></p></div></li>
+  </ul>
   <p class="mute">Every feature must expose a reaction surface, and every reaction records its context: which option, which year, which program. A feature you can only look at is not installed.</p>
 </section>
 
@@ -190,7 +227,7 @@ mkdir input && cp ~/Desktop/pre-design-deck.pdf input/
 <section id="demo">
   <h2>The open sample</h2>
   <p>Pacific Design Institute, a student studio project for a hypothetical design research institute, built by the skills from the project's own deck and poster: the proposal in six views, the parts of the plan and the design moves as ranked lists, a 3D model of the building's outside among its neighbours, eight drawings to mark up, and "What we heard". It installs only what that project supports, so it has no history timeline or voice. The sample opens on the design team's view, with a simulated record built in: 188 reactions left by 20 visitors played by AI personas, shown by section, by choice, and by the place each one was left, with their marks drawn together on the plans. None of it is real feedback. The visitors' sections are in the same menu. Nobody collects what you add; it stays in your browser. The hand-built session-0 prototype is still at <a href="demo/index.html#tour">demo/</a>.</p>
-  <p class="mute">The video at the top of this page shows a test build of the same project with a shared record: every device's reactions reach the design team as they are made. That part is a prototype. It has run only on the author's computer, and it is how the simulated record was collected; the open sample itself sends nothing anywhere.</p>
+  <p class="mute">The video at the top of this page shows a build of the same project made on the author's computer, with more skills installed than the open sample: a history, a process outline, a program diagram, precedents, model pins and voice. Part of that content is a draft the project's authors have not confirmed. The shared record, where every device's reactions reach the team as they are made, is still a prototype and is not in the open sample.</p>
   <div class="btns"><a class="btn" href="sample/index.html">Open the team's view</a><a class="btn" href="sample/index.html#welcome">Open as a visitor</a><a class="btn" href="sample/index.html#tour">With the tour</a><a class="btn" href="../WORKPLAN.md">Read the work plan</a></div>
 </section>
 

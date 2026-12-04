@@ -63,3 +63,6 @@ wrapper), so it fills the frame between the header and the reaction bar exactly 
 - Keep the architect's vocabulary out of the public labels; use the brief's `use` field for what a space is for.
 - Everything from the brief or from reactions is rendered with `textContent`; no `innerHTML` with raw strings.
 - Per-device: counts and adjustments are this phone's, and the card says so.
+
+## A picture per space
+`program[].thumb` (optional): a JPEG or PNG `data:` URI of at most 120 KB, embedded by whoever builds the brief (the skill reads no path). The block shows it under a paper-coloured veil so the diagram stays quiet; selecting the block thins the veil. Anything that is not a plain base64 image URI is dropped. Use it only where the picture really shows that space.
