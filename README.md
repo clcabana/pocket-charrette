@@ -6,7 +6,7 @@ The kit is not an app, however. It is a library of plain-language skills that an
 
 [![Watch the demo](docs/pocket-charrette-poster.jpg)](https://clcabana.github.io/pocket-charrette/)
 
-*Demo, two and a half minutes (no sound), on the [info page](https://clcabana.github.io/pocket-charrette/): a designer's conversation with an AI model sets up the tool, skill by skill. The conversation is an illustration; the reactions in the team's view are from simulated visitors.*
+*Demo, a little over three minutes (no sound), on the [info page](https://clcabana.github.io/pocket-charrette/): a designer's conversation with an AI model sets up the tool, skill by skill. The conversation is an illustration; the reactions in the team's view are from simulated visitors.*
 
 ## Why
 
