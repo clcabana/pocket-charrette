@@ -1,0 +1,54 @@
+/* ===== ek-shell style preset: index (project.style "index"). Small and quiet: a bare ground, one book serif at
+   regular weight, navigation as numbered words in tracked capitals across the top edge (no rail), a wide empty
+   margin, hairlines instead of sheets, images left uncropped. Base rules sit in :where() so they weigh no more
+   than the shell's own and any feature rule still wins. ===== */
+:root[data-style="index"]{--radius:0px;--float:none;--sheet-a:var(--paper);--track:.16em}
+:root[data-style="index"] *,:root[data-style="index"] *::before,:root[data-style="index"] *::after{border-radius:0 !important;box-shadow:none !important}
+:where(:root[data-style="index"]) body{font-weight:400;line-height:1.38;-webkit-font-smoothing:auto}
+:where(:root[data-style="index"]) b,:where(:root[data-style="index"]) strong{font-weight:700}
+:where(:root[data-style="index"]) h1,:where(:root[data-style="index"]) h2,:where(:root[data-style="index"]) h3{font-weight:400;letter-spacing:0;line-height:1.12}
+:where(:root[data-style="index"]) button{font-weight:400;transition:none}
+:where(:root[data-style="index"]) button:hover{background:var(--card);border-color:var(--ink)}
+:where(:root[data-style="index"]) button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:where(:root[data-style="index"]) button.primary:hover{opacity:1;background:var(--paper);color:var(--ink)}
+:where(:root[data-style="index"]) .lede{color:var(--ink);font-size:clamp(19px,2.1vw,27px);line-height:1.2;max-width:34ch}
+:where(:root[data-style="index"]) .card{background:transparent;border:0;border-top:1px solid var(--ink);padding:14px 0 0}
+:where(:root[data-style="index"]) .chip{background:transparent;padding:0}
+:where(:root[data-style="index"]) .kicker{font-size:12px;letter-spacing:var(--track)}
+:where(:root[data-style="index"]) .empty{border-style:solid;text-align:left}
+/* header: the project name and the section words are the same small tracked capitals */
+:where(:root[data-style="index"]) header.top{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding:12px 16px 2px;gap:4px}
+:where(:root[data-style="index"]) header.top .proj h1{font-size:12px;letter-spacing:var(--track);text-transform:uppercase;line-height:1.4}
+:where(:root[data-style="index"]) header.top .proj small{font-size:12px;letter-spacing:0}
+:where(:root[data-style="index"]) header nav{gap:20px;padding:0 40px 0 0;counter-reset:ekn}
+:where(:root[data-style="index"]) header nav button{border:0;padding:0;font-size:12px;letter-spacing:var(--track);background:transparent;color:var(--mute)}
+:where(:root[data-style="index"]) header nav button::before{counter-increment:ekn;content:counter(ekn,decimal-leading-zero) "\2002"}
+:where(:root[data-style="index"]) header nav button:hover{background:transparent;color:var(--ink)}
+:where(:root[data-style="index"]) header nav button[aria-current="page"]{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+:where(:root[data-style="index"]) header nav .count,:where(:root[data-style="index"]) header nav button[aria-current="page"] .count{background:transparent;color:inherit;padding:0;margin-left:8px;min-width:0}
+:where(:root[data-style="index"]) section[data-feature] > h2:first-child{font-size:12px;letter-spacing:var(--track);text-transform:uppercase;line-height:1.4}
+/* welcome: one column, the cover at its own proportions, the privacy text as a ruled note */
+:where(:root[data-style="index"]) .hero{grid-template-columns:1fr;gap:36px}
+:where(:root[data-style="index"]) .hero h1{font-size:clamp(28px,3.4vw,44px);max-width:22ch;letter-spacing:-.01em;line-height:1.05}
+:where(:root[data-style="index"]) .ek-cover{height:auto;margin-top:0;margin-bottom:12px;background:transparent}
+:where(:root[data-style="index"]) .ek-cover img{height:auto}
+:where(:root[data-style="index"]) .privacy{max-width:60ch}
+:where(:root[data-style="index"]) .privacy h3,:where(:root[data-style="index"]) .intro-card h3{font-size:12px;letter-spacing:var(--track)}
+:root[data-style="index"] #legend,:root[data-style="index"] .ek-float-tab,:root[data-style="index"] .intro-card{border-color:var(--ink)}
+:root[data-style="index"] #legend button:hover,:root[data-style="index"] #barOpen:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+:root[data-style="index"] #barOpen{font-weight:400;font-size:12px;letter-spacing:var(--track);text-transform:uppercase}
+@media(min-width:900px){
+  /* no rail: the words run across the top; the left quarter of the window stays empty except for the name above
+     and the reaction button below */
+  :where(:root[data-style="index"]) .app{flex-direction:column}
+  :where(:root[data-style="index"]) header.top{position:sticky;top:0;height:auto;width:auto;flex:0 0 auto;align-self:stretch;flex-direction:row;align-items:flex-start;padding:16px 32px 6px;gap:0;overflow:visible}
+  :where(:root[data-style="index"]) header.top .proj{flex:0 0 calc(25vw - 32px);padding-right:24px}
+  :where(:root[data-style="index"]) header.top .proj h1{font-size:12px;line-height:1.4;white-space:normal}
+  :where(:root[data-style="index"]) header nav{flex:1 1 0;flex-direction:row;justify-content:space-between;gap:16px;padding:0;margin-top:-13px}
+  :where(:root[data-style="index"]) header nav button{display:inline-flex;padding:0;min-height:44px;text-align:left}
+  :where(:root[data-style="index"]) .ek-cover img{width:auto;max-width:100%;max-height:66vh}
+  :where(:root[data-style="index"]) body:not(.ek-full) main{max-width:none;margin:0;padding:36px 32px 72px 25vw}
+  :where(:root[data-style="index"]) body:not(.ek-full) .ek-bleed{margin:0 -32px 0 0;width:calc(100% + 32px)}
+  :root[data-style="index"] body.ek-full header.top{height:auto;right:0;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+  :root[data-style="index"] body.ek-full:not(.ek-nav-open) header.top{transform:translateY(-105%)}
+}

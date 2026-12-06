@@ -157,6 +157,42 @@ EK.tourRunning()                              // true while the tour plays
 Type scale: 14 / 16 / 20 / 28 / 44 px. Buttons ≥ 44 px, round bar buttons 56 px, visible `:focus-visible`.
 Navigation: horizontal strip under the project name below 900 px, a 240 px left rail from 900 px.
 
+### Styles (2026-12-04)
+`project.style` in the manifest picks a graphic style for the whole tool. Absent (or unknown, with a warning) is
+the default look above, and the built page is then exactly what the shell built before styles existed. A style
+changes the look only: the markup, `window.EK`, the token names, the full-screen stage rules, the reaction bar's
+behaviour and the first-visit intro are the same in every style, so feature skills need no change.
+
+| `project.style` | In one line | Type (system faces only) | Navigation | Colour | Images |
+|---|---|---|---|---|---|
+| absent | soft matte sheets | the project typeface or Helvetica Neue / Arial, weights 300 and 500 | strip on a phone, 240 px left rail of pills from 900 px | the project's paper, ink and two accents | cover cropped to a band |
+| `index` | small and quiet | Times New Roman / Times / Liberation Serif, regular weight; labels in 12 px tracked capitals | numbered words across the top edge at every width, no rail; from 900 px the left quarter of the window is an empty margin | white and black (black and white in the dark scheme) whatever the project's paper and ink; hairlines; the project accent is kept, darkened to 4.5:1 | cover at its own proportions, uncropped |
+| `poster` | large and plain | Helvetica Neue / Helvetica / Arial at 18 px (20 px from 900 px); headings, navigation and buttons in heavy condensed capitals | the project name in the accent and a stack of big words in a 280 px rail; a strip on a phone; the current section is marked with an arrow as well as colour | a grey ground; the accent as text colour and, lightened until ink reads at 9:1 on it, as a flat field behind every sheet (`--card`) | cover full-bleed with the headline on it over a dark foot (needs `:has()`; without it the headline sits below) |
+
+How a style is built: `build.py` (`STYLES`, `theme_style`) reworks the token values and sets `--font`; the page
+gets `<html data-style="…">` and the style's rules from `skills/ek-shell/styles/<name>.css`, inlined after the
+shell's own rules and before the feature styles; `PROJECT.style` carries the name. Base rules are wrapped in
+`:where()` so they weigh no more than the shell's and any feature rule still wins. Both styles set `--radius:0`,
+`--float:none`, an opaque `--sheet-a`, and force `border-radius:0` and `box-shadow:none` on everything (a round pin
+or dot in a feature becomes a square). Neither has any motion of its own.
+
+Rules for styles:
+- System typefaces only: no font file, no `@font-face`, no request. A style sets its own stack, so
+  `project.typeface` and `project.font_link` are not used (the build warns). The poster's condensed face is whichever
+  the device has (Avenir Next Condensed on Apple, Bahnschrift on Windows, Roboto Condensed or Arial Narrow where
+  installed) and falls back to the body grotesk in bold capitals; it will not look the same on every device.
+- Every text token is re-checked by the build against every ground it can sit on (`--paper`, `--card`, `--soft`):
+  4.5:1 for `--ink`, `--mute`, `--marker`; 3:1 for `--plan`. In `poster` this can darken a pale or mid-tone accent a
+  long way when it is used as text; the field keeps the hue.
+- The "nothing pure white or black" and "weights within 300–500" notes above describe the default look; `index` is
+  pure white and black on purpose and both styles use weight 400 for text.
+- A feature that hard-codes a colour, a radius it depends on, or a font is outside a style's reach. Known today:
+  the 3D model's sky, ground and light colours (`P()` in `ek-site-model`, hex per scheme), and feature text sizes set
+  in px (a style's body size reaches only text that inherits it).
+- A new style is one entry in `STYLES`, one branch in `theme_style`, one CSS file, a row in this table, and a run of
+  the three-way check (`projects/pdi-demo/work/styles/check_styles.py` is the pattern: both widths, both schemes,
+  contrast, focus, every section, the intro).
+
 ## Rules
 - Pinned CDN scripts only (cdnjs preferred), exact versions, placed before the inline script that uses them.
 - No third-party request by default. The typeface is a system stack unless the manifest sets

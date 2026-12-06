@@ -1,0 +1,56 @@
+/* ===== ek-shell style preset: poster (project.style "poster"). Large and plain: a grey ground, the project's
+   accent used totally (the colour of names and links, and a flat field behind whole blocks), a system grotesk at
+   one large size, heavy condensed capitals for the navigation words and headings, the cover full-bleed with the
+   headline on it, arrows instead of icons. Base rules sit in :where() so any feature rule still wins. ===== */
+:root[data-style="poster"]{--radius:0px;--float:none;--sheet-a:var(--paper);--display:{{DISPLAY_STACK}}}
+:root[data-style="poster"] *,:root[data-style="poster"] *::before,:root[data-style="poster"] *::after{border-radius:0 !important;box-shadow:none !important}
+:where(:root[data-style="poster"]) body{font-weight:400;font-size:18px;line-height:1.3}
+:where(:root[data-style="poster"]) b,:where(:root[data-style="poster"]) strong{font-weight:700}
+:where(:root[data-style="poster"]) h1,:where(:root[data-style="poster"]) h2,:where(:root[data-style="poster"]) h3{font-family:var(--display);font-stretch:condensed;font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:.94}
+:where(:root[data-style="poster"]) h3{font-size:20px;line-height:1}
+:where(:root[data-style="poster"]) button{font-family:var(--display);font-stretch:condensed;font-weight:700;text-transform:uppercase;letter-spacing:.02em;border:2px solid var(--ink)}
+:where(:root[data-style="poster"]) button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:where(:root[data-style="poster"]) button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:where(:root[data-style="poster"]) button.primary::before{content:"\2192\00a0"}
+:where(:root[data-style="poster"]) button.primary:hover{opacity:1;background:var(--marker);border-color:var(--marker);color:var(--on-marker)}
+:where(:root[data-style="poster"]) .lede{color:var(--ink);font-size:clamp(20px,2.2vw,28px);line-height:1.18;max-width:40ch}
+:where(:root[data-style="poster"]) .card{border:0;padding:20px}
+:where(:root[data-style="poster"]) .chip{background:transparent;border:2px solid var(--ink);font-size:14px}
+:where(:root[data-style="poster"]) .kicker{font-family:var(--display);font-stretch:condensed;font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--marker)}
+:where(:root[data-style="poster"]) .kicker::after{content:"\00a0\2192"}
+:where(:root[data-style="poster"]) .empty{border:2px solid var(--ink);text-align:left}
+:where(:root[data-style="poster"]) main a{color:var(--marker)}
+/* header: the name in the accent, the section words as a stack of heavy capitals */
+:where(:root[data-style="poster"]) header.top{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:2px solid var(--ink);padding:10px 16px 2px;gap:2px}
+:where(:root[data-style="poster"]) header.top .proj h1{font-size:28px;line-height:.95;letter-spacing:0;color:var(--marker)}
+:where(:root[data-style="poster"]) header.top .proj small{font-size:13px;letter-spacing:0;color:var(--ink)}
+:where(:root[data-style="poster"]) header nav{gap:18px;padding:0 40px 0 0}
+:where(:root[data-style="poster"]) header nav button{border:0;padding:0;font-size:22px;letter-spacing:0;background:transparent;color:var(--ink)}
+:where(:root[data-style="poster"]) header nav button:hover{background:transparent;color:var(--marker)}
+:where(:root[data-style="poster"]) header nav button[aria-current="page"]{background:transparent;color:var(--marker)}
+:where(:root[data-style="poster"]) header nav button[aria-current="page"]::before{content:"\2192\00a0"}
+:where(:root[data-style="poster"]) header nav .count,:where(:root[data-style="poster"]) header nav button[aria-current="page"] .count{font-family:var(--font);font-stretch:normal;font-weight:400;background:var(--ink);color:var(--paper);margin-left:8px}
+:where(:root[data-style="poster"]) section[data-feature] > h2:first-child{font-size:clamp(48px,9vw,112px);letter-spacing:-.01em;line-height:.88;overflow-wrap:anywhere}
+/* welcome: the headline is the poster. With a cover it sits on the image, bottom-left, over a dark foot. */
+:where(:root[data-style="poster"]) .hero h1{font-size:clamp(46px,9.5vw,128px);max-width:14ch;letter-spacing:-.01em;line-height:.88;overflow-wrap:anywhere}
+:where(:root[data-style="poster"]) section[data-feature="welcome"]:not([hidden]):has(> .ek-cover){display:grid;grid-template-columns:minmax(0,1fr)}
+:where(:root[data-style="poster"]) section[data-feature="welcome"]:not([hidden]):has(> .ek-cover) .hero,:where(:root[data-style="poster"]) section[data-feature="welcome"]:not([hidden]):has(> .ek-cover) .hero > div:first-child{display:contents !important}
+:where(:root[data-style="poster"]) section[data-feature="welcome"]:not([hidden]):has(> .ek-cover) > .ek-cover{grid-area:1/1;position:relative;height:clamp(440px,calc(100dvh - 170px),920px);margin-bottom:0}
+:where(:root[data-style="poster"]) section[data-feature="welcome"]:not([hidden]):has(> .ek-cover) > .ek-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 66%)}
+:where(:root[data-style="poster"]) section[data-feature="welcome"]:not([hidden]):has(> .ek-cover) .hero h1{grid-area:1/1;align-self:end;position:relative;z-index:1;color:#fff;padding:0 0 18px}
+:where(:root[data-style="poster"]) .privacy{font-size:16px;max-width:64ch}
+:where(:root[data-style="poster"]) .privacy h3,:where(:root[data-style="poster"]) .intro-card h3{font-family:var(--display);font-size:15px;letter-spacing:.03em;font-weight:700;color:var(--ink)}
+:root[data-style="poster"] #legend,:root[data-style="poster"] .ek-float-tab,:root[data-style="poster"] .intro-card,:root[data-style="poster"] #bar{border:2px solid var(--ink)}
+:root[data-style="poster"] #legend button{border:0;text-transform:none;font-family:var(--font);font-weight:400}
+:root[data-style="poster"] #legend #lgTitle{font-family:var(--display);font-stretch:condensed;font-weight:700;text-transform:uppercase;font-size:16px}
+:root[data-style="poster"] #barOpen{border:0;font-size:20px;font-weight:700}
+:root[data-style="poster"] #barMin,:root[data-style="poster"] .ek-float-close,:root[data-style="poster"] .intro-x{border:0}
+@media(min-width:900px){
+  :where(:root[data-style="poster"]) body{font-size:20px}
+  :where(:root[data-style="poster"]) header.top{width:280px;flex:0 0 280px;border-bottom:0;padding:24px 20px;gap:28px}
+  :where(:root[data-style="poster"]) header.top .proj h1{font-size:44px;line-height:.9}
+  :where(:root[data-style="poster"]) header nav{gap:0;padding:0}
+  :where(:root[data-style="poster"]) header nav button{font-size:36px;line-height:1;padding:0;min-height:44px;justify-content:flex-start}
+  :where(:root[data-style="poster"]) main{max-width:none}
+  :where(:root[data-style="poster"]) section[data-feature="welcome"]:not([hidden]):has(> .ek-cover) .hero h1{padding-bottom:28px}
+}

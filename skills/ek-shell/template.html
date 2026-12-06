@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{{STYLE_ATTR}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -170,7 +170,7 @@ body.ek-full .toast{top:calc(var(--ek-safe-top) + 8px);bottom:auto}  /* full scr
   .intro-arrow{left:calc(12px + var(--bar-w,120px) + 15px);margin-left:0;bottom:calc(12px + var(--bar-h,52px) / 2 - 9px);transform:rotate(135deg)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
-/* ek:styles — feature skills insert their CSS after this line (keep it inside this one style element) */
+{{STYLE_CSS}}/* ek:styles — feature skills insert their CSS after this line (keep it inside this one style element) */
 </style>
 <!-- ek:styles -->
 
