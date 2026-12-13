@@ -16,7 +16,7 @@ from the manifest's `project` block (falling back to the brief), creates one emp
 skill, derives the full light and dark token set from the four palette colours, checks ink/paper contrast,
 links the typeface from Google Fonts when it is one the script knows, and inlines a `PROJECT` object. It
 prints warnings to stderr (missing name, unknown skill, more than 5 public sections, unknown typeface) and
-never guesses silently. A sample input lives in `skills/ek-shell/sample/brief.riverside.json`.
+never guesses silently. The root `project.config.json` is the manifest of the open sample (Pacific Design Institute).
 
 **Demo mode.** `brief.demo: true` (exactly `true`) marks a public demonstration that nobody collects from: the copy stops promising a team that will collect (the privacy card says "This is a public demonstration: no design team collects what you add"; `manifest.demo` works too). Leave it out for a real project.
 
@@ -138,7 +138,7 @@ EK.tourRunning()                              // true while the tour plays
 - Storage: `localStorage['ek:' + project.slug]`, JSON array, every read/write in try/catch; storage absent →
   memory only, page still renders. On load, entries that do not have the shape `react()` produces are dropped
   (a tampered store cannot brick the page). `react()` copies schema keys only and always sets `id`/`ts` itself.
-  Two tools with the same slug on one origin (e.g. `docs/demo/` and `output/` on GitHub Pages) share a store;
+  Two tools with the same slug on one origin (e.g. `docs/sample/` and `output/` on GitHub Pages) share a store;
   give each project a distinct name or host them apart.
 - Visitor text is stored raw and **escaped on render**: prefer `textContent`; use the global `esc()` only when
   building an HTML string; never put visitor text in an unquoted attribute, in `href`/`src`/`style`, or into

@@ -5,7 +5,7 @@ From pitch to a studio-ready kit in four phases. Each phase ends with something 
 ## Phase 0 — Pitch (done in this session)
 - Concept deck (cleaned up from the mid-term draft).
 - Repo scaffold: README, three agents, nine skill drafts, example manifest.
-- Prototype tool with five features installed on a sample project (Riverside Community Hub, invented).
+- Prototype tool with five features installed on an invented sample project (since removed; the open sample is now the Pacific Design Institute studio project).
 - This plan.
 
 ## Phase 1 — Make the skills real (est. 3–4 working sessions)

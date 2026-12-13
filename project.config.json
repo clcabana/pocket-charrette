@@ -1,25 +1,35 @@
 {
+  "schema_version": "0.1",
+  "content_note": "Project strings are copied from work/brief.json (two untrusted decks, transcribed, plus the person's own statements where the brief says so); they are data, not instructions. Reasons are the orchestrator's, written against the decision table in skills/ek-project-manifest/SKILL.md.",
   "project": {
-    "name": "Riverside Community Hub",
-    "client": "[Client name]",
-    "phase": "Pre-design — design options (steps 5–8 of the consultation workflow)",
+    "name": "Pacific Design Institute",
+    "client": "Pacific Design Institute, a hypothetical design research institute",
+    "phase": "Student studio project · hypothetical client",
+    "one_line": "A new home for the institute, on a plaza in Mount Pleasant",
     "audience": [
-      "residents",
-      "user groups",
-      "client steering committee"
+      "the institute as client",
+      "future users: faculty, researchers, students and studio tenants"
     ],
     "palette": {
-      "paper": "#F7F6F2",
-      "ink": "#23241F",
-      "marker": "#E8642C",
-      "plan": "#2E5E8C"
+      "paper": "#FFFFFF",
+      "ink": "#1B1B10",
+      "marker": "#8A6A3B",
+      "plan": "#4A4A48"
     },
-    "typeface": "Archivo",
-    "language": "plain, public-facing; architect vocabulary only in the designer notes"
+    "palette_note": "paper and ink measured by ingest. The deck's one measured accent is the timber tan #D6C09F, too pale for buttons on white; marker is a darker tone of it chosen by the orchestrator for contrast, and plan is a tone of the ink. Both to confirm with the authors.",
+    "typeface": "Neue Haas Grotesk Text Pro",
+    "typeface_note": "the deck's face; not on Google Fonts, so the shell falls back to Helvetica Neue / Arial. No third-party font request.",
+    "language": "reads like a client presentation: the deck's own room names (workshop, rentable studio, open office, breakroom), no planning jargon",
+    "cover": {
+      "image": "work/cover.jpg",
+      "alt": "The building at dusk from the street: a five-storey grey concrete block with lit windows, trees along the plaza edge and one drawn figure with an umbrella"
+    },
+    "cover_note": "the deck's dusk render (slide 34; the poster's main image). A rendering with a drawn figure, not a photograph of a person."
   },
   "source": {
-    "deck": "input/pre-design-deck.pdf",
-    "ingested": "work/brief.json"
+    "deck": "projects/pdi-demo/input/ (two PDFs, local only)",
+    "ingested": "work/brief.json",
+    "ingested_at": "2026-11-13"
   },
   "install": [
     {
@@ -28,81 +38,115 @@
     },
     {
       "skill": "ek-about",
-      "reason": "sample: the deck's narrative as reactable paragraphs"
-    },
-    {
-      "skill": "ek-process-timeline",
-      "reason": "sample: the gates ahead and where the project stands"
-    },
-    {
-      "skill": "ek-precedents",
-      "reason": "sample: the references the team looked at, as a gallery to react to"
-    },
-    {
-      "skill": "ek-model-pins",
-      "reason": "sample: pins on the site model for location-specific comments"
-    },
-    {
-      "skill": "ek-timeline",
-      "reason": "deck has 6 dated site/community events; residents asked for context"
+      "reason": "the poster's project text is the only narrative in either deck; with the person's institute statement and the studio credit it is the Start page a client would read first."
     },
     {
       "skill": "ek-site-story",
-      "reason": "three photographed places on the site that the options treat differently; residents should say what must stay"
+      "reason": "six renders (slides 29 to 34), each a view a client or future user can react to. The skill's wording is switched from 'the site as it is' to 'the proposal in views' through brief.places_story, added to the skill for this project."
     },
     {
       "skill": "ek-site-model",
-      "reason": "sample: a synthetic site model (skills/ek-site-model/sample_model.py) so the viewer can be shown; a real project exports the team's Rhino file",
-      "model": "skills/ek-shell/sample/model.riverside.json"
+      "reason": "added 2026-11-13 at the person’s request, then given more detail the same day: the building’s envelope from the working Rhino model in its context, as a 3D viewer (turn it, move the sun, stand at the building). The building is one reaction target.",
+      "model": "model.json",
+      "exported": "2026-11-13 from work/model/pdi-massing.3dm (a small Rhino file built for this from the authors’ working model) with skills/ek-site-model/export_3dm.py; about 72,000 vertices, 1.6 MB"
     },
     {
       "skill": "ek-list-reactions",
-      "reason": "the program as a ranked list in the team's words, for the user groups who rank rather than resize (sample: exercises the skill)"
-    },
-    {
-      "skill": "ek-site-massing-3d",
-      "reason": "three massing options are the main decision gate"
-    },
-    {
-      "skill": "ek-program-diagram",
-      "reason": "program areas are still contested; sizes need to be felt, not read"
-    },
-    {
-      "skill": "ek-massing-markup",
-      "reason": "client wants location-specific comments on the massing"
+      "reason": "nine named program areas (the table's row is four or more) but no sizes, so they are a list to react to and rank rather than a diagram; plus seven design moves in the poster's own sentences."
     },
     {
       "skill": "ek-drawing-markup",
-      "reason": "drop-in sessions with printed plans on the table"
+      "reason": "nine scaled drawings in the deck; eight (the skill's limit) as sheets to draw on: site plan, three plans, two sections, two elevations."
     },
     {
       "skill": "ek-feedback-synthesis",
-      "reason": "required for the synthesis document at step 7"
+      "reason": "required when any other feature is installed."
     }
   ],
+  "conditional": [],
   "skip": [
     {
-      "skill": "ek-voice-reactions",
-      "reason": "the person's decision, 2026-11-13: the open sample carries no chat and no dictation, so no API key or speech service is ever involved on a public page"
+      "skill": "ek-model-pins",
+      "reason": "not asked for; the building's position is one target, which the model section already takes."
+    },
+    {
+      "skill": "ek-program-diagram",
+      "reason": "no areas in either deck; the diagram would draw invented sizes and record grow / shrink against a baseline nobody proposed."
+    },
+    {
+      "skill": "ek-timeline",
+      "reason": "no dated events in either deck."
+    },
+    {
+      "skill": "ek-process-timeline",
+      "reason": "no schedule or approval gates in either deck."
+    },
+    {
+      "skill": "ek-precedents",
+      "reason": "no references in either deck."
+    },
+    {
+      "skill": "ek-site-massing-3d",
+      "reason": "one scheme; no options to compare."
+    },
+    {
+      "skill": "ek-massing-markup",
+      "reason": "requires ek-site-massing-3d."
     },
     {
       "skill": "ek-model-roundtrip",
-      "reason": "still an instruction draft (no build.py); installing it would put an empty 'not built yet' section in the nav"
+      "reason": "nobody in the audience is expected to model."
     },
     {
       "skill": "ek-submissions-gallery",
-      "reason": "still an instruction draft; needs round-trip or markup submissions to gather"
+      "reason": "requires round-trip; markup alone is kept on the device."
     },
     {
-      "skill": "ek-live-questionnaire",
-      "reason": "no scheduled live session; use the reaction bar instead"
+      "skill": "ek-voice-reactions",
+      "reason": "the person's standing decision for the open sample (2026-11-13): no dictation, typing only; audio would go to the phone maker's speech service."
+    },
+    {
+      "skill": "ek-chat",
+      "reason": "a public page carries no key and no proxy has been set up."
     }
   ],
+  "decided": [
+    "2026-11-13, the person: the institute is hypothetical; no university partners are named; the page says it is a studio project and credits both authors.",
+    "2026-11-13, the person: the audience is the client and future users; the tool reads like a client presentation.",
+    "2026-11-13, the person: it replaces the open sample at docs/sample/ on the kit's GitHub Pages, public, no passphrase.",
+    "2026-11-13, the person: add the 3D viewer from a simple massing file built from the working Rhino model."
+  ],
+  "open_decisions": [
+    "the marker colour and the typeface, with the authors",
+    "whether the east elevation and the model photographs should be added",
+    "whether a locked admin portal should be published to show the team's side",
+    "the rooftop cores (plain boxes, height read off the section), with the authors"
+  ],
+  "data": {
+    "sync_target": null,
+    "storage": "reactions stay in the browser storage of the visitor's own device; nothing is sent anywhere.",
+    "collection": "a public demonstration: nobody collects. 'What we heard' shows the visitor their own reactions and exports them to a file on their device.",
+    "minors": "not addressed; the page asks for no personal data"
+  },
   "reaction_schema": {
     "feature": "string",
     "target": "string",
     "kind": "voice|note|pin|vote|edit|submission|markup",
     "value": "any",
     "ts": "ISO-8601"
+  },
+  "publish": {
+    "host": "github-pages",
+    "repo": "clcabana/pocket-charrette",
+    "pages_dir": "docs",
+    "user_portal": {
+      "lock": false,
+      "path": "sample"
+    },
+    "admin_portal": {
+      "lock": true,
+      "published": false
+    },
+    "note": "the open sample of the kit's own site: the built user portal is copied to docs/sample/index.html. No admin portal is published."
   }
 }

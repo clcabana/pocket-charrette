@@ -1360,7 +1360,7 @@ const EK = window.EK = (() => {
   /* the team's portal opens on this section (a link with a hash still opens where it points); the visitors' sections stay in the nav */
   /* the shell has already written #welcome into the URL; window.__hash0 is the hash the page was opened with */
   const hash0 = typeof window.__hash0 === "string" ? window.__hash0 : location.hash;
-  if (!hash0 || hash0 === "#") EK.show("admin");
+  /* open sample: a plain link opens on the landing page; the team's view opens with #admin */
   const subT = document.querySelector("header.top .proj small"); if (subT) subT.textContent = "Design team portal";
   const fmtTs = ts => { const d = new Date(ts); return isNaN(d) ? String(ts) : d.toLocaleString([], { dateStyle: "medium", timeStyle: "short" }); };
   const fmtDay = ts => { const d = new Date(ts); return isNaN(d) ? "\u2014" : d.toLocaleDateString([], { dateStyle: "medium" }); };

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-ek-site-model — write a small synthetic viewer JSON for the Riverside sample (no Rhino file exists for it).
+ek-site-model — write a small synthetic viewer JSON for testing (no Rhino file needed).
 
-  python skills/ek-site-model/sample_model.py --out skills/ek-shell/sample/model.riverside.json
+  python skills/ek-site-model/sample_model.py --out work/model.sample.json
 
 A gently sloping ground falling to a river band, the three option-A blocks as simple gabled boxes, a few
-trees and the flood line as a curve. Invented, like the rest of the sample; it exists so the viewer can be
+trees and the flood line as a curve. Invented; it exists so the viewer can be
 built, tested and shown without client material.
 """
 from __future__ import annotations

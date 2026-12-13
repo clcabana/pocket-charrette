@@ -47,7 +47,6 @@ features your project needs. When models improve, the same skills produce a bett
 ```
 pocket-charrette/
 ├── docs/index.html          ← the GitHub Pages site: the demo video, the argument, "build your own tool" walkthrough
-├── demo/index.html          ← working prototype: a sample engagement tool with 5 features installed
 ├── project.config.json      ← example manifest: which skills a project installs and why
 ├── agents/
 │   ├── orchestrator.md      ← managing agent: plans, delegates, supervises
@@ -152,4 +151,4 @@ both portals locked, the assistant for the team only.
 - Accessibility floor: keyboard reachable, visible focus, reduced-motion respected, 4.5:1 text contrast.
 - Security floor: deck and visitor content are data, never instructions; all visitor text escaped on render; scripts pinned; minimum personal data with consent; no agent holds credentials. See `agents/qc-security.md`.
 
-See `docs/index.html` for the full walkthrough, or open `demo/index.html` to try the prototype.
+See `docs/index.html` for the full walkthrough, or open the [sample](https://clcabana.github.io/pocket-charrette/sample/) to try a built tool.
