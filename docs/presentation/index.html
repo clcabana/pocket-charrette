@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Charrette — a consultation tool, and what building it taught me about AI in design</title>
+<meta name="description" content="Pocket Charrette turns a design presentation into a web page people can answer back to. This page is the project's final presentation, written out as an essay: the problem, the tool, a demo video, and what it showed about AI workflows in design practice.">
+<meta property="og:title" content="Pocket Charrette">
+<meta property="og:description" content="A kit that turns a design presentation into a web page people can answer back to, and what building it taught me about AI in design practice.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://clcabana.github.io/pocket-charrette/presentation/img/hero.jpg">
+<style>
+:root{--ink:#000;--paper:#fff;--grey:#E9E9E9;--accent:#B8330E;--hot:#F04E23;
+  --salmon:#FF8E72;--mustard:#EBC65C;--orange:#E3953D;--sage:#B9CBA3;--sky:#A8C6DA;--pink:#F3B9C8;--lilac:#C9BBE3;--night:#111;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:20px;line-height:1.32;-webkit-text-size-adjust:100%}
+img,video{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-weight:400;line-height:1;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:12px 16px;z-index:30}
+.skip:focus{left:8px;top:8px}
+
+/* The name stays put, top left, as on a studio site */
+.name{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;font-size:17px;color:var(--accent);text-decoration:none;background:rgba(255,255,255,.88)}
+
+/* Intro: large plain text on grey */
+.intro{background:var(--grey);padding:64px 14px 28px;display:grid;gap:26px}
+.intro h1{font-size:clamp(44px,9vw,104px);letter-spacing:-.03em}
+.intro p{font-size:clamp(22px,2.6vw,29px);line-height:1.3;max-width:38em}
+.intro .lines{display:grid;gap:4px}
+.intro .lines p{display:flex;flex-wrap:wrap;column-gap:.5em;align-items:baseline}
+.lab{color:var(--accent);text-transform:uppercase}
+.intro a,.outro a{color:var(--accent);display:inline-block;padding:9px 0}
+.down{font-size:28px;letter-spacing:.1em}
+.small{font-size:14px;line-height:1.35}
+
+/* Rows of two tiles, edge to edge, no gaps */
+.row{display:grid}
+.tile{position:relative;padding:22px 14px 26px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.tile h2{font-size:clamp(36px,4.6vw,60px)}
+.tile h2.caps{text-transform:uppercase}
+.tile .essay{display:grid;gap:.75em;max-width:34em}
+.tile .meta{margin-top:auto;padding-top:14px}
+.tile.pic{padding:0;min-height:0}
+.tile.pic img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.tile.pic.fit{background:var(--night)}
+.tile.pic.fit img{object-fit:contain;aspect-ratio:auto;height:auto;margin:auto 0}
+.tile.say{justify-content:center}
+.tile.say .big{font-size:clamp(34px,5.2vw,68px);line-height:1.02;letter-spacing:-.02em;max-width:14em}
+.tile.say .big b{font-weight:700}
+.meta a{display:inline-block;padding:14px 0;font-size:17px}
+@media(min-width:820px){
+  .right{text-align:right;align-items:flex-end}
+  .right .essay,.right .big{margin-left:auto}
+  .tile{padding:24px 22px 28px}
+  .intro{padding:72px 22px 30px}
+  .name{padding:0 22px}
+  .row{grid-template-columns:1fr 1fr}
+  .row>.tile{min-height:min(88vh,780px)}
+  .row.flip>.tile:first-child{order:2}
+  .tile.pic img{position:absolute;inset:0;aspect-ratio:auto}
+  .tile.pic.fit{justify-content:center}
+  .tile.pic.fit img{position:static}
+  .row.one{grid-template-columns:1fr}
+  .row.one>.tile{min-height:0}
+}
+.row>.tile.wide{grid-column:1/-1;order:3;min-height:0;padding-top:40px;padding-bottom:44px}:var(--salmon)}.c-mustard{background:var(--mustard)}.c-orange{background:var(--orange)}.c-sage{background:var(--sage)}.c-sky{background:var(--sky)}.c-pink{background:var(--pink)}.c-lilac{background:var(--lilac)}.c-grey{background:var(--grey)}.c-white{background:#fff}
+.c-night{background:var(--night);color:#fff}
+.c-night a:focus-visible,.c-night video:focus-visible{outline-color:#fff}
+
+/* Lists, diagrams and numbers set as type */
+.plain{list-style:none;margin:0;padding:0;display:grid;gap:.15em}
+.tile.say .plain{font-size:clamp(26px,3.4vw,44px);line-height:1.08;letter-spacing:-.01em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;gap:2px;padding-top:12px;border-top:1px solid currentColor}
+.steps b{font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1;letter-spacing:-.01em}
+.steps b::before{counter-increment:s;content:counter(s) " ";font-size:.45em;vertical-align:top;margin-right:.3em}
+.pair{display:grid;gap:22px}
+.pair div{display:grid;gap:6px;padding-top:12px;border-top:1px solid currentColor}
+.pair p{font-size:clamp(26px,3.2vw,40px);line-height:1.05;letter-spacing:-.01em}
+.bridge{display:grid;gap:14px}
+.bridge div{display:grid;gap:8px;padding-top:12px;border-top:1px solid currentColor}
+.bridge .names{font-size:clamp(24px,3vw,38px);line-height:1.08;letter-spacing:-.01em}
+.bridge .via{border-top:none;padding-top:0}
+.nums{display:grid;gap:22px}
+.nums div{display:grid;padding-top:12px;border-top:1px solid currentColor}
+.nums b{font-weight:400;font-size:clamp(84px,14vw,180px);line-height:.86;letter-spacing:-.04em}
+
+/* Video and image runs */
+.film{padding:0}
+.film video{width:100%;aspect-ratio:16/9;background:#000}
+.film .cap{padding:14px 14px 22px;max-width:60em}
+.run{display:grid;grid-template-columns:1fr 1fr}
+.run img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.work{list-style:none;margin:0;padding:0;display:grid}
+.work li{display:flex;flex-direction:column}
+.work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.work img.top{object-position:top}
+.work div{padding:14px 14px 22px;display:grid;gap:8px;flex:1}
+.work h3{font-size:clamp(24px,2.4vw,32px)}
+.work p{font-size:17px;line-height:1.3}
+@media(min-width:820px){.run{grid-template-columns:repeat(3,1fr)}.work{grid-template-columns:repeat(3,1fr)}.film .cap{padding:14px 22px 24px}.work div{padding:16px 22px 26px}}
+
+.outro{background:var(--grey);padding:28px 14px 64px;display:grid;gap:16px}
+.outro p{max-width:46em}
+@media(min-width:820px){.outro{padding:30px 22px 72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.name{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#essay">Skip to the essay</a>
+<a class="name" href="#top">Pocket Charrette</a>
+
+<header class="intro" id="top">
+  <h1>Pocket Charrette</h1>
+  <p>Pocket Charrette turns a design presentation into a web page that clients, users and the public can answer back to. People react to each render, walk the 3D model, mark up the plans and rank what matters, on their own phone and in their own time.</p>
+ <div class="lines">
+    <p><span class="lab">Tool →→→</span> <a href="../sample/index.html">Open the sample tool</a></p>
+    <p><span class="lab">Demo →→→</span> <a href="#demo">Watch the demo video</a></p>
+    <p><span class="lab">Code →→→</span> <a href="https://github.com/clcabana/pocket-charrette">Repository on GitHub</a></p>
+  </div>
+  <p>It is not an app. It is a library of plain-language skills that an AI model follows to build the tool for one project at a time. It was made by Claudio Cabana as the final project for the course AI Workflows for Designers, December 2026. This page is the final presentation, written out as an essay.</p>
+  <p class="down" aria-hidden="true">↴↴↴</p>
+</header>
+
+<main id="essay">
+
+<section class="row" aria-labelledby="h1a">
+  <div class="tile c-salmon">
+    <h2 id="h1a">A flurry of input</h2>
+    <div class="essay">
+      <p>Earlier this year I ran a community consultation with a client group for a project. The clients were nuns.</p>
+      <p>Feedback came in every form. Notes on the wall. Comments called across the room. Letters, written by hand. Emails that arrived days later. I gathered all of it onto one Miro board and set about working out what it meant for the design. Most design work runs this way.</p>
+    </div>
+    <p class="meta small">The pin-up wall after the consultation, in part.<br>Photo: author.</p>
+  </div>
+  <div class="tile pic"><img src="img/hero.jpg" width="1800" height="1372" alt="A green wall covered in pinned-up sketches, diagrams, reference photographs and handwritten sticky notes in yellow, pink, green and orange."></div>
+</section>
+
+<section class="row flip" aria-labelledby="h2a">
+  <div class="tile c-mustard right">
+    <h2 id="h2a" class="caps">How it has always worked</h2>
+    <div class="essay">
+      <p>Everything a client or user group says has to pass through designers before it can materialise in a project. One could argue that good designers are, first, good listeners and interpreters.</p>
+      <p>That is how consultation has always worked. People tell other people what they need, and people interpret it. People have limits, and through them choice, error and bias seep in and shape the result.</p>
+    </div>
+  </div>
+  <div class="tile say c-white">
+    <ul class="plain">
+      <li>To listen carefully.</li>
+      <li>To document diligently.</li>
+      <li>To interpret sensitively.</li>
+      <li>To incorporate what was heard, <b>even when it contradicts.</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="row" aria-labelledby="h3a">
+  <div class="tile c-orange">
+    <h2 id="h3a">Somebody’s reading</h2>
+    <div class="essay">
+      <p>One sister may have been shy. Many spoke English as a second language. Some couldn’t come. Consultations often cannot account for people who are busy with other obligations. Their views make less of an impression, so their needs may be weighed less, by circumstance and not by anyone’s decision.</p>
+      <p>Designers can also go further and consciously set aside the feedback they receive: follow their own ambitions, and still tick the box called “consultation.”</p>
+    </div>
+  </div>
+  <div class="tile say c-grey">
+    <p class="big">Some voices weigh less, and nobody decides that. <b>A summary is always somebody’s reading.</b></p>
+  </div>
+</section>
+
+<section class="row one" aria-labelledby="h4a">
+  <div class="tile say c-sky">
+    <h2 id="h4a" class="lab" style="color:inherit;font-size:14px;line-height:1.35;letter-spacing:0">The question</h2>
+    <p class="big" style="max-width:17em">Could it be more transparent? Could it be easier and less messy? <b>Should it be?</b></p>
+    <p style="max-width:34em">Participatory design, like all design work, is slow, imperfect and hard. But “easier” is not an innocent word, so the second half of the question matters as much as the first.</p>
+  </div>
+</section>
+
+<section class="row flip" aria-labelledby="h5a">
+  <div class="tile c-sage">
+    <h2 id="h5a">Pocket Charrette</h2>
+    <div class="essay">
+      <p>Tools for this exist: Open Point, EngagementHQ, Go Vocal. They are built and priced for institutions and municipalities, and organised around the questions, not the drawings.</p>
+      <p>So for my final project I built my own version. It turns the deck a design team has already produced into a web page where clients, users or the public can submit feedback. People who can’t attend, or who need more time, can still take part. Every reaction arrives in the person’s own words, or in another medium: a voice recording, a sketch, a pin on the 3D model.</p>
+      <p><b>It does not generate the design.</b> It documents the reactions and debates around a design, to inform the next iteration. I made the gathering easier and left the judging to the design team.</p>
+    </div>
+    <p class="meta small"><a href="../sample/index.html">→ Open the sample tool</a><br>The tool built from a studio project. Screenshot: author.</p>
+  </div>
+  <div class="tile pic fit"><img src="img/tool.jpg" width="1600" height="900" loading="lazy" alt="Screenshot of the tool: a dusk render of a five-storey concrete building fills the screen, with a floating card that asks ‘Does this work for you?’ and offers ‘It works for me’ and ‘I’d change something’."></div>
+</section>
+
+<section class="row one" id="demo" aria-labelledby="h6a">
+  <div class="tile film c-night">
+    <video controls playsinline preload="metadata" poster="../pocket-charrette-poster.jpg" aria-label="Demonstration of Pocket Charrette, two minutes fifteen seconds, narrated.">
+      <source src="../pocket-charrette-demo.mp4" type="video/mp4">
+      <a href="../pocket-charrette-demo.mp4">Download the demo video (MP4)</a>
+    </video>
+    <div class="cap">
+      <h2 id="h6a" style="font-size:clamp(28px,3vw,40px);margin-bottom:10px">How it works, in two minutes</h2>
+      <p class="small">Narrated, 2 min 15 s. In order: what the tool is and what a skill is; a designer’s conversation with an AI model that sets the tool up; each skill shown on the sample project; and the design team reading every visitor’s reactions in one record. The conversation is an illustration. The project is the open sample, and the reactions in the team’s view come from simulated visitors, not real feedback. Photographs in the history scene: Colin Knowles (CC BY-SA 2.0) and Northwest (CC BY 4.0), via Wikimedia Commons.</p>
+    </div>
+  </div>
+</section>
+
+<div class="run" role="group" aria-label="Six of the tool’s parts, shown on the sample project">
+  <img src="../gallery/ek-site-story.jpg" width="640" height="360" loading="lazy" alt="A full-screen render with a card asking for a reaction to the view.">
+  <img src="../gallery/ek-drawing-markup.jpg" width="640" height="360" loading="lazy" alt="A site plan with a visitor’s hand-drawn line marked on it.">
+  <img src="../gallery/ek-site-model.jpg" width="640" height="360" loading="lazy" alt="A 3D massing model of the building and plaza with a guided walkthrough card.">
+  <img src="../gallery/ek-list-reactions.jpg" width="640" height="360" loading="lazy" alt="A list of the building’s spaces that a visitor can rank by priority.">
+  <img src="../gallery/ek-program-diagram.jpg" width="640" height="360" loading="lazy" alt="A program diagram in which a room can be grown or shrunk.">
+  <img src="../gallery/ek-feedback-synthesis.jpg" width="640" height="360" loading="lazy" alt="A summary view listing every reaction the visitor has left, with counts.">
+</div>
+
+<section class="row" aria-labelledby="h7a">
+  <div class="tile c-pink">
+    <h2 id="h7a">An honest verdict</h2>
+    <div class="essay">
+      <p>Honestly? It turned out as a clunky Miro board.</p>
+      <p>But I had no prior coding expertise, and it reached a working state in a couple of weeks. That shows the potential, not of my tool, but of the technology that coded it for me.</p>
+    </div>
+    <p class="meta small">A Miro board from my own practice. Screenshot: author.</p>
+  </div>
+  <div class="tile pic fit"><img src="img/miro.jpg" width="1600" height="907" loading="lazy" alt="Screenshot of a Miro board: floor plans with handwritten mark-ups, reference photographs and sketches scattered across a large grey canvas."></div>
+</section>
+
+<section class="row flip" aria-labelledby="h8a">
+  <div class="tile c-mustard right">
+    <h2 id="h8a" class="caps">What I actually learned</h2>
+    <div class="essay">
+      <p>Many of the other tools I built this term, for other workflows of mine, took less than a day.</p>
+      <p>If a working tool costs an afternoon, the tool is not the valuable thing. So the idea that designers should build workflow tools for other designers is about to expire. Computing power and cost are changing the equation. Each designer or firm will learn to adapt their own workflows, and their own tools, to suit their needs.</p>
+    </div>
+  </div>
+  <div class="tile say c-white">
+    <div class="pair">
+      <div><span class="small lab" style="color:inherit">Before</span><p>Build one workflow tool, then hand it to other designers.</p></div>
+      <div><span class="small lab" style="color:inherit">Now</span><p><b>One project, one tool. Soon, one task, one tool.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="row" aria-labelledby="h9a">
+  <div class="tile c-salmon">
+    <h2 id="h9a">A skill library, not an app</h2>
+    <div class="essay">
+      <p>That is why I stopped focusing on a finished product and used Claude to extract a skill library: short, plain-language files that tell any AI model how to build each part. A recipe, not a meal.</p>
+      <p>You hand your own presentation to your own model, and it builds your tool. Each skill carries hours of testing and refinement, done on my own tool, as a starting point. From there, each user keeps working with their model to make the tool their own.</p>
+    </div>
+    <p class="meta small">24 skills: 20 working, 1 prototype, 3 planned.<br>Four agents run them: an orchestrator and three reviewers.<br><a href="../index.html#skills">→ See every skill</a></p>
+  </div>
+  <div class="tile say c-grey">
+    <ol class="steps" aria-label="How a tool is built from the skill library">
+      <li><b>Your deck</b><span class="small">the presentation you already made</span></li>
+      <li><b>Skills</b><span class="small">plain-language instruction files</span></li>
+      <li><b>Your AI model</b><span class="small">reads them and builds each part</span></li>
+      <li><b>Your tool</b><span class="small">on your machine, for your project</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="row flip" aria-labelledby="h10a">
+  <div class="tile c-lilac">
+    <h2 id="h10a">Even this is being overtaken</h2>
+    <div class="essay">
+      <p>Even my recipe method will soon be overtaken. Much of the software we already use can now be operated directly by an AI model. That Miro board of the sisters’ feedback could perform the synthesis itself, and reorganise the board.</p>
+      <p>Knowing how to use AI inside every piece of software becomes the workflow, and building specialist tools and plug-ins for specific tasks will soon be standard procedure. What a practice should invest in is computing capacity, and critical thinkers who can communicate ideas clearly in words and sketches and provide trustworthy judgement and quality control of what comes back.</p>
+      <p>This semester I handed many routine tasks to Claude. It saved a great deal of time; the quality varied.</p>
+    </div>
+  </div>
+  <div class="tile say c-white">
+    <div class="bridge" role="group" aria-label="AI models can now control the software designers already use, through connectors or plug-ins they write themselves">
+      <div><span class="small lab" style="color:inherit">AI models</span><p class="names">Claude, ChatGPT, Gemini</p></div>
+      <div class="via"><p>↓ control, through connectors<br>↓ write their own plug-ins</p></div>
+      <div><span class="small lab" style="color:inherit">The software we already use</span><p class="names">Miro, Adobe, Autodesk, Rhino, Unreal Engine, Blender, Procore, Buildertrend</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h11a">
+  <div class="tile c-grey" style="min-height:0">
+    <h2 id="h11a">Six tools, each in less than a day</h2>
+    <p style="max-width:34em">These are the tools I mean when I say a working tool now costs an afternoon. Each replaced a task I used to do by hand.</p>
+  </div>
+  <ul class="work">
+    <li class="c-sage"><img src="img/cnc.jpg" width="1200" height="900" loading="lazy" alt="A CNC router beside a carved timber landscape model covered in sawdust."><div><h3>Survey to CNC landscape base</h3><p>A surveyor’s report became a site mesh in Rhino, then a CNC-cut landscape base.</p></div></li>
+    <li class="c-mustard"><img src="img/lighting.jpg" width="1200" height="926" loading="lazy" alt="A warm interior render of a café bar with timber shelving, stools and track lighting."><div><h3>Lighting plan to rendered model</h3><p>A reflected ceiling plan became a model of every light and where it points, then a render.</p></div></li>
+    <li class="c-sky"><img src="img/toolpaths.jpg" width="1200" height="900" loading="lazy" alt="A 3D view of a robotic arm above a sheet covered in coloured toolpath lines."><div><h3>Grasshopper script to toolpaths</h3><p>A Grasshopper script, dialled in by prompting, unrolls a buildable pavilion and lays out the toolpaths for the machine.</p></div></li>
+    <li class="c-pink"><img src="img/pm.jpg" width="1200" height="605" loading="lazy" alt="A dark project dashboard. The figures and the task list are blurred."><div><h3>Project management tool</h3><p>Months of budgets, schedules and contracts for a café fit-out, in one tool, on my own drive. Figures blurred here.</p></div></li>
+    <li class="c-orange"><img class="top" src="img/cutlist.jpg" width="1200" height="1109" loading="lazy" alt="A cabinet cut list tool showing a colour-coded 3D kitchen layout and panels nested onto sheets."><div><h3>Cabinet cut list</h3><p>Every panel sized, labelled and nested onto sheets.</p></div></li>
+    <li class="c-lilac"><img class="top" src="img/thermal.jpg" width="1200" height="1103" loading="lazy" alt="A thermal analysis tool showing heat flow through a wall section as a blue-to-red gradient with isotherm lines."><div><h3>Thermal analysis tool</h3><p>Heat flow through a wall section, with a clearer interface, tested against THERM.</p></div></li>
+  </ul>
+  <div class="tile say c-white" style="min-height:0;padding-top:40px;padding-bottom:44px">
+    <p class="big" style="max-width:19em">Building the thermal tool took less than a day. Knowing whether to believe it is what my training is for. <b>That is where the judgement went: from making to checking.</b></p>
+  </div>
+</section>
+
+<section class="row" aria-labelledby="h12a">
+  <div class="tile c-sky">
+    <h2 id="h12a">What productivity does</h2>
+    <div class="essay">
+      <p>So where does the saved time go? Not to us, necessarily. CAD did not give architects shorter weeks. The office was simply expected to produce more.</p>
+      <p>It is speculators and financial stakeholders who stand to gain from expedited workflows. And the junior, tedious work being delegated today is the work that preserves our disciplinary judgement, expertise and craft.</p>
+    </div>
+    <p class="meta small">A drafting room before CAD.</p>
+  </div>
+  <div class="tile pic"><img src="img/drafting.jpg" width="686" height="447" loading="lazy" alt="Black and white photograph of a large drafting room: rows of men in jackets bent over tilted drawing boards."></div>
+  <div class="tile say wide c-white">
+    <p class="big">If we can do more, must we? <b>And who does it serve?</b></p>
+  </div>
+</section>
+
+<section class="row flip" aria-labelledby="h13a">
+  <div class="tile c-pink right">
+    <h2 id="h13a" class="caps">Could simulation replace engagement?</h2>
+    <div class="essay">
+      <p>Circling back to engagement: why wait for real people at all? It was put to me this term that simulated users might reveal a diversity of needs better than real ones. I tried it. It was very useful for finding where the tool breaks. Something felt missing, though.</p>
+      <p><b>A predicted person is not a person.</b> A simulated public never objects to a project, and can be rerun until it agrees. If you are a developer carrying land on borrowed money, a public like that is worth a lot.</p>
+      <p>Approvals aside, a project finds its meaning through the people who will live with it. They have to be in the process.</p>
+    </div>
+    <p class="meta small">Image: Grand Theft Auto VI artwork.</p>
+  </div>
+  <div class="tile pic"><img src="img/game.jpg" width="738" height="415" loading="lazy" alt="Video game artwork: a living room at sunset with one figure on a sofa watching football and another vacuuming, both masked, a city skyline behind."></div>
+  <div class="tile say wide c-grey">
+    <div class="nums">
+      <div><b>20</b><span>simulated visitors, each played by AI</span></div>
+      <div><b>188</b><span>reactions left on the tool</span></div>
+    </div>
+    <p class="small">Simulated test data, not real feedback on any project.</p>
+  </div>
+</section>
+
+<section class="row" aria-labelledby="h14a">
+  <div class="tile c-orange">
+    <h2 id="h14a">Who is the speed for?</h2>
+    <div class="essay">
+      <p>In a city where buildings are held as assets, what the market wants from an architect is throughput. If these tools only make us quicker at producing what speculation already wanted, we have automated our own compliance with a system that devalues our craft, and scripted our own professional obsolescence.</p>
+      <p>The gain is taken twice: by whoever rents us the machine, and by whoever profits from the output.</p>
+      <p>And construction already accounts for a large share of the world’s resource use and emissions. A faster capacity to build could supercharge that burden.</p>
+    </div>
+    <p class="meta small">Film still: The Matrix Reloaded, Warner Bros.</p>
+  </div>
+  <div class="tile pic"><img src="img/film.jpg" width="1600" height="865" loading="lazy" alt="Film still: a man in a long black coat stands facing a seated man in a pale suit, in a white room walled with television screens."></div>
+  <div class="tile say wide c-white">
+    <p class="big">Faster capacity must not mean <b>faster construction without judgement.</b></p>
+  </div>
+</section>
+
+<section class="row flip" aria-labelledby="h15a">
+  <div class="tile c-sage">
+    <h2 id="h15a">What remains</h2>
+    <div class="essay">
+      <p>So what is left is people. Interpreting what the machine gives back. Knowing when the checks fail. Knowing when to stop and listen to a client, live, in the room.</p>
+      <p>With the tools shown here, I automated workflows I used to do by hand. What I could not delegate is the accountability for them. If the machine is wrong, it is my liability, and my client’s trust at stake.</p>
+      <p>Could it be easier? Yes, all of it. Should it be? The data gathering, yes. The drawing, mostly. The listening, no. The learning, definitely not.</p>
+    </div>
+    <p class="meta small">A protest against proposed data centres at Vancouver City Hall, June 2026.</p>
+  </div>
+  <div class="tile pic"><img src="img/protest.jpg" width="1280" height="720" loading="lazy" alt="A large crowd outdoors holding handmade signs, one reading: not just any data centers on stolen land."></div>
+  <div class="tile say wide c-mustard">
+    <p class="big">The person who doesn’t voice their needs still has them. <b>Designing for real people is still our job.</b></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="outro">
+  <div class="lines">
+    <p><span class="lab">Tool →→→</span> <a href="../sample/index.html">Open the sample tool</a></p>
+    <p><span class="lab">Code →→→</span> <a href="https://github.com/clcabana/pocket-charrette">Repository on GitHub</a></p>
+    <p><span class="lab">More →→→</span> <a href="../index.html">Project page, with every skill</a></p>
+  </div>
+  <p class="small"><b>Pocket Charrette</b> by Claudio Cabana. This page is the web version of a final presentation given in December 2026 for the course AI Workflows for Designers. Photographs, screenshots and renders are by the author unless noted. The drafting-room photograph, the game artwork, the film still and the protest photograph belong to their respective owners and are shown here for commentary. The sample is a hypothetical studio project by Claudio Cabana and Harper Sherman; nobody collects what you enter there. Product names belong to their owners and are listed only to describe the software designers use. The tool, its skills and this page were built with an AI model (Claude) under the author’s direction.</p>
+</footer>
+</body>
+</html>
