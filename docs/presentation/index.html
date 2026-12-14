@@ -31,7 +31,7 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
 .intro{background:var(--grey);padding:64px 14px 28px;display:grid;gap:26px}
 .intro h1{font-size:clamp(44px,9vw,104px);letter-spacing:-.03em}
 .intro p{font-size:clamp(22px,2.6vw,29px);line-height:1.3;max-width:38em}
-.intro .lines{display:grid;gap:4px}
+.intro .course{color:var(--accent);max-width:none}display:grid;gap:4px}
 .intro .lines p{display:flex;flex-wrap:wrap;column-gap:.5em;align-items:baseline}
 .lab{color:var(--accent);text-transform:uppercase}
 .intro a,.outro a{color:var(--accent);display:inline-block;padding:9px 0}
@@ -117,6 +117,7 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
 <a class="name" href="#top">Pocket Charrette</a>
 
 <header class="intro" id="top">
+  <p class="course">AI Workflows for Designers<br>Graduate studio, UBC School of Architecture and Landscape Architecture (SALA)<br>Taught by Xun Liu<br>Final presentation by Claudio Cabana<br>December 2026</p>
   <h1>Pocket Charrette</h1>
   <p>Pocket Charrette turns a design presentation into a web page that clients, users and the public can answer back to. People react to each render, walk the 3D model, mark up the plans and rank what matters, on their own phone and in their own time.</p>
  <div class="lines">
@@ -124,7 +125,7 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
     <p><span class="lab">Demo →→→</span> <a href="#demo">Watch the demo video</a></p>
     <p><span class="lab">Code →→→</span> <a href="https://github.com/clcabana/pocket-charrette">Repository on GitHub</a></p>
   </div>
-  <p>It is not an app. It is a library of plain-language skills that an AI model follows to build the tool for one project at a time. It was made by Claudio Cabana as the final project for the course AI Workflows for Designers, December 2026. This page is the final presentation, written out as an essay.</p>
+  <p>It is not an app. It is a library of plain-language skills that an AI model follows to build the tool for one project at a time. This page is the final presentation, written out as an essay.</p>
   <p class="down" aria-hidden="true">↴↴↴</p>
 </header>
 
@@ -142,8 +143,8 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
   <div class="tile pic"><img src="img/hero.jpg" width="1800" height="1372" alt="A green wall covered in pinned-up sketches, diagrams, reference photographs and handwritten sticky notes in yellow, pink, green and orange."></div>
 </section>
 
-<section class="row flip" aria-labelledby="h2a">
-  <div class="tile c-mustard right">
+<section class="row" aria-labelledby="h2a">
+  <div class="tile c-mustard">
     <h2 id="h2a" class="caps">How it has always worked</h2>
     <div class="essay">
       <p>Everything a client or user group says has to pass through designers before it can materialise in a project. One could argue that good designers are, first, good listeners and interpreters.</p>
@@ -181,7 +182,7 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
   </div>
 </section>
 
-<section class="row flip" aria-labelledby="h5a">
+<section class="row" aria-labelledby="h5a">
   <div class="tile c-sage">
     <h2 id="h5a">Pocket Charrette</h2>
     <div class="essay">
@@ -228,8 +229,8 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
   <div class="tile pic fit"><img src="img/miro.jpg" width="1600" height="907" loading="lazy" alt="Screenshot of a Miro board: floor plans with handwritten mark-ups, reference photographs and sketches scattered across a large grey canvas."></div>
 </section>
 
-<section class="row flip" aria-labelledby="h8a">
-  <div class="tile c-mustard right">
+<section class="row" aria-labelledby="h8a">
+  <div class="tile c-mustard">
     <h2 id="h8a" class="caps">What I actually learned</h2>
     <div class="essay">
       <p>Many of the other tools I built this term, for other workflows of mine, took less than a day.</p>
@@ -263,7 +264,7 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
   </div>
 </section>
 
-<section class="row flip" aria-labelledby="h10a">
+<section class="row" aria-labelledby="h10a">
   <div class="tile c-lilac">
     <h2 id="h10a">Even this is being overtaken</h2>
     <div class="essay">
@@ -314,8 +315,8 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
   </div>
 </section>
 
-<section class="row flip" aria-labelledby="h13a">
-  <div class="tile c-pink right">
+<section class="row" aria-labelledby="h13a">
+  <div class="tile c-pink">
     <h2 id="h13a" class="caps">Could simulation replace engagement?</h2>
     <div class="essay">
       <p>Circling back to engagement: why wait for real people at all? It was put to me this term that simulated users might reveal a diversity of needs better than real ones. I tried it. It was very useful for finding where the tool breaks. Something felt missing, though.</p>
@@ -344,13 +345,13 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:
     </div>
     <p class="meta small">Film still: The Matrix Reloaded, Warner Bros.</p>
   </div>
-  <div class="tile pic"><img src="img/film.jpg" width="1600" height="865" loading="lazy" alt="Film still: a man in a long black coat stands facing a seated man in a pale suit, in a white room walled with television screens."></div>
+  <div class="tile pic fit"><img src="img/film.jpg" width="1600" height="865" loading="lazy" alt="Film still: a man in a long black coat stands facing a seated man in a pale suit, in a white room walled with television screens."></div>
   <div class="tile say wide c-white">
     <p class="big">Faster capacity must not mean <b>faster construction without judgement.</b></p>
   </div>
 </section>
 
-<section class="row flip" aria-labelledby="h15a">
+<section class="row" aria-labelledby="h15a">
   <div class="tile c-sage">
     <h2 id="h15a">What remains</h2>
     <div class="essay">
