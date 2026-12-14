@@ -4,263 +4,290 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pocket Charrette — participatory design tools built from your own presentation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5,400;87.5,700;100,400;100,600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F6F2;--ink:#23241F;--marker:#E8642C;--plan:#2E5E8C;--mute:#6B6D65;--line:#D9D7CF;--card:#FFFFFF;--soft:#EEECE5;--font:"Archivo","Helvetica Neue",Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#1B1C19;--ink:#ECEAE2;--mute:#A3A59C;--line:#35372F;--card:#24261F;--soft:#2B2D26;--plan:#6E9FD0}}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#1B1C19;--ink:#ECEAE2;--mute:#A3A59C;--line:#35372F;--card:#24261F;--soft:#2B2D26;--plan:#6E9FD0}
-*,*::before,*::after{box-sizing:inherit} html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5}
-a{color:var(--plan)} h1,h2,h3{line-height:1.1;margin:0;font-weight:600} h1{font-size:clamp(34px,6vw,64px);font-stretch:87.5%;font-weight:700;max-width:18ch} h2{font-size:30px;font-stretch:87.5%} h3{font-size:19px}
-p{margin:0;max-width:62ch} .mute{color:var(--mute)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-/* Landing: the demo video, full width on a dark band, with the name and the menu above it */
-.lead{position:relative;background:#15150F;color:#fff;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
-.lead-bar{display:flex;align-items:center;min-height:76px;padding:calc(8px + env(safe-area-inset-top,0px)) 20px 8px}
-.brand{color:#fff;text-decoration:none;font-size:22px;font-weight:700;font-stretch:87.5%;letter-spacing:-.01em;min-height:44px;display:inline-flex;align-items:center}
-.brand:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.lead-video{display:block;width:100%;flex:1 1 auto;min-height:0;max-height:calc(100svh - 150px);aspect-ratio:16/9;object-fit:contain;background:#15150F}
-.lead-note{max-width:none;margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));font-size:15px;color:#C9C6BA}
-.lead-note a{color:#fff}
-@media(max-width:700px){.lead{min-height:0}.lead-video{max-height:none;flex:none}}
-.pull{margin:0;padding:4px 0 4px 18px;border-left:4px solid var(--marker);font-size:22px;font-weight:600;max-width:48ch}
-.limits{background:var(--soft);border-radius:8px;padding:20px;display:grid;gap:10px} .limits p{max-width:70ch}
-#menu{position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:min(280px,calc(100vw - 32px));display:flex;flex-direction:column;align-items:flex-end}
-#menuBtn{display:inline-flex;appearance:none;background:rgba(20,20,18,.45);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:6px;min-width:44px;min-height:44px;padding:0 12px;font:inherit;font-size:15px;cursor:pointer;align-items:center;gap:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#menuBtn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
-#menuBtn .x{display:none} #menu.open #menuBtn .x{display:block} #menu.open #menuBtn .bars{display:none}
-#menu nav{display:none;margin-top:10px;width:100%;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
-#menu.open nav{display:flex}
-#menu nav a{color:var(--ink);text-decoration:none;padding:14px 18px;min-height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center} #menu nav a:last-child{border-bottom:none} #menu nav a:hover{background:var(--soft)}
-#menu nav a:focus-visible,#menuBtn:focus-visible{outline:2px solid var(--marker);outline-offset:3px}
-.hero{padding:64px 0 56px;display:grid;gap:28px} .hero h2{font-size:clamp(28px,4.4vw,46px);font-stretch:87.5%;font-weight:700;max-width:20ch} .hero p{font-size:20px}
-.btns{display:flex;gap:10px;flex-wrap:wrap} .btn{display:inline-block;padding:12px 18px;border-radius:6px;border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px} .btn.primary{background:var(--marker);color:#fff;border-color:var(--marker)}
-section{padding:56px 0;border-top:1px solid var(--line);display:grid;gap:24px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.card h3 span{color:var(--marker);margin-right:8px}
-.gal-h{margin-top:12px} .gal{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.gal-card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.gal-card img,.gal-none{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--soft);border-bottom:1px solid var(--line)} .gal-none{background:repeating-linear-gradient(135deg,var(--soft),var(--soft) 10px,var(--card) 10px,var(--card) 20px)}
-.gal-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px} .gal-b code{font-size:13px;color:var(--mute);overflow-wrap:anywhere} .gal-b h4{margin:0;font-size:19px;font-weight:600;line-height:1.15} .gal-b p{font-size:15px;line-height:1.4}
-.gal-when{color:var(--mute)} .gal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px} .pill{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:normal}
-.st-working .pill:first-child,.st-script .pill:first-child,.st-instructions .pill:first-child{border-color:var(--plan);color:var(--plan)} .pill.note{border-style:dashed;color:var(--mute)}
-.st-prototype,.st-planned{border-style:dashed} .st-prototype .pill:first-child,.st-planned .pill:first-child{border-color:var(--marker);color:var(--marker);font-weight:600}
-pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0} code{font-family:ui-monospace,Menlo,Consolas,monospace}
-.flow{display:grid;gap:0;grid-template-columns:1fr} @media(min-width:860px){.flow{grid-template-columns:repeat(5,1fr)}}
-.flow div{padding:18px;border:1px solid var(--line);background:var(--card);position:relative} .flow div+div{border-top:none} @media(min-width:860px){.flow div+div{border-top:1px solid var(--line);border-left:none}}
-.flow b{display:block;font-size:14px;color:var(--marker);margin-bottom:6px} .flow p{font-size:15px}
-.agents{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))} .agents .card{border-top:4px solid var(--plan)} .agents .card.lead{border-top-color:var(--marker)}
-footer{padding:40px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
-pre.mermaid{background:none;border:none;padding:0}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{--ink:#000;--paper:#fff;--grey:#E9E9E9;--accent:#B8330E;--hot:#F04E23;
+  --salmon:#FF8E72;--mustard:#EBC65C;--orange:#E3953D;--sage:#B9CBA3;--sky:#A8C6DA;--pink:#F3B9C8;--lilac:#C9BBE3;--night:#111;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:20px;line-height:1.32;-webkit-text-size-adjust:100%}
+img,video{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-weight:400;line-height:1;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:12px 16px;z-index:30}
+.skip:focus{left:8px;top:8px}
+
+/* The name stays put, top left, as on a studio site */
+.name{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;font-size:17px;color:var(--accent);text-decoration:none;background:rgba(255,255,255,.88)}
+
+/* Intro: large plain text on grey */
+.intro{background:var(--grey);padding:64px 14px 28px;display:grid;gap:26px}
+.intro h1{font-size:clamp(44px,9vw,104px);letter-spacing:-.03em}
+.intro p{font-size:clamp(22px,2.6vw,29px);line-height:1.3;max-width:38em}
+.intro .course{color:var(--accent);max-width:none}display:grid;gap:4px}
+.intro .lines p{display:flex;flex-wrap:wrap;column-gap:.5em;align-items:baseline}
+.lab{color:var(--accent);text-transform:uppercase}
+.intro a,.outro a{color:var(--accent);display:inline-block;padding:9px 0}
+.down{font-size:28px;letter-spacing:.1em}
+.small{font-size:14px;line-height:1.35}
+
+/* Rows of two tiles, edge to edge, no gaps */
+.row{display:grid}
+.tile{position:relative;padding:22px 14px 26px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.tile h2{font-size:clamp(36px,4.6vw,60px);text-transform:uppercase;overflow-wrap:break-word}
+
+.tile .essay{display:grid;gap:.75em;max-width:34em}
+.tile .meta{margin-top:auto;padding-top:14px}
+.tile.pic{padding:0;min-height:0}
+.tile.pic img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.tile.pic.fit{background:var(--night)}
+.tile.pic.fit img{object-fit:contain;aspect-ratio:auto;height:auto;margin:auto 0}
+.tile.say{justify-content:center}
+.tile.say .big{font-size:clamp(34px,5.2vw,68px);line-height:1.02;letter-spacing:-.02em;max-width:14em}
+.tile.say .big b{font-weight:700}
+.meta a{display:inline-block;padding:14px 0;font-size:17px}
+@media(min-width:820px){
+  .right{text-align:right;align-items:flex-end}
+  .right .essay,.right .big{margin-left:auto}
+  .tile{padding:24px 22px 28px}
+  .intro{padding:72px 22px 30px}
+  .name{padding:0 22px}
+  .row{grid-template-columns:1fr 1fr}
+  .row>.tile{min-height:min(88vh,780px)}
+  .row.flip>.tile:first-child{order:2}
+  .tile.pic img{position:absolute;inset:0;aspect-ratio:auto}
+  .tile.pic.fit{justify-content:center}
+  .tile.pic.fit img{position:static}
+  .row.one{grid-template-columns:1fr}
+  .row.one>.tile{min-height:0}
+}
+.row>.tile.wide{grid-column:1/-1;order:3;min-height:0;padding-top:40px;padding-bottom:44px}:var(--salmon)}.c-mustard{background:var(--mustard)}.c-orange{background:var(--orange)}.c-sage{background:var(--sage)}.c-sky{background:var(--sky)}.c-pink{background:var(--pink)}.c-lilac{background:var(--lilac)}.c-grey{background:var(--grey)}.c-white{background:#fff}
+.c-night{background:var(--night);color:#fff}
+.c-night a:focus-visible,.c-night video:focus-visible{outline-color:#fff}
+
+/* Lists, diagrams and numbers set as type */
+.plain{list-style:none;margin:0;padding:0;display:grid;gap:.15em}
+.tile.say .plain{font-size:clamp(26px,3.4vw,44px);line-height:1.08;letter-spacing:-.01em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;gap:2px;padding-top:12px;border-top:1px solid currentColor}
+.steps b{font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1;letter-spacing:-.01em}
+.steps b::before{counter-increment:s;content:counter(s) " ";font-size:.45em;vertical-align:top;margin-right:.3em}
+.pair{display:grid;gap:22px}
+.pair div{display:grid;gap:6px;padding-top:12px;border-top:1px solid currentColor}
+.pair p{font-size:clamp(26px,3.2vw,40px);line-height:1.05;letter-spacing:-.01em}
+.bridge{display:grid;gap:14px}
+.bridge div{display:grid;gap:8px;padding-top:12px;border-top:1px solid currentColor}
+.bridge .names{font-size:clamp(24px,3vw,38px);line-height:1.08;letter-spacing:-.01em}
+.bridge .via{border-top:none;padding-top:0}
+.nums{display:grid;gap:22px}
+.nums div{display:grid;padding-top:12px;border-top:1px solid currentColor}
+.nums b{font-weight:400;font-size:clamp(84px,14vw,180px);line-height:.86;letter-spacing:-.04em}
+
+/* Video and image runs */
+.film{padding:0}
+.film video{width:100%;aspect-ratio:16/9;background:#000}
+.film .cap{padding:14px 14px 22px;max-width:60em}
+.run{display:grid;grid-template-columns:1fr 1fr}
+.run img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.work{list-style:none;margin:0;padding:0;display:grid}
+.work li{display:flex;flex-direction:column}
+.work img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.work img.top{object-position:top}
+.work div{padding:14px 14px 22px;display:grid;gap:8px;flex:1}
+.work h3{font-size:clamp(24px,2.4vw,32px)}
+.work p{font-size:17px;line-height:1.3}
+@media(min-width:820px){.run{grid-template-columns:repeat(3,1fr)}.work{grid-template-columns:repeat(3,1fr)}.film .cap{padding:14px 22px 24px}.work div{padding:16px 22px 26px}}
+
+.outro{background:var(--grey);padding:28px 14px 64px;display:grid;gap:16px}
+.outro p{max-width:46em}
+@media(min-width:820px){.outro{padding:30px 22px 72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.name{position:static}}
+
+/* project page additions */
+.tile.draw{justify-content:center;gap:22px}
+svg.line{width:100%;height:auto;max-width:560px;font-family:var(--font);overflow:visible}
+svg.line *{vector-effect:non-scaling-stroke}
+svg.line line,svg.line rect,svg.line path,svg.line circle{fill:none;stroke:currentColor;stroke-width:1}
+svg.line text{font-size:13px;fill:currentColor}
+svg.line .hot{stroke:var(--accent);stroke-width:2}
+svg.line text.hot{fill:var(--accent);stroke:none;font-weight:700}
+svg.line text.sm{font-size:11px}
+.three{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:t}
+.three li{display:grid;gap:3px;padding-top:10px;border-top:1px solid currentColor;font-size:15px;line-height:1.3}
+.three b{font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.05}
+.three b::before{counter-increment:t;content:counter(t) " ";font-size:.5em;vertical-align:top;margin-right:.3em}
+.pipe{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pipe li{border:1px solid currentColor;padding:12px 14px 16px;display:grid;gap:6px;align-content:start;position:relative;margin-top:-1px;font-size:15px;line-height:1.3}
+.pipe b{font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1}
+.pipe .ck{color:var(--accent);font-size:13px;text-transform:uppercase}
+@media(min-width:820px){.pipe{grid-template-columns:repeat(5,1fr)}.pipe li{margin-top:0;margin-left:-1px;min-height:190px}}
+.skills{list-style:none;margin:0;padding:0 14px 30px;background:#fff}
+.skills li{display:grid;grid-template-columns:3.2em 1fr;gap:4px 10px;padding:12px 0 14px;border-top:1px solid #000;align-items:start}
+.skills li.grp{display:block;border-top:none;padding:34px 0 8px}
+.skills h3{font-size:14px;line-height:1.35;text-transform:uppercase;color:var(--accent);letter-spacing:0}
+.skills .no{font-size:clamp(24px,2.4vw,32px);line-height:1;font-variant-numeric:tabular-nums}
+.skills h4{margin:0;font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1;letter-spacing:-.01em}
+.skills code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.skills .nm{display:grid;gap:6px}
+.skills .ds,.skills .wh{grid-column:2;font-size:16px;line-height:1.3}
+.skills .wh{font-size:14px}
+.skills .k{text-transform:uppercase;font-size:11px;color:var(--accent);margin-right:.4em}
+.skills img{grid-column:2;width:100%;max-width:320px;height:auto;margin-top:6px}
+.skills .noimg{display:none}
+@media(min-width:820px){.skills{padding:0 22px 40px}
+  .skills li{grid-template-columns:4.5em minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,1.1fr) 150px;gap:18px}
+  .skills .ds,.skills .wh,.skills img{grid-column:auto;margin-top:0}
+  .skills .noimg{display:block}}
+pre.cmd{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid currentColor;padding:12px 14px}
+.essay a,.meta a{color:inherit}
 </style>
 </head>
 <body>
-<header class="lead" id="top">
-  <div class="lead-bar"><a class="brand" href="#intro">Pocket Charrette</a></div>
-  <div id="menu">
-    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
-      <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      <span>Menu</span>
-    </button>
-    <nav id="siteNav" aria-label="Page"><a href="#intro">Overview</a><a href="#why">Why participation</a><a href="#platforms">Why not a platform</a><a href="#how">How it works</a><a href="#skills">Skills</a><a href="#agents">Agents</a><a href="#build">Build yours</a><a href="#demo">Sample</a></nav>
+<a class="skip" href="#intro">Skip to the text</a>
+<a class="name" href="#top">Pocket Charrette</a>
+<header class="intro" id="top">
+  <h1>Pocket Charrette</h1>
+  <p id="intro">Pocket Charrette turns a project presentation into a tool for participatory design. Clients, users and team members react to the presentation itself: they mark up drawings, walk the site model, submit sketches and rank their priorities. Every reaction is recorded with what it was about.</p>
+  <div class="lines">
+    <p><span class="lab">Tool →→→</span> <a href="sample/index.html">Open the sample tool</a></p>
+    <p><span class="lab">Demo →→→</span> <a href="#demo">Watch the demo video</a></p>
+    <p><span class="lab">Skills →→→</span> <a href="#skills">All 24 skills</a></p>
+    <p><span class="lab">Essay →→→</span> <a href="presentation/index.html">The final presentation, as a page</a></p>
+    <p><span class="lab">Code →→→</span> <a href="https://github.com/clcabana/pocket-charrette">Repository on GitHub</a></p>
   </div>
-  <video class="lead-video" id="demoVideo" src="pocket-charrette-demo.mp4" poster="pocket-charrette-poster.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="Demonstration of Pocket Charrette, about two minutes, with narration: what the tool is and what a skill is, then a designer's conversation with an AI model sets up the tool, each skill is shown on a sample project, and the design team reads every visitor's reactions in one record."></video>
-  <p class="lead-note">About two minutes, narrated. It starts muted: unmute it in the player to hear the voice-over. What the tool is and what a skill is; then a designer talks to an AI model; the model builds the tool skill by skill; the design team reads what came back. The conversation is an illustration. The project is the sample, and the reactions in the team's view are from simulated visitors. Photographs in the history scene: Colin Knowles (CC BY-SA 2.0) and Northwest (CC BY 4.0), via Wikimedia Commons. <a href="#intro">Read on</a></p>
+  <p>The kit is not an app. It is a library of plain-language skills that any AI model follows to rebuild the tool, so each one suits its presentation’s audience, purpose and graphic style. Created by Claudio Cabana.</p>
+  <p class="down" aria-hidden="true">↴↴↴</p>
 </header>
-
-<div class="wrap">
-<div class="hero" id="intro">
-  <h2>Consultation that cannot change the design is a performance.</h2>
-  <p>Pocket Charrette turns a project presentation into a tool for participatory design. Team members, clients, or users can react to presentation content through the tool: they can submit sketches, mark up drawings, explore and play with the site model and express their priorities. Every reaction is recorded and analyzed by the tool, producing a synthesis in which any insight is accountable to a database of feedback.</p>
-  <p>The kit is not an app, however. It is a library of plain-language skills that any AI model follows to rebuild the tool, so that each presentation is made by the most up-to-date models and suits that presentation's audience, purpose, and graphic style.</p>
-  <div class="btns"><a class="btn primary" href="sample/index.html">Try the open sample</a><a class="btn" href="#build">Build one from your deck</a></div>
-  <p class="mute">Created by Claudio Cabana.</p>
-</div>
-
-<section id="why">
-  <h2>Why consultation so often becomes a performance</h2>
-  <p>A lot of community consultation is held because it is required, at a point when the decisions are already made. People are shown finished work, asked what they think, and thanked. Then a report says the community was consulted. In 1969 Sherry Arnstein put consultation on the tokenism rungs of her ladder of citizen participation for this reason: people are heard, with no assurance that what they say will change anything.</p>
-  <p class="pull">The question is not whether people were asked. It is whether anything they said could have changed the design.</p>
-  <p>The performance usually has three parts.</p>
-  <div class="grid">
-    <div class="card"><h3>The decision came first</h3><p>The drawings arrive finished and the session asks for a reaction to them. There is no version of the afternoon in which the building moves.</p></div>
-    <div class="card"><h3>The format filters the answer</h3><p>A comment card, a dot on a board, a five-point scale. A design decision is spatial (where, how tall, what faces whom) and whatever does not fit the form is not recorded.</p></div>
-    <div class="card"><h3>The report replaces the voices</h3><p>What comes back is a summary and a count. Nobody can trace a conclusion to the words behind it, so nobody can check whether they were heard.</p></div>
-  </div>
-  <h3 style="margin-top:12px">What participatory design asks for instead</h3>
-  <div class="grid">
-    <div class="card"><h3>React to the work itself</h3><p>People mark up the team's own plans, turn the model, say whether a view works, and rank what matters, on their own phone and in their own time, early enough that the answer can matter.</p></div>
-    <div class="card"><h3>Every reaction keeps its place</h3><p>A note is recorded with what it was about: this view, this room, this line on this plan. The team reads everyone's marks drawn together on the drawing they were made on.</p></div>
-    <div class="card"><h3>The record stays readable</h3><p>Notes are kept word for word. Every count says how many devices are behind it, and every claim in the synthesis points back to the reactions it rests on.</p></div>
-  </div>
-  <div class="limits">
-    <h3>What a tool cannot do</h3>
-    <p>A tool does not make a process participatory. If the team has no room to change the design, no interface will create it. Pocket Charrette removes two excuses, that input was too hard to collect and too hard to read. Whether anything changes is still up to the people holding the pen.</p>
-    <p>It also hears only the people who open it. Who was not in the record is a question the team has to answer by other means.</p>
+<main>
+<section class="row one" id="demo" aria-label="Demo video">
+  <div class="tile film c-night"><video class="lead-video" id="demoVideo" src="pocket-charrette-demo.mp4" poster="pocket-charrette-poster.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="Demonstration of Pocket Charrette, about two minutes, with narration: what the tool is and what a skill is, then a designer's conversation with an AI model sets up the tool, each skill is shown on a sample project, and the design team reads every visitor's reactions in one record."></video>
+    <div class="cap"><p class="small">About two minutes, narrated. What the tool is and what a skill is; a designer talks to an AI model; the model builds the tool skill by skill; the design team reads what came back. The conversation is an illustration. The project is the sample, and the reactions in the team’s view are from simulated visitors. Photographs in the history scene: Colin Knowles (CC BY-SA 2.0) and Northwest (CC BY 4.0), via Wikimedia Commons.</p></div>
   </div>
 </section>
-
-<section id="platforms">
-  <h2>Why not just use a platform?</h2>
-  <p>Projects move when there is trust that voices are heard, confidence in decision-making, and requirements that are met. Engagement platforms exist to help, and they are good at map surveys, idea walls, voting and automated reports. But in pre-design they get in the way in three specific ways.</p>
-  <div class="grid">
-    <div class="card"><h3>Built and priced for municipalities</h3><p>A design studio running one consultation a quarter cannot carry a city's licence, and the client will not pay for it.</p></div>
-    <div class="card"><h3>Little customization to match the project</h3><p>The design presentation lives in one place, the engagement lives in another, and residents react to a brochure upload rather than the work.</p></div>
-    <div class="card"><h3>Almost entirely text-based</h3><p>Pre-design decisions are spatial: where, how tall, how big. A comment form cannot carry a reaction to a massing option.</p></div>
+<section class="row" id="why" aria-labelledby="why-h">
+  <div class="tile c-salmon">
+    <h2 id="why-h">Consultation as performance</h2>
+    <div class="essay"><p>A lot of community consultation is held because it is required, at a point when the decisions are already made. People are shown finished work, asked what they think, and thanked. Then a report says the community was consulted.</p><p>In 1969 Sherry Arnstein put consultation on the tokenism rungs of her ladder of citizen participation for this reason: people are heard, with no assurance that what they say will change anything.</p><p><b>The question is not whether people were asked. It is whether anything they said could have changed the design.</b></p></div>
   </div>
-  <p>Models now make it cheap to build a tool for one project. So the kit stops being an application and becomes a set of instructions. When the model you use gets better, the tool it builds gets better, with no release cycle in between.</p>
+  <div class="tile draw c-white"><svg class="line" viewBox="0 0 400 330" role="img" aria-label="Arnstein’s ladder of citizen participation, eight rungs. Consultation is the fourth rung from the bottom, inside the band she called tokenism."><line x1="40" y1="10" x2="40" y2="320"/><line x1="170" y1="10" x2="170" y2="320"/><line x1="40" y1="34" x2="170" y2="34"/><text x="184" y="38">8 Citizen control</text><line x1="40" y1="71" x2="170" y2="71"/><text x="184" y="75">7 Delegated power</text><line x1="40" y1="108" x2="170" y2="108"/><text x="184" y="112">6 Partnership</text><line x1="40" y1="145" x2="170" y2="145"/><text x="184" y="149">5 Placation</text><line x1="40" y1="182" x2="170" y2="182" class="hot"/><text x="184" y="186" class="hot">4 Consultation</text><line x1="40" y1="219" x2="170" y2="219"/><text x="184" y="223">3 Informing</text><line x1="40" y1="256" x2="170" y2="256"/><text x="184" y="260">2 Therapy</text><line x1="40" y1="293" x2="170" y2="293"/><text x="184" y="297">1 Manipulation</text><path d="M300 22 h8 v98 h-8"/><text class="sm" x="316" y="75">Citizen power</text><path d="M300 133 h8 v98 h-8"/><text class="sm" x="316" y="186">Tokenism</text><path d="M300 244 h8 v61 h-8"/><text class="sm" x="316" y="278">Non-participation</text></svg><ol class="three"><li><b>The decision came first</b>The drawings arrive finished. There is no version of the afternoon in which the building moves.</li><li><b>The format filters the answer</b>A comment card, a dot, a five-point scale. A design decision is spatial, and what does not fit the form is not recorded.</li><li><b>The report replaces the voices</b>A summary and a count. Nobody can trace a conclusion to the words behind it.</li></ol></div>
 </section>
-
-<section id="how">
-  <h2>How it works</h2>
-  <p>Five steps, run by a managing agent. You confirm twice: the brief after ingest, and the feature list before anything is built.</p>
-  <div class="flow">
-    <div><b>1 Ingest</b><p>The deck is read slide by slide into a brief: history with dates, program with areas, options with massing, decision points, palette. Nothing is guessed; gaps are listed to confirm.</p></div>
-    <div><b>2 Manifest</b><p>A decision table turns the brief into <code>project.config.json</code>: which skills to install, with evidence for each, and which to skip.</p></div>
-    <div><b>3 Shell</b><p>One self-contained HTML page: navigation, the project's own colours and type, and a shared reaction bar every feature plugs into.</p></div>
-    <div><b>4 Features</b><p>Each installed skill writes its section, then is reviewed by a debugger (does it work?) and a critic (is it good?). Two revisions max.</p></div>
-    <div><b>5 Synthesis</b><p>Every reaction, with what it was about, becomes the step-7 synthesis document. Every claim links to the reactions behind it.</p></div>
+<section class="row" id="instead" aria-labelledby="instead-h">
+  <div class="tile c-mustard">
+    <h2 id="instead-h">What participatory design asks for</h2>
+    <div class="essay"><p>People react to the work itself, on their own phone and in their own time, early enough that the answer can matter.</p><p>A tool does not make a process participatory. If the team has no room to change the design, no interface will create it. Pocket Charrette removes two excuses: that input was too hard to collect, and too hard to read. Whether anything changes is still up to the people holding the pen.</p><p>It also hears only the people who open it. Who was not in the record is a question the team has to answer by other means.</p></div>
   </div>
-  <pre class="mermaid">
-flowchart LR
-  D[Pre-design deck] --> I[ek-ingest-presentation]
-  I --> B[work/brief.json]
-  B --> M[ek-project-manifest]
-  M --> C[project.config.json]
-  C --> S[ek-shell]
-  S --> F1[ek-site-story]
-  S --> F2[ek-site-model]
-  S --> F3[ek-list-reactions]
-  S --> F4[ek-drawing-markup]
-  F2 --> F5[ek-model-pins]
-  F1 & F2 & F3 & F4 & F5 --> Q{QC debugger + critic}
-  Q --> X[ek-feedback-synthesis]
-  X --> O[output/index.html + HANDOFF.md]
-  </pre>
+  <div class="tile draw c-grey"><ol class="three"><li><b>React to the work itself</b>Mark up the team’s own plans, turn the model, say whether a view works, rank what matters.</li><li><b>Every reaction keeps its place</b>A note is recorded with what it was about: this view, this room, this line on this plan.</li><li><b>The record stays readable</b>Notes are kept word for word. Every count says how many devices are behind it, and every claim points back to the reactions it rests on.</li></ol></div>
 </section>
-
-<section id="skills">
-  <h2>The skill library</h2>
-  <p class="pull">A skill is a short instruction file, written in plain language, that tells an AI model how to build one part of the tool.</p>
-  <p>If you have not used AI tools this way: you would normally have to explain, from scratch and in great detail, what you want built, then check and correct the result. A skill is that explanation, already written and already reviewed. Each one says when it applies (for example, "the deck has dated events"), what to build (a scrolling history), and the rules to keep (never guess a year). You give your own AI model, such as Claude or ChatGPT in a mode that can read and write files, the folder of skills and your presentation, and it follows them.</p>
-  <div class="grid">
-    <div class="card"><h3>No code to write</h3><p>The method for each part of the tool is already written down and has been through review. Your model does the building.</p></div>
-    <div class="card"><h3>No prompts to invent</h3><p>You bring the deck and answer a few questions: who it is for, which features to keep. The skills carry the rest.</p></div>
-    <div class="card"><h3>Only what your project needs</h3><p>The model reads only the skills your project installs, which keeps the work quick and the result focused. As models improve, the same skills build a better tool.</p></div>
+<section class="row" id="platforms" aria-labelledby="platforms-h">
+  <div class="tile c-orange">
+    <h2 id="platforms-h">Why not a platform?</h2>
+    <div class="essay"><p>Engagement platforms exist, and they are good at map surveys, idea walls, voting and automated reports. In pre-design they get in the way in three ways.</p><p>Models now make it cheap to build a tool for one project. So the kit stops being an application and becomes a set of instructions. When the model you use gets better, the tool it builds gets better, with no release cycle in between.</p></div>
   </div>
-  <p class="mute">In the files, a skill is a folder with a <code>SKILL.md</code>, and for most of them a script the model runs.</p>
-  <p class="mute">24 skills: 20 work today, one is a prototype, three are planned. The pictures are frames from the video at the top of this page: the sample project built on the author's computer with more skills than the open sample installs. The chat panel in each frame is an illustration of the conversation.</p>
-  <h3 class="gal-h">Reading the deck and planning</h3>
-  <ul class="gal" role="list">
-    <li class="gal-card st-script"><img src="gallery/ek-ingest-presentation.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Reads the deck: a frame showing ek-ingest-presentation"><div class="gal-b"><code>ek-ingest-presentation</code><h4>Reads the deck</h4><p>Reads the PDF or PowerPoint into one brief: facts, drawings, images, the palette, and a list of gaps for you to confirm.</p><p class="gal-when">Installed when: always, first</p><p class="gal-tags"><span class="pill">working · a script, no section</span></p></div></li>
-    <li class="gal-card st-instructions"><img src="gallery/ek-project-manifest.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Chooses the features: a frame showing ek-project-manifest"><div class="gal-b"><code>ek-project-manifest</code><h4>Chooses the features</h4><p>Decides which skills this project installs, with a one-sentence reason for every include and every skip.</p><p class="gal-when">Installed when: always, second</p><p class="gal-tags"><span class="pill">working · instructions for the model</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-shell.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The page itself: a frame showing ek-shell"><div class="gal-b"><code>ek-shell</code><h4>The page itself</h4><p>One self-contained page in the deck&#x27;s own colours, with the navigation and the reaction bar every feature shares.</p><p class="gal-when">Installed when: always</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-  </ul>
-  <h3 class="gal-h">Ways to show the project</h3>
-  <ul class="gal" role="list">
-    <li class="gal-card st-working"><img src="gallery/ek-about.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The team&#x27;s account: a frame showing ek-about"><div class="gal-b"><code>ek-about</code><h4>The team&#x27;s account</h4><p>The deck&#x27;s own narrative, word for word. Every paragraph can be answered.</p><p class="gal-when">Installed when: the deck has project text</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-process-timeline.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Where we are: a frame showing ek-process-timeline"><div class="gal-b"><code>ek-process-timeline</code><h4>Where we are</h4><p>The steps in order, with the one we are at and the next one marked. Anyone can ask about a step.</p><p class="gal-when">Installed when: the deck has a schedule or approval steps</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-timeline.jpg" width="640" height="360" loading="lazy" decoding="async" alt="History: a frame showing ek-timeline"><div class="gal-b"><code>ek-timeline</code><h4>History</h4><p>Dated moments as a scrolling story, one full-screen picture each. Visitors add a memory to any year.</p><p class="gal-when">Installed when: three or more dated events</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">photo in the still: Colin Knowles, CC BY-SA 2.0, Wikimedia Commons</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-site-story.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Views and places: a frame showing ek-site-story"><div class="gal-b"><code>ek-site-story</code><h4>Views and places</h4><p>One full-bleed picture at a time, each with one question: does this work for you, and why?</p><p class="gal-when">Installed when: site photographs or renders</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-site-model.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The team&#x27;s 3D model: a frame showing ek-site-model"><div class="gal-b"><code>ek-site-model</code><h4>The team&#x27;s 3D model</h4><p>Your Rhino model in the page: a guided walk through the stops you choose, then free to turn, with sun and eye level.</p><p class="gal-when">Installed when: the team has a Rhino site model</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-site-massing-3d.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Massing options: a frame showing ek-site-massing-3d"><div class="gal-b"><code>ek-site-massing-3d</code><h4>Massing options</h4><p>Each option as simple boxes on the site, to turn, compare under the sun, and choose.</p><p class="gal-when">Installed when: two or more massing options</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">still from an invented example</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-program-diagram.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Program diagram: a frame showing ek-program-diagram"><div class="gal-b"><code>ek-program-diagram</code><h4>Program diagram</h4><p>Every room drawn to its size, with the team&#x27;s picture of it if there is one. Grow or shrink a room, rank your top five.</p><p class="gal-when">Installed when: four or more program areas with sizes</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-precedents.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Inspiration: a frame showing ek-precedents"><div class="gal-b"><code>ek-precedents</code><h4>Inspiration</h4><p>The buildings the team looked at, each credited to its architect: feels right for us, or not for us, and why.</p><p class="gal-when">Installed when: the deck has precedents</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-  </ul>
-  <h3 class="gal-h">Ways to react</h3>
-  <ul class="gal" role="list">
-    <li class="gal-card st-working"><img src="gallery/ek-list-reactions.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Priorities: a frame showing ek-list-reactions"><div class="gal-b"><code>ek-list-reactions</code><h4>Priorities</h4><p>Principles or parts of the plan as a list in the team&#x27;s words: open one, comment, rank what matters.</p><p class="gal-when">Installed when: principles, or spaces without sizes</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-model-pins.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Pins on the model: a frame showing ek-model-pins"><div class="gal-b"><code>ek-model-pins</code><h4>Pins on the model</h4><p>A pin anywhere on the 3D model, with what that spot means to the visitor.</p><p class="gal-when">Installed when: the site model is installed and the question is about a place</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-drawing-markup.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Mark up drawings: a frame showing ek-drawing-markup"><div class="gal-b"><code>ek-drawing-markup</code><h4>Mark up drawings</h4><p>Plans and sections as sheets to draw on, or to print, sketch by hand and photograph back.</p><p class="gal-when">Installed when: scaled drawings in the deck</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-voice-reactions.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Speak: a frame showing ek-voice-reactions"><div class="gal-b"><code>ek-voice-reactions</code><h4>Speak</h4><p>A Speak button on the bar: words appear as the visitor talks, and only the text is kept. It uses the browser&#x27;s speech service.</p><p class="gal-when">Installed when: in-person sessions, phone audiences</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-  </ul>
-  <h3 class="gal-h">Reading what came back</h3>
-  <ul class="gal" role="list">
-    <li class="gal-card st-working"><img src="gallery/ek-feedback-synthesis.jpg" width="640" height="360" loading="lazy" decoding="async" alt="What we heard: a frame showing ek-feedback-synthesis"><div class="gal-b"><code>ek-feedback-synthesis</code><h4>What we heard</h4><p>Every reaction counted and listed with what it was about, and an export for the synthesis document.</p><p class="gal-when">Installed when: always, last</p><p class="gal-tags"><span class="pill">working</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-admin.jpg" width="640" height="360" loading="lazy" decoding="async" alt="The team&#x27;s view: a frame showing ek-admin"><div class="gal-b"><code>ek-admin</code><h4>The team&#x27;s view</h4><p>Every device read as one record: at a glance, the strongest signals, notes and marks by place, a spreadsheet and a PDF report.</p><p class="gal-when">Installed when: the admin portal</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">simulated visitors in the still</span></p></div></li>
-    <li class="gal-card st-working"><img src="gallery/ek-chat.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Ask the assistant: a frame showing ek-chat"><div class="gal-b"><code>ek-chat</code><h4>Ask the assistant</h4><p>Answers questions about the project or the record on the team&#x27;s own key. Without a key or a proxy it stays off.</p><p class="gal-when">Installed when: the team brings its own key</p><p class="gal-tags"><span class="pill">working</span><span class="pill note">no key set in the still</span></p></div></li>
-  </ul>
-  <h3 class="gal-h">Publishing</h3>
-  <ul class="gal" role="list">
-    <li class="gal-card st-script"><img src="gallery/ek-publish.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Two portals: a frame showing ek-publish"><div class="gal-b"><code>ek-publish</code><h4>Two portals</h4><p>Builds the visitors&#x27; portal and the team&#x27;s portal and writes a private note with both links. You upload them; the kit never holds your credentials.</p><p class="gal-when">Installed when: after the final review</p><p class="gal-tags"><span class="pill">working · a script, no section</span></p></div></li>
-    <li class="gal-card st-script"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-lock-page</code><h4>A passphrase</h4><p>Encrypts a page so that a passphrase opens it in the browser. It keeps a closed group&#x27;s page off the open web; it is not an account system.</p><p class="gal-when">Installed when: a closed group on a public host</p><p class="gal-tags"><span class="pill">working · a script, no section</span></p></div></li>
-  </ul>
-  <h3 class="gal-h">Not ready yet</h3>
-  <ul class="gal" role="list">
-    <li class="gal-card st-prototype"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-sync</code><h4>Shared record</h4><p>Every device&#x27;s reactions reach the team as they are made. It has run only on the author&#x27;s computer.</p><p class="gal-tags"><span class="pill">prototype</span></p></div></li>
-    <li class="gal-card st-planned"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-massing-markup</code><h4>Edit the massing</h4><p>Comment on, and nudge, the blocks of a massing option. Instructions only; nothing is built.</p><p class="gal-tags"><span class="pill">planned</span></p></div></li>
-    <li class="gal-card st-planned"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-model-roundtrip</code><h4>Model round trip</h4><p>Download the massing, change it in your own software, upload it back. Instructions only; nothing is built.</p><p class="gal-tags"><span class="pill">planned</span></p></div></li>
-    <li class="gal-card st-planned"><div class="gal-none" aria-hidden="true"></div><div class="gal-b"><code>ek-submissions-gallery</code><h4>Submissions gallery</h4><p>Browse what other people sketched or uploaded. Instructions only; nothing is built.</p><p class="gal-tags"><span class="pill">planned</span></p></div></li>
-  </ul>
-  <p class="mute">Every feature must expose a reaction surface, and every reaction records its context: which option, which year, which program. A feature you can only look at is not installed.</p>
+  <div class="tile draw c-white"><svg class="line" viewBox="0 0 400 250" role="img" aria-label="On a platform the presentation and the engagement sit in two places, joined by an upload. With the kit, the reactions sit on the presentation itself.">
+<text class="sm" x="0" y="12">A PLATFORM</text><rect x="0" y="22" width="150" height="84"/><text x="75" y="68" text-anchor="middle">The presentation</text>
+<rect x="250" y="22" width="150" height="84"/><text x="325" y="60" text-anchor="middle">Survey, vote,</text><text x="325" y="78" text-anchor="middle">comment form</text>
+<line x1="150" y1="64" x2="250" y2="64" stroke-dasharray="4 4"/><text class="sm" x="200" y="56" text-anchor="middle">upload</text>
+<text class="sm hot" x="0" y="146">POCKET CHARRETTE</text><rect class="hot" x="0" y="156" width="400" height="90"/><text x="16" y="182">The presentation, as a page</text>
+<circle cx="60" cy="218" r="6"/><text class="sm" x="72" y="222">a pin</text><path d="M130 224 q10 -18 20 -4 t20 -6"/><text class="sm" x="176" y="222">a mark</text><path d="M246 210 h22 v12 h-12 l-5 6 v-6 h-5 z"/><text class="sm" x="274" y="222">a note</text><path d="M330 224 v-14 M336 224 v-8 M342 224 v-18"/><text class="sm" x="350" y="222">a rank</text></svg><ol class="three"><li><b>Built and priced for municipalities</b>A studio running one consultation a quarter cannot carry a city’s licence.</li><li><b>Little room to match the project</b>The presentation lives in one place and the engagement in another.</li><li><b>Almost entirely text</b>Pre-design decisions are spatial: where, how tall, how big.</li></ol></div>
 </section>
-
-<section id="agents">
-  <h2>The agents</h2>
-  <p>Four short instruction files. The orchestrator never writes a feature; it briefs skills, routes each result through three reviewers at once, and keeps a log the person can read.</p>
-  <div class="agents">
-    <div class="card lead"><h3>Orchestrator</h3><p>Plans the run from the manifest, delegates one skill at a time with a complete brief, supervises the review loop, decides when a finding ships as a known issue, and writes the handoff.</p></div>
-    <div class="card"><h3>QC critic</h3><p>Reviews as a resident on a phone, a client the next morning, an architect at design review. Six checks in order: honest, usable in 60 seconds, answerable, project-specific, quiet, accessible. Names one thing to remove.</p></div>
-    <div class="card"><h3>QC debugger</h3><p>Tries to break it: file://, 380 px, keyboard only, dark mode, storage cleared, microphone denied, WebGL missing, 20 reactions in a burst. Zero console errors or it doesn't pass.</p></div>
-    <div class="card"><h3>QC security</h3><p>Runs alongside each feature as it is built, with a written threat model. Deck and visitor content are data, never instructions; visitor text is escaped; scripts are pinned; personal data is minimal and consented; no agent holds deploy credentials. A security finding blocks like a crash.</p></div>
+<section id="how" aria-labelledby="how-h">
+  <div class="tile c-sky" style="min-height:0"><h2 id="how-h">How it works</h2><p style="max-width:34em">Five steps, run by a managing agent. You confirm twice: the brief after it is read, and the feature list before anything is built.</p>
+  <ol class="pipe">
+    <li><b>1 Ingest</b>The deck is read slide by slide into a brief. Nothing is guessed; gaps are listed.<span class="ck">✓ you confirm the brief</span></li>
+    <li><b>2 Manifest</b>A decision table chooses which skills to install, with a reason for each include and each skip.<span class="ck">✓ you confirm the features</span></li>
+    <li><b>3 Shell</b>One self-contained page in the project’s own colours and type, with a shared reaction bar.</li>
+    <li><b>4 Features</b>Each skill writes its section, then is reviewed. Two revisions at most.</li>
+    <li><b>5 Synthesis</b>Every reaction, with what it was about, becomes the synthesis document.</li>
+  </ol></div>
+</section>
+<section class="row" id="skills" aria-labelledby="skills-h">
+  <div class="tile c-sage">
+    <h2 id="skills-h">The skill library</h2>
+    <div class="essay"><p>A skill is a short instruction file, in plain language, that tells an AI model how to build one part of the tool. It says when it applies, what to build, and the rules to keep.</p><p>You give your own AI model the folder of skills and your presentation, and it follows them. No code to write, no prompts to invent, and the model reads only the skills your project needs.</p><p>Every feature must give people a way to react, and every reaction records its context. A feature you can only look at is not installed.</p></div>
   </div>
-  <p class="mute">Grounded in the OWASP Top 10 for LLM Applications (prompt injection, improper output handling, supply chain, excessive agency) and data-minimization and consent principles for engagement data.</p>
+  <div class="tile say c-grey"><div class="nums"><div><b>24</b><span>skills: 20 work today, 1 is a prototype, 3 are planned</span></div></div><p class="small">The pictures in the list are frames from the demo video: the sample project built on the author’s computer with more skills than the open sample installs.</p></div>
 </section>
-
-<section id="build">
-  <h2>Build one from your deck</h2>
-  <p>You need an AI model that can read files and write them: Claude Code, Cowork, or any agent environment. Nothing to install beyond copying two folders.</p>
-  <pre><code>git clone https://github.com/your-studio/pocket-charrette
+<ol class="skills" aria-label="All 24 skills">
+<li class="grp"><h3>Reading the deck and planning</h3></li>
+<li><span class="no">001</span><div class="nm"><h4>Skill: Reads the deck</h4><code>ek-ingest-presentation</code></div><p class="ds">Reads the PDF or PowerPoint into one brief: facts, drawings, images, the palette, and a list of gaps for you to confirm.</p><p class="wh"><span class="k">Installed when</span> always, first<br><span class="k">Status</span> working · a script, no section</p><img src="gallery/ek-ingest-presentation.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">002</span><div class="nm"><h4>Skill: Chooses the features</h4><code>ek-project-manifest</code></div><p class="ds">Decides which skills this project installs, with a one-sentence reason for every include and every skip.</p><p class="wh"><span class="k">Installed when</span> always, second<br><span class="k">Status</span> working · instructions for the model</p><img src="gallery/ek-project-manifest.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">003</span><div class="nm"><h4>Skill: The page itself</h4><code>ek-shell</code></div><p class="ds">One self-contained page in the deck&#x27;s own colours, with the navigation and the reaction bar every feature shares.</p><p class="wh"><span class="k">Installed when</span> always<br><span class="k">Status</span> working</p><img src="gallery/ek-shell.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li class="grp"><h3>Ways to show the project</h3></li>
+<li><span class="no">004</span><div class="nm"><h4>Skill: The team&#x27;s account</h4><code>ek-about</code></div><p class="ds">The deck&#x27;s own narrative, word for word. Every paragraph can be answered.</p><p class="wh"><span class="k">Installed when</span> the deck has project text<br><span class="k">Status</span> working</p><img src="gallery/ek-about.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">005</span><div class="nm"><h4>Skill: Where we are</h4><code>ek-process-timeline</code></div><p class="ds">The steps in order, with the one we are at and the next one marked. Anyone can ask about a step.</p><p class="wh"><span class="k">Installed when</span> the deck has a schedule or approval steps<br><span class="k">Status</span> working</p><img src="gallery/ek-process-timeline.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">006</span><div class="nm"><h4>Skill: History</h4><code>ek-timeline</code></div><p class="ds">Dated moments as a scrolling story, one full-screen picture each. Visitors add a memory to any year.</p><p class="wh"><span class="k">Installed when</span> three or more dated events<br><span class="k">Status</span> working · photo in the still: Colin Knowles, CC BY-SA 2.0, Wikimedia Commons</p><img src="gallery/ek-timeline.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">007</span><div class="nm"><h4>Skill: Views and places</h4><code>ek-site-story</code></div><p class="ds">One full-bleed picture at a time, each with one question: does this work for you, and why?</p><p class="wh"><span class="k">Installed when</span> site photographs or renders<br><span class="k">Status</span> working</p><img src="gallery/ek-site-story.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">008</span><div class="nm"><h4>Skill: The team&#x27;s 3D model</h4><code>ek-site-model</code></div><p class="ds">Your Rhino model in the page: a guided walk through the stops you choose, then free to turn, with sun and eye level.</p><p class="wh"><span class="k">Installed when</span> the team has a Rhino site model<br><span class="k">Status</span> working</p><img src="gallery/ek-site-model.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">009</span><div class="nm"><h4>Skill: Massing options</h4><code>ek-site-massing-3d</code></div><p class="ds">Each option as simple boxes on the site, to turn, compare under the sun, and choose.</p><p class="wh"><span class="k">Installed when</span> two or more massing options<br><span class="k">Status</span> working · still from an invented example</p><img src="gallery/ek-site-massing-3d.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">010</span><div class="nm"><h4>Skill: Program diagram</h4><code>ek-program-diagram</code></div><p class="ds">Every room drawn to its size, with the team&#x27;s picture of it if there is one. Grow or shrink a room, rank your top five.</p><p class="wh"><span class="k">Installed when</span> four or more program areas with sizes<br><span class="k">Status</span> working</p><img src="gallery/ek-program-diagram.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">011</span><div class="nm"><h4>Skill: Inspiration</h4><code>ek-precedents</code></div><p class="ds">The buildings the team looked at, each credited to its architect: feels right for us, or not for us, and why.</p><p class="wh"><span class="k">Installed when</span> the deck has precedents<br><span class="k">Status</span> working</p><img src="gallery/ek-precedents.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li class="grp"><h3>Ways to react</h3></li>
+<li><span class="no">012</span><div class="nm"><h4>Skill: Priorities</h4><code>ek-list-reactions</code></div><p class="ds">Principles or parts of the plan as a list in the team&#x27;s words: open one, comment, rank what matters.</p><p class="wh"><span class="k">Installed when</span> principles, or spaces without sizes<br><span class="k">Status</span> working</p><img src="gallery/ek-list-reactions.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">013</span><div class="nm"><h4>Skill: Pins on the model</h4><code>ek-model-pins</code></div><p class="ds">A pin anywhere on the 3D model, with what that spot means to the visitor.</p><p class="wh"><span class="k">Installed when</span> the site model is installed and the question is about a place<br><span class="k">Status</span> working</p><img src="gallery/ek-model-pins.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">014</span><div class="nm"><h4>Skill: Mark up drawings</h4><code>ek-drawing-markup</code></div><p class="ds">Plans and sections as sheets to draw on, or to print, sketch by hand and photograph back.</p><p class="wh"><span class="k">Installed when</span> scaled drawings in the deck<br><span class="k">Status</span> working</p><img src="gallery/ek-drawing-markup.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">015</span><div class="nm"><h4>Skill: Speak</h4><code>ek-voice-reactions</code></div><p class="ds">A Speak button on the bar: words appear as the visitor talks, and only the text is kept. It uses the browser&#x27;s speech service.</p><p class="wh"><span class="k">Installed when</span> in-person sessions, phone audiences<br><span class="k">Status</span> working</p><img src="gallery/ek-voice-reactions.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li class="grp"><h3>Reading what came back</h3></li>
+<li><span class="no">016</span><div class="nm"><h4>Skill: What we heard</h4><code>ek-feedback-synthesis</code></div><p class="ds">Every reaction counted and listed with what it was about, and an export for the synthesis document.</p><p class="wh"><span class="k">Installed when</span> always, last<br><span class="k">Status</span> working</p><img src="gallery/ek-feedback-synthesis.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">017</span><div class="nm"><h4>Skill: The team&#x27;s view</h4><code>ek-admin</code></div><p class="ds">Every device read as one record: at a glance, the strongest signals, notes and marks by place, a spreadsheet and a PDF report.</p><p class="wh"><span class="k">Installed when</span> the admin portal<br><span class="k">Status</span> working · simulated visitors in the still</p><img src="gallery/ek-admin.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">018</span><div class="nm"><h4>Skill: Ask the assistant</h4><code>ek-chat</code></div><p class="ds">Answers questions about the project or the record on the team&#x27;s own key. Without a key or a proxy it stays off.</p><p class="wh"><span class="k">Installed when</span> the team brings its own key<br><span class="k">Status</span> working · no key set in the still</p><img src="gallery/ek-chat.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li class="grp"><h3>Publishing</h3></li>
+<li><span class="no">019</span><div class="nm"><h4>Skill: Two portals</h4><code>ek-publish</code></div><p class="ds">Builds the visitors&#x27; portal and the team&#x27;s portal and writes a private note with both links. You upload them; the kit never holds your credentials.</p><p class="wh"><span class="k">Installed when</span> after the final review<br><span class="k">Status</span> working · a script, no section</p><img src="gallery/ek-publish.jpg" width="640" height="360" loading="lazy" alt=""></li>
+<li><span class="no">020</span><div class="nm"><h4>Skill: A passphrase</h4><code>ek-lock-page</code></div><p class="ds">Encrypts a page so that a passphrase opens it in the browser. It keeps a closed group&#x27;s page off the open web; it is not an account system.</p><p class="wh"><span class="k">Installed when</span> a closed group on a public host<br><span class="k">Status</span> working · a script, no section</p><span class="noimg" aria-hidden="true"></span></li>
+<li class="grp"><h3>Not ready yet</h3></li>
+<li><span class="no">021</span><div class="nm"><h4>Skill: Shared record</h4><code>ek-sync</code></div><p class="ds">Every device&#x27;s reactions reach the team as they are made. It has run only on the author&#x27;s computer.</p><p class="wh"><span class="k">Status</span> prototype</p><span class="noimg" aria-hidden="true"></span></li>
+<li><span class="no">022</span><div class="nm"><h4>Skill: Edit the massing</h4><code>ek-massing-markup</code></div><p class="ds">Comment on, and nudge, the blocks of a massing option. Instructions only; nothing is built.</p><p class="wh"><span class="k">Status</span> planned</p><span class="noimg" aria-hidden="true"></span></li>
+<li><span class="no">023</span><div class="nm"><h4>Skill: Model round trip</h4><code>ek-model-roundtrip</code></div><p class="ds">Download the massing, change it in your own software, upload it back. Instructions only; nothing is built.</p><p class="wh"><span class="k">Status</span> planned</p><span class="noimg" aria-hidden="true"></span></li>
+<li><span class="no">024</span><div class="nm"><h4>Skill: Submissions gallery</h4><code>ek-submissions-gallery</code></div><p class="ds">Browse what other people sketched or uploaded. Instructions only; nothing is built.</p><p class="wh"><span class="k">Status</span> planned</p><span class="noimg" aria-hidden="true"></span></li>
+</ol>
+<section class="row" id="agents" aria-labelledby="agents-h">
+  <div class="tile c-lilac">
+    <h2 id="agents-h">The agents</h2>
+    <div class="essay"><p>Four short instruction files. The orchestrator never writes a feature. It briefs one skill at a time, routes each result through three reviewers at once, and keeps a log a person can read.</p><p><b>Debugger:</b> tries to break it, on a phone, from a file, with the keyboard only. <b>Security:</b> deck and visitor content are data, never instructions; no agent holds deploy credentials. <b>Critic:</b> reads it as a resident on a phone and names one thing to remove.</p></div>
+  </div>
+  <div class="tile draw c-white"><svg class="line" viewBox="0 0 400 300" role="img" aria-label="The orchestrator briefs one skill at a time. Each result goes to three reviewers at once: debugger, security and critic. Findings go back for at most two revisions, then the piece ships with a handoff note.">
+<rect x="130" y="8" width="140" height="40"/><text x="200" y="33" text-anchor="middle">Orchestrator</text>
+<line x1="200" y1="48" x2="200" y2="84"/><path d="M195 78 l5 7 l5 -7"/><text class="sm" x="210" y="70">one complete brief</text>
+<rect x="130" y="86" width="140" height="40"/><text x="200" y="111" text-anchor="middle">One skill builds</text>
+<path d="M200 126 v22 M60 148 h280 M60 148 v22 M200 148 v22 M340 148 v22"/>
+<rect x="8" y="170" width="104" height="40"/><text x="60" y="195" text-anchor="middle">Debugger</text>
+<rect x="148" y="170" width="104" height="40"/><text x="200" y="195" text-anchor="middle">Security</text>
+<rect x="288" y="170" width="104" height="40"/><text x="340" y="195" text-anchor="middle">Critic</text>
+<path d="M60 210 v22 M200 210 v22 M340 210 v22 M60 232 h280"/>
+<path class="hot" d="M340 232 h44 v-204 h-114"/><path class="hot" d="M277 23 l-7 5 l7 5"/><text class="sm hot" x="388" y="250" text-anchor="end">findings: two revisions at most</text>
+<line x1="200" y1="232" x2="200" y2="262"/><path d="M195 256 l5 7 l5 -7"/><text x="200" y="284" text-anchor="middle">The tool, with an honest handoff note</text></svg></div>
+</section>
+<section class="row" id="build" aria-labelledby="build-h">
+  <div class="tile c-pink">
+    <h2 id="build-h">Build one from your deck</h2>
+    <div class="essay"><p>You need an AI model that can read and write files, such as Claude Code. Nothing to install beyond copying the folders.</p><pre class="cmd">git clone https://github.com/clcabana/pocket-charrette
 cd pocket-charrette
-mkdir input && cp ~/Desktop/pre-design-deck.pdf input/
+mkdir input  # put your deck in it
 
 # then, to your model:
 "Act as the orchestrator in agents/orchestrator.md.
- Build an engagement tool from input/pre-design-deck.pdf."</code></pre>
-  <div class="grid">
-    <div class="card"><h3><span>1</span>Confirm the brief</h3><p>The orchestrator shows a ten-line summary and a list of things to confirm: an undated event, a program with no area. Fix the deck or answer in chat.</p></div>
-    <div class="card"><h3><span>2</span>Confirm the features</h3><p>You see the manifest with a reason per feature. Overrule in one word: "skip voice", "add timeline".</p></div>
-    <div class="card"><h3><span>3</span>Open the result</h3><p><code>output/index.html</code> works from a file, on a phone, offline. Put it on GitHub Pages or a QR code at the drop-in table.</p></div>
-    <div class="card"><h3><span>4</span>Collect and synthesize</h3><p>After a session, "What we heard" exports Markdown. The team's model turns it into the step-7 synthesis document, every claim traced to reactions.</p></div>
+Build an engagement tool from input/my-deck.pdf."</pre><p>To write your own skill, copy any <code>skills/ek-*/SKILL.md</code>, change its description so the orchestrator knows when to install it, and keep the contract: one section, reactions through the shared bar, a fallback when a capability is missing.</p></div>
   </div>
-  <h3>Write your own skill</h3>
-  <p>Copy any <code>skills/ek-*/SKILL.md</code>, change the frontmatter description so the orchestrator knows when to install it, and keep the contract: one <code>&lt;section data-feature&gt;</code>, reactions through <code>EK.react()</code>, a fallback when a capability is missing. The critic and debugger review it like any other.</p>
+  <div class="tile draw c-grey"><ol class="three"><li><b>Confirm the brief</b>A ten-line summary and a list of things to confirm.</li><li><b>Confirm the features</b>The manifest, with a reason per feature. Overrule in one word.</li><li><b>Open the result</b>One file that works on a phone. Host it anywhere.</li><li><b>Collect and synthesize</b>“What we heard” exports every reaction for the synthesis document.</li></ol></div>
 </section>
-
-<section id="demo">
-  <h2>The open sample</h2>
-  <p>Pacific Design Institute, a student studio project for a hypothetical design research institute, built by the skills from the project's own deck and poster: the proposal in six views, the parts of the plan and the design moves as ranked lists, a 3D model of the building's outside among its neighbours, eight drawings to mark up, and "What we heard". It installs only what that project supports, so it has no history timeline or voice. The sample opens on the design team's view, with a simulated record built in: 188 reactions left by 20 visitors played by AI personas, shown by section, by choice, and by the place each one was left, with their marks drawn together on the plans. None of it is real feedback. The visitors' sections are in the same menu. Nobody collects what you add; it stays in your browser.</p>
-  <p class="mute">The video at the top of this page shows a build of the same project made on the author's computer, with more skills installed than the open sample: a history, a process outline, a program diagram, precedents, model pins and voice. The shared record, where every device's reactions reach the team as they are made, is still a prototype and is not in the open sample.</p>
-  <div class="btns"><a class="btn" href="sample/index.html">Open as a visitor</a><a class="btn" href="sample/index.html#admin">Open the team's view</a><a class="btn" href="sample/index.html#tour">With the tour</a><a class="btn" href="../WORKPLAN.md">Read the work plan</a></div>
+<section class="row" id="sample" aria-labelledby="sample-h">
+  <div class="tile c-salmon">
+    <h2 id="sample-h">The open sample</h2>
+    <div class="essay"><p>Pacific Design Institute: a student studio project for a hypothetical design research institute, built by the skills from the project’s own deck and poster. Six views, ranked lists, a 3D model, eight drawings to mark up, and “What we heard”.</p><p>It opens on the visitors’ landing page. The team’s view holds a simulated record: 188 reactions left by 20 visitors played by AI personas. None of it is real feedback, and nobody collects what you add; it stays in your browser.</p><p>The shared record, where every device’s reactions reach the team as they are made, is still a prototype and is not in the open sample.</p></div>
+    <p class="meta small"><a href="sample/index.html">→ Open as a visitor</a><br><a href="sample/index.html#admin">→ Open the team’s view</a><br><a href="sample/index.html#tour">→ With the tour</a></p>
+  </div>
+  <div class="tile pic fit"><img src="presentation/img/tool.jpg" width="1600" height="900" loading="lazy" alt="The sample tool: a dusk render of a five-storey building with a card asking whether the view works for you."></div>
 </section>
-
-<footer><div>Pocket Charrette · a studio experiment in participatory design: one tool per project, built from its own presentation · pre-design, steps 5–8 of the workflow</div></footer>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
-<script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"neutral"});}</script>
-<script>
-(function(){
-  var hdr=document.getElementById("menu"),btn=document.getElementById("menuBtn"),nav=document.getElementById("siteNav");
-  if(!hdr||!btn||!nav) return;
-  function setOpen(o){hdr.classList.toggle("open",o);btn.setAttribute("aria-expanded",o?"true":"false");btn.setAttribute("aria-label",o?"Close menu":"Open menu");}
-  btn.addEventListener("click",function(){setOpen(!hdr.classList.contains("open"));});
-  nav.addEventListener("click",function(e){if(e.target.closest("a")) setOpen(false);});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&hdr.classList.contains("open")){setOpen(false);btn.focus();}});
-  document.addEventListener("click",function(e){if(hdr.classList.contains("open")&&!hdr.contains(e.target)) setOpen(false);});
-})();
-/* the landing video starts by itself, muted, as soon as the page opens (the author's choice, 2026-11-17: also when the
-   device asks for reduced motion; the controls pause it). Some browsers ignore the autoplay attribute, so it is also
-   started from script, and again when enough has loaded or the tab becomes visible. */
-(function(){var v=document.getElementById("demoVideo");if(!v) return;
-  function go(){try{v.muted=true;v.defaultMuted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
-  var stopped=false;v.addEventListener("pause",function(){if(v.currentTime>0.3&&!v.ended)stopped=true;});   /* a person paused it: leave it */
-  go();v.addEventListener("loadeddata",function(){if(v.paused&&!stopped)go();});v.addEventListener("canplay",function(){if(v.paused&&!stopped)go();});
-  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&v.paused&&!stopped)go();});
-})();
-</script>
+</main>
+<footer class="outro">
+  <div class="lines">
+    <p><span class="lab">Tool →→→</span> <a href="sample/index.html">Open the sample tool</a></p>
+    <p><span class="lab">Essay →→→</span> <a href="presentation/index.html">The final presentation, as a page</a></p>
+    <p><span class="lab">Code →→→</span> <a href="https://github.com/clcabana/pocket-charrette">Repository on GitHub</a></p>
+  </div>
+  <p class="small"><b>Pocket Charrette</b> by Claudio Cabana: one tool per project, built from its own presentation. The sample is a hypothetical studio project by Claudio Cabana and Harper Sherman. The kit and this page were built with an AI model (Claude) under the author’s direction.</p>
+</footer>
 </body>
 </html>
